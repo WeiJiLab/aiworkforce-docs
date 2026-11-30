@@ -6,10 +6,11 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-18"
-  sourceHash: "777c01009687692c50ee105034f2de223414b610af1c62fef3c11a35d0963da3"
+  sourceHash: "839b4d4768401717b88a0cf417a3a6a0a9c0f7bf505f3ea8e7dee36fa7289e13"
 ---
 
 import PortalLanding from "../../../../components/PortalLanding.astro";
+import RuntimeOverview from "../../../../components/RuntimeOverview.astro";
 
 ## 你想在什么情况下使用 AI Workforce？
 
@@ -25,6 +26,14 @@ import PortalLanding from "../../../../components/PortalLanding.astro";
 4. **写回摘要。** 工单后端按运行 ID 查询 `status`。运行成功后，把 `output` 中约定的摘要写回原工单；运行失败时，读取 `error` 并在工单中标记失败。见 [REST API 的运行查询示例](/zh-cn/developer/api-reference/#启动并检查运行)。
 
 以后添加「重新分析」按钮时，可以沿用这个 Job 和写回逻辑。按钮点击后，后端直接通过 REST API 创建一次新运行，从响应的 `data.id` 取运行 ID，再查询结果。
+
+## 运行时架构
+
+Web 与 IM 交互、已配置的事件触发器和定时规则都可以发起任务。平台协调员工与运行，记录进度和结果。所选运行时及其授权决定工具可以在哪里执行。
+
+<RuntimeOverview />
+
+工作空间、会话、自动化与交付记录之间的关系见[平台架构](/zh-cn/developer/architecture/)。
 
 ## 指南与参考
 

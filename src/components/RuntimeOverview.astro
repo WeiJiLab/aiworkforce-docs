@@ -1,0 +1,290 @@
+---
+import Calendar from "../assets/runtime-overview/calendar-time.svg";
+import Branch from "../assets/runtime-overview/git-branch.svg";
+import Checklist from "../assets/runtime-overview/list-check.svg";
+import Messages from "../assets/runtime-overview/messages.svg";
+import Package from "../assets/runtime-overview/package.svg";
+import Robot from "../assets/runtime-overview/robot.svg";
+import Server from "../assets/runtime-overview/server.svg";
+import Sitemap from "../assets/runtime-overview/sitemap.svg";
+import { withBase } from "../lib/site.mjs";
+
+const zh = Astro.locals.starlightRoute.locale === "zh-cn";
+const localized = (chinese: string, english: string) =>
+  zh ? chinese : english;
+const docs = (path: string) => withBase(`${zh ? "/zh-cn" : ""}/${path}/`);
+
+const sources = [
+  { Icon: Messages, text: "Web / IM" },
+  {
+    Icon: Branch,
+    text: localized("Issue / Webhook 事件", "Issue / webhook events"),
+  },
+  { Icon: Calendar, text: localized("定时任务", "Schedules") },
+];
+const capabilities = [
+  {
+    Icon: Checklist,
+    title: localized("任务协作", "Task coordination"),
+    detail: localized(
+      "目标、分派与验收条件",
+      "Goals, assignments, and acceptance criteria",
+    ),
+  },
+  {
+    Icon: Robot,
+    title: localized("数字员工", "Digital employees"),
+    detail: localized(
+      "岗位配置、会话与执行",
+      "Role configuration, sessions, and execution",
+    ),
+  },
+  {
+    Icon: Sitemap,
+    title: localized("流程调度", "Workflow scheduling"),
+    detail: localized(
+      "触发、运行状态与恢复",
+      "Triggers, run status, and recovery",
+    ),
+  },
+];
+---
+
+<figure
+  class="runtime-overview not-content"
+  aria-label={localized("运行时架构", "Runtime architecture")}
+>
+  <ul class="sources" aria-label={localized("任务入口", "Task entry points")}>
+    {
+      sources.map(({ Icon, text }) => (
+        <li>
+          <Icon aria-hidden="true" />
+          {text}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="flow">
+    <span
+      ><span aria-hidden="true">↓</span>
+      {localized("任务交办", "Tasks in")}</span
+    >
+    <span
+      ><span aria-hidden="true">↑</span>
+      {localized("进度与成果", "Progress and results out")}</span
+    >
+  </div>
+  <div class="control">
+    <div class="context">
+      <h3>{localized("企业上下文", "Enterprise context")}</h3>
+      <p>
+        {
+          localized(
+            "代码、规范与业务资料",
+            "Code, specifications, and business context",
+          )
+        }
+      </p>
+    </div>
+    <span class="side-arrow" aria-hidden="true">→</span>
+    <ul
+      class="capabilities"
+      aria-label={localized("平台协调", "Platform coordination")}
+    >
+      {
+        capabilities.map(({ Icon, title, detail }) => (
+          <li>
+            <h3>
+              <Icon aria-hidden="true" />
+              {title}
+            </h3>
+            <p>{detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <span class="side-arrow" aria-hidden="true">↔</span>
+    <div class="tools">
+      <h3>{localized("企业工具与系统", "Enterprise tools and systems")}</h3>
+      <p>
+        {
+          localized(
+            "代码托管、协作、测试与发布",
+            "Repositories, collaboration, testing, and releases",
+          )
+        }
+      </p>
+    </div>
+  </div>
+  <div class="flow">
+    <span
+      ><span aria-hidden="true">↓</span>
+      {
+        localized(
+          "平台统一调度并跟踪运行状态",
+          "The platform schedules work and tracks run status",
+        )
+      }</span
+    >
+  </div>
+  <div class="execution">
+    <div>
+      <h3>
+        <Package aria-hidden="true" />{
+          localized("平台运行内核", "Platform runtime kernels")
+        }
+      </h3>
+      <p>
+        {
+          localized(
+            "主会话内核包括 Claude Code 和 Pydantic AI。",
+            "Main sessions can use the Claude Code or Pydantic AI kernel.",
+          )
+        }
+      </p>
+      <a href={docs("deployment/runtime-environments")}
+        >{localized("运行时管理", "Runtime management")}</a
+      >
+    </div>
+    <div>
+      <h3>
+        <Server aria-hidden="true" />{
+          localized("自托管设备执行", "Self-hosted device execution")
+        }
+      </h3>
+      <p>
+        {
+          localized(
+            "普通 Claude Code 员工会话可在首条消息前选择已授权设备或执行池。模型循环仍由平台管理。",
+            "For a regular Claude Code employee session, select an authorized device or execution pool before the first message. The platform manages the model loop.",
+          )
+        }
+      </p>
+      <a href={docs("deployment/daemon/execution-pools")}
+        >{localized("使用执行池", "Use an execution pool")}</a
+      >
+    </div>
+  </div>
+</figure>
+
+<style>
+  .runtime-overview {
+    container-type: inline-size;
+    margin: 1.25rem 0 1.5rem;
+    color: var(--docs-ink);
+  }
+  .runtime-overview :is(ul, p, h3) {
+    margin: 0;
+  }
+  .runtime-overview ul {
+    padding: 0;
+    list-style: none;
+  }
+  .runtime-overview h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .runtime-overview p {
+    margin-top: 0.35rem;
+    color: var(--docs-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .runtime-overview :is(.sources li, h3) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .runtime-overview :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--docs-accent);
+  }
+  .runtime-overview .sources {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--docs-radius-md, 0.625rem);
+    background: var(--docs-accent-soft);
+    font-weight: 600;
+  }
+  .flow {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    padding: 0.6rem 0;
+    color: var(--docs-muted);
+    font-size: 0.875rem;
+  }
+  .control {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .capabilities {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border-top: 2px solid var(--docs-accent);
+    background: var(--docs-accent-soft);
+  }
+  .capabilities li {
+    padding: 0.7rem 0.8rem;
+  }
+  .capabilities li + li {
+    border-top: 1px solid var(--docs-line);
+  }
+  .context,
+  .tools {
+    align-self: center;
+  }
+  .side-arrow {
+    display: none;
+    align-self: center;
+    color: var(--docs-muted);
+  }
+  .execution {
+    display: grid;
+    gap: 1rem;
+  }
+  .execution > div {
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--docs-accent);
+  }
+  .execution a {
+    display: inline-block;
+    margin-top: 0.35rem;
+    color: var(--docs-accent);
+    font-size: 0.875rem;
+  }
+  @container (min-width: 34rem) {
+    .sources,
+    .capabilities {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .capabilities li + li {
+      border-top: 0;
+      border-inline-start: 1px solid var(--docs-line);
+    }
+    .execution {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 44rem) {
+    .control {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 4fr) auto minmax(
+          0,
+          1fr
+        );
+    }
+    .capabilities {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .side-arrow {
+      display: block;
+    }
+  }
+</style>

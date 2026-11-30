@@ -9,6 +9,7 @@ translation:
 ---
 
 import PortalLanding from "../../../components/PortalLanding.astro";
+import RuntimeOverview from "../../../components/RuntimeOverview.astro";
 
 ## What do you want to do?
 
@@ -24,6 +25,14 @@ A ticket event, a button in your app, and a conversational agent can all start t
 4. **Write back the summary.** Have the ticket backend poll the run’s `status`. On success, write the summary from the Job’s `output` to the original ticket. On failure, read `error` and mark the analysis as failed. See the [REST API run lookup example](/developer/api-reference/#start-and-inspect-a-run).
 
 If you later add a “Run analysis again” button, reuse the Job and the write-back logic. On click, have the backend start a fresh run through the REST API, take the run ID from `data.id`, and look up its result.
+
+## Runtime architecture
+
+Web and IM interactions, configured event triggers, and schedules can start work. The platform coordinates employees and runs, then records progress and results. The chosen runtime and its authorization determine where tools can execute.
+
+<RuntimeOverview />
+
+See [Platform architecture](/developer/architecture/) for the relationships among workspaces, sessions, automations, and delivery records.
 
 ## Guides and references
 
