@@ -154,6 +154,7 @@ export const PORTALS = {
           nested("Self-Hosted Machines", "自托管机器", [
             "deployment/daemon",
             "deployment/daemon/my-machines",
+            "deployment/daemon/device-mcp",
             "deployment/daemon/session-execution",
             executionPoolsGuide,
             "deployment/daemon/troubleshooting",
