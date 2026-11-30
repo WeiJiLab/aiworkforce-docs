@@ -101,6 +101,8 @@ function dynamicPage(dir) {
 }
 
 export function lastmodFor(pathname) {
+  if (["/changelog/", "/zh-cn/changelog/"].includes(pathname))
+    return lastmods.get("changelog/product.json");
   const file =
     contentFiles(pathname).find((candidate) => existsSync(candidate)) ??
     pageFile(pathname);

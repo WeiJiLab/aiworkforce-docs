@@ -210,6 +210,7 @@ export const PORTALS = {
           "resources/best-practices",
           "resources/examples",
           "resources/troubleshooting",
+          "changelog",
           "resources/releases-support",
           "concepts/glossary",
         ],

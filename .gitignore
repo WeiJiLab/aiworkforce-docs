@@ -4,3 +4,8 @@ dist/
 .wrangler/
 .worktree/
 .DS_Store
+
+# Generated from changelog/product.json before dev, check, and build.
+/src/content/docs/changelog.md
+/src/content/docs/zh-cn/changelog.md
+/changelog/product.json.lock

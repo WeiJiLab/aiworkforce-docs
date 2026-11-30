@@ -1,13 +1,15 @@
 ---
-title: "Changelog and support"
+title: "Deployment updates and support"
 description: "Coordinate deployment updates, identify compatibility boundaries, and use the support route agreed with your team."
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
+  sourceVersion: "2026-11-30"
 ---
 
 AI Workforce deployments can run different product revisions, runtime versions, and employee-template versions. This documentation follows the current documented behavior; it is not proof that every deployment has the same capabilities.
+
+Read the [product changelog](/changelog/) for changes that may affect your team.
 
 ## Identify what is running
 

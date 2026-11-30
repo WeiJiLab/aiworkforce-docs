@@ -1,14 +1,16 @@
 ---
-title: "更新日志与支持"
+title: "部署更新与支持"
 description: "协调实例更新，确认兼容边界，并使用团队约定的支持流程。"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
-  sourceHash: "645f2c094864c4e31bff5be6b9c8b8311bc5812821cf373ba3c6133dd977be48"
+  sourceVersion: "2026-11-30"
+  sourceHash: "7dd6ac37d06d62d42746834497baaf5d0a69660ba12b0980fb5562a89ad9e6b4"
 ---
 
 不同 AI Workforce 实例可能运行不同的产品修订、运行时版本和员工模板版本。本文档描述当前已记录行为，不能据此认定每个实例都具备完全相同的能力。
+
+查看可能影响团队使用的功能与修复，请阅读[产品更新日志](/zh-cn/changelog/)。
 
 ## 确认实际运行版本
 

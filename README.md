@@ -73,3 +73,9 @@ GitHub Pages is configured for `docs.aiworkforce.run`, so the site is served fro
 ## Product accuracy
 
 The initial guides were checked against platform commit `c75d55ab`, including employee creation, employee manifest validation, automation session result collection, and delivery workbench lanes. Contributors should validate UI steps and examples against the current implementation. Do not publish internal source archives, customer material, credentials, or private operational addresses from the adjacent knowledge repository.
+
+## Product changelog
+
+In a Codex session opened in this repository, ask `$update-product-changelog` to refresh the product changelog. The skill reads new changes from a local platform clone, checks which changes readers will notice, and writes reviewed English and Simplified Chinese summaries. Run it on demand.
+
+`npm run changelog -- collect <platform-checkout>` lists the candidate commits since the saved review. `npm run changelog -- apply <platform-checkout> <review.json>` records the reviewed entries and advances that checkpoint. The [skill](.agents/skills/update-product-changelog/SKILL.md) describes the review file. Each docs check, build, and dev-server startup generates `/changelog/` and `/zh-cn/changelog/` from `changelog/product.json`. The public site builds from this file alone.
