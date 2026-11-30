@@ -1,0 +1,46 @@
+{
+  "reviewedThrough": "0a0cac521d9c419a079c0454a43673683125aaedca675f99601e38f6906d3faa",
+  "entries": [
+    {
+      "date": "2026-11-30",
+      "kind": "added",
+      "en": "Configure MCP tools for paired computers in Device connections. Share one configuration across devices, override it on a single computer, or disable it there.",
+      "zh": "在「设备连接」中为已配对的电脑配置 MCP 工具。多台设备可以共用一份配置，也可以给某台电脑单独配置或停用。",
+      "guide": "deployment/daemon/device-mcp"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "improved",
+      "en": "Delivery board cards now use four status labels across lanes. You can see which cards are running, need human attention, succeeded, or failed.",
+      "zh": "交付看板各泳道统一显示四种卡片状态，方便识别哪些卡片执行中、待人工处理、已成功或已失败。",
+      "guide": "workflows/kanban-workbench"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "improved",
+      "en": "Administrators can now raise the turn limit for long-running automations to 5,000. The default remains 120 turns.",
+      "zh": "管理员现在可以把长时间运行的自动化回合上限调到 5,000。默认值为 120 回合。"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "fixed",
+      "en": "The message box stays visible when you open an employee session directly.",
+      "zh": "直接打开员工会话时，消息输入框现在能正常显示。",
+      "guide": "user-guide/agent-chat"
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "en": "Automations with an empty input schema now accept JSON objects with fields. You can pass those fields through a workflow without declaring each one in the schema.",
+      "zh": "输入约定为空的自动化现在可以接收带字段的 JSON 对象。工作流可以传入这些字段，无需在输入约定中逐一声明。",
+      "guide": "automate/workflow-builder"
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "added",
+      "en": "Group paired computers into an execution pool. Choose the pool when starting a Claude Code chat to have an available computer take the first turn.",
+      "zh": "可将已配对的电脑组成执行池。新建 Claude Code 对话时选择该池，首个回合会分配给一台可用电脑。",
+      "guide": "deployment/daemon/execution-pools"
+    }
+  ]
+}
