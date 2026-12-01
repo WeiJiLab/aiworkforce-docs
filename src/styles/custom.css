@@ -1176,6 +1176,27 @@ body,
     height: auto;
   }
 }
+@media (min-width: 50rem) and (max-width: 64rem) {
+  .docs-header {
+    grid-template-columns: max-content minmax(6rem, 1fr) max-content;
+    column-gap: 0.5rem;
+  }
+  .docs-header-start {
+    gap: 0.5rem;
+  }
+  .site-nav-link {
+    padding-inline: 0.375rem;
+  }
+}
+@media (max-width: 25rem), (min-width: 50rem) and (max-width: 58rem) {
+  .docs-brand .site-title span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
 @media (max-width: 49.999rem) {
   :root {
     --sl-nav-pad-x: 1rem;
@@ -1204,9 +1225,12 @@ body,
   .docs-header-end {
     gap: 0;
   }
-  .site-nav,
+  .site-nav-link:not(.site-nav-changelog),
   .site-nav-console {
     display: none;
+  }
+  .site-nav-changelog {
+    padding-inline: 0.25rem;
   }
   .docs-brand .site-title {
     font-size: 0.875rem;
