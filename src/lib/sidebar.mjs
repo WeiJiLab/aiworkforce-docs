@@ -162,6 +162,7 @@ export const PORTALS = {
             "deployment/daemon/my-machines",
             "deployment/daemon/device-mcp",
             "deployment/daemon/session-execution",
+            "deployment/daemon/mobile",
             executionPoolsGuide,
             "deployment/daemon/troubleshooting",
           ]),
