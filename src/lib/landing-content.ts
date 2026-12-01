@@ -200,8 +200,8 @@ export function getHomeContent(zh: boolean): HomeContent {
       guide(
         zh ? "专家工作台概览" : "Expert workbench overview",
         zh
-          ? "选择适合任务的员工和 Plugin App，沿着证据链完成审查和交接。"
-          : "Choose the employee and Plugin App for your task, then review evidence and hand off the decision.",
+          ? "在工作空间中查找、打开和固定自定义工作台。"
+          : "Find, open, and pin custom workbenches in your workspace.",
         "user-guide/expert-workbench",
       ),
       guide(
@@ -210,48 +210,6 @@ export function getHomeContent(zh: boolean): HomeContent {
           ? "用一条数据导出需求演练安全审查、PR 审查、测试证据与人工验收。"
           : "Follow an export request through security review, PR review, test evidence, and human acceptance.",
         "getting-started/expert-workbench-example",
-      ),
-      guide(
-        zh ? "提供任务上下文" : "Provide task context",
-        zh
-          ? "提供任务所需的文档、文件与团队约定。"
-          : "Supply the documents, files, and team agreements the task needs.",
-        "user-guide/knowledge-context",
-      ),
-      guide(
-        zh ? "查看执行进度" : "Track execution progress",
-        zh
-          ? "查看会话状态、执行计划和工具动作。"
-          : "Check session status, execution plans, and tool activity.",
-        "user-guide/sessions-planning",
-      ),
-      guide(
-        zh ? "人工确认" : "Human approval",
-        zh
-          ? "在需要时确认范围、回应请求或接管执行。"
-          : "Confirm scope, respond to requests, or take over execution.",
-        "user-guide/human-approval",
-      ),
-      guide(
-        zh ? "审阅结果与产物" : "Review results and artifacts",
-        zh
-          ? "按验收标准检查生成文件、变更和验证证据。"
-          : "Check generated files, changes, and evidence against the acceptance criteria.",
-        "user-guide/artifacts-evidence",
-      ),
-      guide(
-        zh ? "安全与权限" : "Security and permissions",
-        zh
-          ? "理解员工、连接、执行环境和 Plugin App 的权限边界。"
-          : "Understand permission boundaries across employees, connections, runtimes, and Plugin Apps.",
-        "deployment/security",
-      ),
-      guide(
-        zh ? "审阅与发布" : "Review and release",
-        zh
-          ? "按阶段核对代码、测试、合并和发布证据。"
-          : "Check code, testing, merge, and release evidence by delivery stage.",
-        "software-factory/review-release",
       ),
     ],
     build: [

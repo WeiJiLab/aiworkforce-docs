@@ -44,11 +44,14 @@ export const PORTALS = {
         items: [
           "getting-started/first-employee",
           nested(
-            "Use the expert workbench",
-            "使用专家工作台",
+            "Work with a digital employee",
+            "使用数字员工",
             [
               "user-guide/agent-chat",
-              "getting-started/expert-workbench-example",
+              "user-guide/knowledge-context",
+              "user-guide/sessions-planning",
+              "user-guide/human-approval",
+              "user-guide/artifacts-evidence",
             ],
             false,
           ),
@@ -70,10 +73,7 @@ export const PORTALS = {
         collapsed: false,
         items: [
           "user-guide/expert-workbench",
-          "user-guide/knowledge-context",
-          "user-guide/sessions-planning",
-          "user-guide/human-approval",
-          "user-guide/artifacts-evidence",
+          "getting-started/expert-workbench-example",
         ],
       },
       {

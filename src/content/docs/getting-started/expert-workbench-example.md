@@ -11,7 +11,7 @@ The project team needs to export a workspace’s data as CSV. This walkthrough e
 
 ## Try the workbench
 
-This is an interactive workbench shaped like a real Plugin App. Switch between Security Review, Code Review, and Test Evidence in the left rail. The header keeps the employee, repository, pull request, and run context visible while each view connects evidence to the next action.
+This interactive example uses sample data. The three views and their controls act on the demo only. Switch between Security Review, Code Review, and Test Evidence in the left rail. The header keeps the employee, repository, pull request, and run context visible while each view connects evidence to the next action.
 
 Start in Security Review and filter to high-risk findings. Add missing evidence to the employee draft, switch to Code Review to request changes, then compare `RUN-401` with `RUN-402` in Test Evidence before accepting the retest.
 
@@ -107,4 +107,4 @@ The four criteria passed on the tested revision. Record that revision and its re
 
 </div>
 
-Continue with [using the expert workbench](/user-guide/agent-chat/) to assign a task, or read [Viewing execution progress](/user-guide/sessions-planning/) and [Human approval](/user-guide/human-approval/) to continue review and handoff.
+Continue with [Assign a task to a digital employee](/user-guide/agent-chat/), or read [Viewing execution progress](/user-guide/sessions-planning/) and [Human approval](/user-guide/human-approval/) to continue review and handoff.
