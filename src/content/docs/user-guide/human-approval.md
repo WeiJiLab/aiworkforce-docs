@@ -7,14 +7,14 @@ translation:
   sourceVersion: "2026-11-19"
 ---
 
-Human approval is a decision, not a status badge. AI Workforce asks for it when a request would change scope, when execution needs a person to continue, and when a result is about to be treated as accepted. Using an employee does not include editing the Agent Package. This page is about the decisions in front of you.
+When an employee asks a question, open the request in its session and check what decision it needs. For a tool permission request, review the tool and its inputs before allowing or denying the action. When accepting a finished task, compare the output with the criteria you agreed on.
 
 ## Where a person decides
 
 | Moment              | What you confirm                                     | What confirmation does not do               |
 | ------------------- | ---------------------------------------------------- | ------------------------------------------- |
 | Task inbox review   | The item is real and worth a next step               | Start coding or approve a repository        |
-| Workbench draft     | Scope, acceptance criteria, and allowed repositories | Grant missing credentials or fix a pipeline |
+| Task draft          | Scope, acceptance criteria, and allowed repositories | Grant missing credentials or fix a pipeline |
 | In-session question | A clarification the employee asked for               | Silently widen the task                     |
 | Takeover            | You are doing the next step yourself                 | Clear itself when a pause resumes           |
 | Review              | The artifact or change meets the criteria you named  | Prove an unrun test passed                  |
@@ -30,13 +30,3 @@ For an automation, a manual run of a paused Job does not re-enable its triggers.
 ## Keep the decision specific
 
 Name the decision, the scope, and the evidence. "Approve the stated requirements for the frontend repository only" is a decision. "Looks good" is not. If you waive a check, name the check, the reason, the scope, and the remaining risk.
-
-## Make decisions in the review views
-
-| Workbench action                       | Decision applies to                          | Check before continuing                                                     |
-| -------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------- |
-| Accept security review                 | Current permission and sensitive-data checks | Findings are closed and the resource scope and evidence locations are clear |
-| Request changes and return to employee | Current PR revision                          | Findings are tied to file locations and acceptance criteria                 |
-| Accept test evidence                   | The named environment and revision           | Every result has a run record, while rollout scope is confirmed separately  |
-
-These actions update the app state and write the next step into the session. They do not replace the repository, pipeline, or production confirmations required outside the app.

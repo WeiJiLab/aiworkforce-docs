@@ -5,14 +5,14 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-26"
-  sourceHash: "a48de6e9f3be406b0360bc8d16a7ad4aae3abafc08bb712d6dd64aaa38132fc5"
+  sourceHash: "a9ca1eaa3a87389f4ac9a3c83a37d176ae83a98bd430459ed1bd6e9283df3566"
 ---
 
 项目团队需要把工作空间里的数据导出为 CSV。这页沿用 Platform 访客首页设计中的「数据导出权限」案例。下方的需求、PR 和测试报告使用示例数据，打开文档即可演练。
 
 ## 试一试专家工作台
 
-这是一个面向真实 Plugin App 的交互式工作台。左侧切换 Security Review、Code Review 和 Test Evidence，顶部显示员工、仓库、PR 和运行记录。每个视图都把上下文、证据和下一步动作放在同一条路径上。
+这是文档内的交互演练。三个视图和其中的按钮使用示例数据，操作只影响演练。左侧切换 Security Review、Code Review 和 Test Evidence，顶部显示员工、仓库、PR 和运行记录。每个视图都把上下文、证据和下一步动作放在同一条路径上。
 
 先在 Security Review 中筛选高风险发现，并把缺失证据加入员工消息草稿。切换到 Code Review 要求修改，再到 Test Evidence 对照 `RUN-401` 和 `RUN-402`，最后接受复测证据。
 
@@ -108,4 +108,4 @@ translation:
 
 </div>
 
-可以回到[使用专家工作台](/zh-cn/user-guide/agent-chat/)交办自己的任务，或阅读[查看执行进度](/zh-cn/user-guide/sessions-planning/)和[人工确认](/zh-cn/user-guide/human-approval/)了解如何继续审查与交接。
+可以回到[给数字员工交办任务](/zh-cn/user-guide/agent-chat/)交办自己的任务，或阅读[查看执行进度](/zh-cn/user-guide/sessions-planning/)和[人工确认](/zh-cn/user-guide/human-approval/)了解如何继续审查与交接。

@@ -1,5 +1,5 @@
 ---
-title: "Use the expert workbench"
+title: "Assign a task to a digital employee"
 description: "Open a session, give a digital employee a clear task, and follow up in the same conversation."
 sidebar:
   label: "Assign tasks and follow sessions"
@@ -9,15 +9,7 @@ translation:
   sourceVersion: "2026-11-17"
 ---
 
-Use the expert workbench to work with a digital employee on a specific task, such as clarifying requirements, reviewing code, or verifying test results. In the workspace sidebar, select a ready employee and open a session. Send a task with the intended result and how you will check it. If your workspace has no suitable employee, follow [Create a digital employee](/getting-started/first-employee/).
-
-In the [expert workbench example](/getting-started/expert-workbench-example/), follow a data export request through the specification, PR review, test cases, and a human release decision.
-
-## Continue a session from a workbench action
-
-**Add to employee draft** carries the current finding, file location, and linked criterion back to the session. **Ask employee for evidence** is useful when a permission boundary, failure path, or test gap is still unclear. Review the repository, revision, and review scope in the draft before sending it.
-
-**Request changes and return to employee** fits a Code Review finding that already has a file location and acceptance criterion. When the employee returns a new revision, reopen the workbench in the same session and check the new PR snapshot and test run.
+In the workspace sidebar, select a ready employee and open a session. Send a task with the intended result and how you will check it. If your workspace has no suitable employee, follow [Create a digital employee](/getting-started/first-employee/).
 
 ## Start a useful session
 
