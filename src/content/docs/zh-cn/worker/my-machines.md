@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-20"
-  sourceHash: "18c533a3a81a6141bfd989c3d1010db123586e63233c2d9315cbdaf458299fac"
+  sourceHash: "1a22fed7f18532f52a16ac842829dcfdde949b564cf01f9fa2ce7397d925963d"
 ---
 
 ## 配对电脑
@@ -27,7 +27,7 @@ aiworkforce-device-exec connect \
 
 ## 确认上线
 
-批准后，CLI 会启动后台 worker。运行 `aiworkforce-device-exec status --json`，确认 worker 在线。随后就可以[为会话选择这台电脑](/zh-cn/deployment/daemon/session-execution/)。
+批准后，CLI 会启动后台 worker。运行 `aiworkforce-device-exec status --json`，确认 worker 在线。随后就可以[为会话选择这台电脑](/zh-cn/worker/session-execution/)。
 
 ## 管理已连接的电脑
 

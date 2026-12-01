@@ -59,6 +59,21 @@ export default defineConfig({
       status: 301,
       destination: "/zh-cn/integrations/mcp/",
     },
+    "/deployment/daemon/": "/worker/",
+    "/zh-cn/deployment/daemon/": "/zh-cn/worker/",
+    ...Object.fromEntries(
+      [
+        "device-mcp",
+        "execution-pools",
+        "mobile",
+        "my-machines",
+        "session-execution",
+        "troubleshooting",
+      ].flatMap((page) => [
+        [`/deployment/daemon/${page}/`, `/worker/${page}/`],
+        [`/zh-cn/deployment/daemon/${page}/`, `/zh-cn/worker/${page}/`],
+      ]),
+    ),
   },
   integrations: [
     starlight({

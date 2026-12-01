@@ -17,7 +17,7 @@ An execution pool lets AI Workforce choose an available device from the computer
 
 ## Create a pool
 
-1. Pair your computers with the same AI Workforce account. Open **Personal settings → Device connections** to check that each device is online and uses the working directory you expect. If a device is marked **update client**, update its client first. [Pair a computer](/deployment/daemon/my-machines/)
+1. Pair your computers with the same AI Workforce account. Open **Personal settings → Device connections** to check that each device is online and uses the working directory you expect. If a device is marked **update client**, update its client first. [Pair a computer](/worker/my-machines/)
 2. Under **Execution pools**, select the plus button labeled **Create execution pool**.
 3. Enter a name, select the computers you want to use, and select **Save execution pool**.
 
@@ -52,4 +52,4 @@ You can stop a queued turn from the chat. A turn cancelled before assignment sen
 
 - If the wait times out, check **Execution pools** and send a new message once a device is ready. For a chat that already has an assigned computer, check that computer.
 - If the assigned computer disconnects during a turn, reconnect it using its existing pairing. Once it is ready, send a new message in the same chat. The interrupted turn stays in the chat history. If it had already started changing files, check the working directory before asking the employee to try again.
-- If the computer is isolated or still stopping, wait for it to become available. For a device that stays unavailable, follow the steps in [Troubleshoot self-hosted machines](/deployment/daemon/troubleshooting/).
+- If the computer is isolated or still stopping, wait for it to become available. For a device that stays unavailable, follow the steps in [Troubleshoot self-hosted machines](/worker/troubleshooting/).

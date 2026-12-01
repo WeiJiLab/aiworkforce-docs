@@ -11,7 +11,7 @@ export function managedAgentScenarios(zh: boolean) {
       result: zh
         ? "代码检出在开发机。测试输出返回运营方托管的平台，调用外部模型时，所需的文件内容和工具结果会随提示发送。"
         : "The checkout stays on the device. Test output returns to the operator-hosted platform. Model calls send the prompts, file contents, and tool results needed for inference to the provider.",
-      guide: "deployment/daemon/session-execution",
+      guide: "worker/session-execution",
       link: zh ? "为会话选择设备" : "Select a session device",
     },
     {

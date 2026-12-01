@@ -22,4 +22,4 @@ On the paired computer, run `aiworkforce-device-exec doctor --json` to check the
 
 Stopping a worker does not revoke the platform credential. `disconnect` ends this pairing. It does not delete the account. Unknown stop state stays isolated until the computer reports what happened. Do not delete the local journal to force the computer back online.
 
-To pair again, see [My machines](/deployment/daemon/my-machines/). For command options and service management, see the [Device Executor CLI](/integrations/cli/).
+To pair again, see [My machines](/worker/my-machines/). For command options and service management, see the [Device Executor CLI](/integrations/cli/).

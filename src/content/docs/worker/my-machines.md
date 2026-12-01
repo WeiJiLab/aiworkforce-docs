@@ -26,7 +26,7 @@ Confirm host execution in the terminal. In the browser, review the account, comp
 
 ## Verify the connection
 
-After approval the CLI starts a background worker. Run `aiworkforce-device-exec status --json` and confirm the worker is online. Then [select the computer for a session](/deployment/daemon/session-execution/).
+After approval the CLI starts a background worker. Run `aiworkforce-device-exec status --json` and confirm the worker is online. Then [select the computer for a session](/worker/session-execution/).
 
 ## Manage connected computers
 

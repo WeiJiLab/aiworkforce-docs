@@ -346,32 +346,34 @@ export function getHomeContent(zh: boolean): HomeContent {
     ],
     daemon: [
       guide(
-        zh ? "在你的电脑上执行" : "Run tools on your computer",
         zh
-          ? "Daemon 只在你管理的电脑上执行工具。对话和模型循环仍在平台。"
-          : "A daemon runs tools on a computer you manage. The conversation and model loop stay on the platform.",
-        "deployment/daemon",
+          ? "使用自托管 Worker 执行"
+          : "Run tools through a self-hosted Worker",
+        zh
+          ? "自托管 Worker 只在你运维的电脑上执行工具。对话和模型循环仍在平台。"
+          : "A self-hosted Worker runs tools on a computer you operate. The conversation and model loop stay on the platform.",
+        "worker",
       ),
       guide(
         zh ? "我的机器" : "My machines",
         zh
           ? "配对电脑并确认设备已上线。"
           : "Pair your computer and confirm the worker is online.",
-        "deployment/daemon/my-machines",
+        "worker/my-machines",
       ),
       guide(
         zh ? "会话执行位置" : "Session execution location",
         zh
           ? "在第一条消息之前，为会话选择执行工具的电脑。"
           : "Choose the computer that will run tools before sending the first message.",
-        "deployment/daemon/session-execution",
+        "worker/session-execution",
       ),
       guide(
         zh ? "故障排查" : "Troubleshooting",
         zh
           ? "检查配对、离线状态和工作目录。"
           : "Diagnose pairing, offline workers, and working directory issues.",
-        "deployment/daemon/troubleshooting",
+        "worker/troubleshooting",
       ),
     ],
     integrations: [

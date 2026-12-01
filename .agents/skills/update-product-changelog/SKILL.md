@@ -20,7 +20,7 @@ Copy `from` and `through` from the collected batch into a temporary JSON object.
 - `commit` — full SHA of the candidate delivering the outcome. Group related changes from the same commit in one entry.
 - `kind` — `added`, `improved`, or `fixed`.
 - `en` and `zh` — equivalent plain-text summaries, each on one line.
-- `guide` — optional public guide ID from the sidebar, for example `deployment/daemon/device-mcp`.
+- `guide` — optional public guide ID from the sidebar, for example `worker/device-mcp`.
 
 ```sh
 npm run changelog -- apply "$PLATFORM" "$REVIEW_FILE"
