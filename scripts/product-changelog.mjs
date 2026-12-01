@@ -47,6 +47,57 @@ function markdownText(text) {
     .replace(/[\\`*_\[\]~|]/g, "\\$&");
 }
 
+// A week starts on Monday. Keep its two parts in their own monthly editions.
+function mondayOfWeek({ date }) {
+  const monday = new Date(date);
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  return monday.toISOString().slice(0, 10);
+}
+
+function weeklySections(entries, zh) {
+  const locale = zh ? "zh-CN" : "en-US";
+  const monthTitle = new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+  const firstDayLabel = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  const lines = [];
+  for (const [month, monthlyEntries] of Map.groupBy(entries, ({ date }) =>
+    date.slice(0, 7),
+  )) {
+    const firstOfMonth = new Date(`${month}-01`);
+    const lastOfMonth = new Date(firstOfMonth);
+    lastOfMonth.setUTCMonth(lastOfMonth.getUTCMonth() + 1, 0);
+    lines.push("", `## ${monthTitle.format(firstOfMonth)}`);
+    for (const [monday, changes] of Map.groupBy(monthlyEntries, mondayOfWeek)) {
+      const start = new Date(monday);
+      const sunday = new Date(start);
+      sunday.setUTCDate(start.getUTCDate() + 6);
+      const first = new Date(Math.max(start, firstOfMonth));
+      const last = Math.min(sunday, lastOfMonth);
+      let heading = firstDayLabel.format(first);
+      if (last > first.getTime())
+        heading += `–${new Date(last).getUTCDate()}${zh ? "日" : ""}`;
+      lines.push("", `### ${heading}`, "");
+      for (const { kind, en, zh: chinese, guide } of changes) {
+        const slug = guide && starlightSlug(guide);
+        const link = slug
+          ? ` [${zh ? "使用指南" : "Guide"}](/${zh ? "zh-cn/" : ""}${slug === "index" ? "" : `${slug}/`})`
+          : "";
+        lines.push(
+          `- **${labels[kind][Number(zh)]}** ${markdownText(zh ? chinese : en)}${link}`,
+        );
+      }
+    }
+  }
+  return lines;
+}
+
 export function generatePages(data) {
   validate(data);
   const entries = data.entries.toSorted((a, b) => b.date.localeCompare(a.date));
@@ -58,7 +109,7 @@ export function generatePages(data) {
     const lines = [
       "---",
       `title: ${zh ? "产品更新日志" : "Product changelog"}`,
-      `description: ${zh ? "按合入日期查看 AI Workforce 面向用户的功能、改进与修复。" : "Browse user-facing features, improvements, and fixes by the date they joined the platform’s main branch."}`,
+      `description: ${zh ? "按周查看 AI Workforce 的新功能、改进和修复。" : "Explore weekly highlights of new AI Workforce features, improvements, and fixes."}`,
       "translation:",
       "  source: en",
       "  status: complete",
@@ -67,21 +118,10 @@ export function generatePages(data) {
       "---",
       "",
       zh
-        ? "以下日期为平台主干合入日期。要确认自己的实例何时可用，请查看[部署更新与支持](/zh-cn/resources/releases-support/)。"
-        : "Dates show when changes joined the platform’s main branch. For availability in your deployment, see [Deployment updates and support](/resources/releases-support/).",
+        ? "每周精选当周合入平台主干的产品变化，按月归档。要确认自己的实例何时可用，请查看[部署更新与支持](/zh-cn/resources/releases-support/)。"
+        : "Weekly highlights cover changes merged into the platform’s main branch, grouped by month. For availability in your deployment, see [Deployment updates and support](/resources/releases-support/).",
     ];
-    let lastDate;
-    for (const { date, kind, en, zh: chinese, guide } of entries) {
-      if (date !== lastDate) lines.push("", `## ${date}`, "");
-      lastDate = date;
-      const slug = guide && starlightSlug(guide);
-      const link = slug
-        ? ` [${zh ? "使用指南" : "Guide"}](/${prefix}${slug === "index" ? "" : `${slug}/`})`
-        : "";
-      lines.push(
-        `- **${labels[kind][Number(zh)]}** ${markdownText(zh ? chinese : en)}${link}`,
-      );
-    }
+    lines.push(...weeklySections(entries, zh));
     const page = `${lines.join("\n")}\n`;
     const path = new URL(`${prefix}changelog.md`, docs);
     writeFileSync(path, page);

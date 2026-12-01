@@ -62,6 +62,25 @@ function fixture(t) {
   return {
     commit,
     ledger: () => readFileSync(ledgerFile, "utf8"),
+    generate: (dates) => {
+      const data = JSON.parse(readFileSync(ledgerFile, "utf8"));
+      data.entries = dates.map((date) => ({
+        date,
+        kind: "added",
+        en: date,
+        zh: date,
+      }));
+      writeFileSync(ledgerFile, JSON.stringify(data));
+      const docs = join(root, "src/content/docs");
+      mkdirSync(join(docs, "zh-cn"), { recursive: true });
+      execFileSync(process.execPath, [
+        join(root, "scripts/changelog.mjs"),
+        "generate",
+      ]);
+      return ["", "zh-cn"].map((locale) =>
+        readFileSync(join(docs, locale, "changelog.md"), "utf8"),
+      );
+    },
     collect: () => {
       const result = cli("collect");
       assert.equal(result.status, 0, result.stderr);
@@ -127,4 +146,46 @@ test("test_preserves_the_checkpoint_when_a_translation_is_missing", (t) => {
   assert.notEqual(invalid.status, 0);
   assert.match(invalid.stderr, /Both languages/);
   assert.equal(f.ledger(), saved);
+});
+
+test("test_groups_sunday_with_the_preceding_monday_when_rendering_weekly_highlights", (t) => {
+  const f = fixture(t);
+  const dates = ["2026-11-23", "2026-11-22", "2026-11-29"];
+
+  const [en, zh] = f.generate(dates);
+
+  for (const page of [en, zh]) {
+    const weekEntries = page
+      .split(/^### .+$/m)
+      .slice(1)
+      .map((section) =>
+        [...section.matchAll(/^[-] .+ (\d{4}-\d{2}-\d{2})$/gm)].map(
+          (match) => match[1],
+        ),
+      );
+    assert.deepEqual(weekEntries, [
+      ["2026-11-29", "2026-11-23"],
+      ["2026-11-22"],
+    ]);
+  }
+});
+
+test("test_clips_a_shared_week_to_each_month_when_the_year_changes", (t) => {
+  const f = fixture(t);
+  const dates = ["2026-12-31", "2027-01-01"];
+
+  const [en, zh] = f.generate(dates);
+
+  assert.deepEqual(en.match(/^##+ .+$/gm), [
+    "## January 2027",
+    "### January 1–3",
+    "## December 2026",
+    "### December 28–31",
+  ]);
+  assert.deepEqual(zh.match(/^##+ .+$/gm), [
+    "## 2027年1月",
+    "### 1月1日–3日",
+    "## 2026年12月",
+    "### 12月28日–31日",
+  ]);
 });

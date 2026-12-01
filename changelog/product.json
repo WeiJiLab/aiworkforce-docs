@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": "0a0cac521d9c419a079c0454a43673683125aaedca675f99601e38f6906d3faa",
+  "reviewedThrough": "2e3602937460cdd926e7d4e2909e2b4d46a3d420173d184b7635fec0e18dcd0e",
   "entries": [
     {
       "date": "2026-11-30",
@@ -41,6 +41,115 @@
       "en": "Group paired computers into an execution pool. Choose the pool when starting a Claude Code chat to have an available computer take the first turn.",
       "zh": "可将已配对的电脑组成执行池。新建 Claude Code 对话时选择该池，首个回合会分配给一台可用电脑。",
       "guide": "deployment/daemon/execution-pools"
+    },
+    {
+      "date": "2026-11-26",
+      "kind": "added",
+      "en": "Take over a cloud test browser from the session when a step needs human input, then hand control back to the employee to continue.",
+      "zh": "云端测试浏览器遇到需要人工操作的步骤时，可以从会话里接管浏览器，处理后再交还给员工继续。"
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "added",
+      "en": "Authorize an employee to create documents in the Feishu knowledge base linked to your workspace.",
+      "zh": "授权后，员工可以在当前工作空间绑定的飞书知识库中创建文档。",
+      "guide": "integrations/feishu"
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "added",
+      "en": "Read DOORS requirements exported as ReqIF or ReqIFZ and follow links between requirements in the viewer.",
+      "zh": "在平台内可以阅读 DOORS 导出的 ReqIF 或 ReqIFZ 需求文件，并沿关联关系跳转到对应需求。"
+    },
+    {
+      "date": "2026-11-20",
+      "kind": "improved",
+      "en": "When a delivery card needs an answer, you can read the question and reply in the employee session handling the work.",
+      "zh": "交付卡片需要人工答复时，可以直接在执行该任务的员工会话里看到问题并回复。",
+      "guide": "user-guide/human-approval"
+    },
+    {
+      "date": "2026-11-18",
+      "kind": "added",
+      "en": "Open Mermaid and DOT diagrams or read a Swagger/OpenAPI specification from the cloud session’s artifact list.",
+      "zh": "在云端会话的产物列表里，可以直接预览 Mermaid 和 DOT 图表，也可以阅读 Swagger/OpenAPI 接口文档。",
+      "guide": "user-guide/artifacts-evidence"
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "added",
+      "en": "The Home inbox brings together pending items from the workspaces you can access. You can review items across projects from one list.",
+      "zh": "首页收件箱集中展示你有权访问的工作空间里的待办事项，可以在同一列表中跨项目处理。",
+      "guide": "user-guide/inbox-tasks"
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "improved",
+      "en": "Employees can search workspace memory during a task to look up relevant team decisions and conventions.",
+      "zh": "员工执行任务时可以按需检索空间记忆，查找与当前任务有关的团队决定和约定。",
+      "guide": "user-guide/knowledge-context"
+    },
+    {
+      "date": "2026-11-15",
+      "kind": "added",
+      "en": "Choose a paired computer as the default for new local sessions in this browser.",
+      "zh": "在个人设置中选定已配对的电脑后，从当前浏览器新建本机会话时会默认选用这台电脑。",
+      "guide": "deployment/daemon/my-machines"
+    },
+    {
+      "date": "2026-11-14",
+      "kind": "improved",
+      "en": "Open a delivery card to trace its execution history by lane, including each return to a lane for rework.",
+      "zh": "打开交付卡片，可以按泳道查看执行时间线。卡片返工回到同一泳道时，会单独列出这次经过。",
+      "guide": "workflows/kanban-workbench"
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "added",
+      "en": "Start a delivery board from a collaboration template to reuse its lanes, or create a blank board and configure the lanes yourself.",
+      "zh": "创建交付看板时，可以用协作模板复用现成的泳道，也可以从空白看板开始自行配置。",
+      "guide": "software-factory/templates"
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "added",
+      "en": "Trigger an automation from a Sentry alert or a PagerDuty incident so an employee can begin investigating when the event arrives.",
+      "zh": "Sentry 告警或 PagerDuty 事件可以直接触发自动化，让员工在收到事件时开始排查。",
+      "guide": "automate/event-driven"
+    },
+    {
+      "date": "2026-11-09",
+      "kind": "added",
+      "en": "Create an automation from a template, configure its triggers, and use the weekly calendar to see when scheduled runs are due.",
+      "zh": "从模板创建自动化时可以直接配置触发器，再到周历查看本周的计划运行时间。",
+      "guide": "automate/triggers-schedules"
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "fixed",
+      "en": "Switching between employee chats keeps drafts and attachments with the conversation where you started them.",
+      "zh": "切换员工会话时，未发送的草稿和附件会留在原对话中。",
+      "guide": "user-guide/agent-chat"
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "added",
+      "en": "Administrators can inspect resource usage, API traffic, and model token usage in the monitoring dashboard.",
+      "zh": "管理员可以在监控面板查看资源占用、接口请求和模型 Token 用量。"
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "fixed",
+      "en": "After a service restart, interrupted delivery work can resume in its original employee session with its earlier context.",
+      "zh": "服务重启后，中断的交付任务可以在原员工会话里继续，保留之前的对话上下文。",
+      "guide": "automate/runs-recovery"
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "added",
+      "en": "For automation jobs that start a new session on each run, set how many runs can execute at once. Jobs that reuse one session run one at a time.",
+      "zh": "每次运行都新开会话的自动化任务，可以设置同时运行的次数。复用同一会话的任务按次串行执行。",
+      "guide": "automate/fundamentals"
     }
   ]
 }
