@@ -18,14 +18,10 @@ export interface LandingGuide {
   readonly href: string;
 }
 
-type GettingStartedGuide = LandingGuide & {
-  readonly guides?: readonly Pick<LandingGuide, "title" | "href">[];
-};
-
 interface HomeContent {
   readonly primaryCta: LandingGuide;
   readonly secondaryCta: LandingGuide;
-  readonly gettingStarted: readonly GettingStartedGuide[];
+  readonly gettingStarted: readonly LandingGuide[];
   readonly buildSoftware: readonly LandingGuide[];
   readonly automateWork: readonly LandingGuide[];
   readonly expertWorkbench: readonly LandingGuide[];
@@ -84,56 +80,37 @@ export function getHomeContent(zh: boolean): HomeContent {
     ),
     gettingStarted: [
       guide(
-        zh ? "创建数字员工" : "Create a digital employee",
+        zh ? "给数字员工第一项任务" : "Give a digital employee its first task",
         zh
-          ? "在工作空间选用已发布的模板，等待员工就绪。"
-          : "Use a published template in your workspace and wait for the employee to be ready.",
+          ? "从已发布的模板创建员工，交给它一段材料，再核对它的回答。"
+          : "Create an employee from a published template, give it a short text, and check its answer against the source.",
         "getting-started/first-employee",
       ),
-      {
-        ...guide(
-          zh ? "使用专家工作台" : "Use the expert workbench",
-          zh
-            ? "在安全审查、代码审查和测试证据视图中协作，并把决定交还给员工。"
-            : "Collaborate in Security Review, Code Review, and Test Evidence views, then hand the decision back to the employee.",
-          "user-guide/agent-chat",
-        ),
-        guides: [
-          {
-            title: zh ? "专家工作台示例" : "Expert workbench example",
-            href: "getting-started/expert-workbench-example",
-          },
-        ],
-      },
-      {
-        ...guide(
-          zh ? "使用交付工作台" : "Use the delivery workbench",
-          zh
-            ? "在看板上推进卡片，跟踪任务交接并核对交付证据。"
-            : "Move cards through the board, track handoffs, and review delivery evidence.",
-          "workflows/kanban-workbench",
-        ),
-        guides: [
-          {
-            title: zh
-              ? "在已有看板上交付第一条 Issue"
-              : "Deliver your first Issue on an existing board",
-            href: "getting-started/quickstart",
-          },
-          {
-            title: zh
-              ? "配置团队的第一个交付看板"
-              : "Set up your team’s first delivery board",
-            href: "getting-started/first-software-factory",
-          },
-          {
-            title: zh
-              ? "跟进交付看板的首次运行"
-              : "Follow the first run on a delivery board",
-            href: "getting-started/first-automation",
-          },
-        ],
-      },
+      guide(
+        zh
+          ? "配置团队的第一个交付看板"
+          : "Set up your team’s first delivery board",
+        zh
+          ? "团队还没有看板？连接测试仓库、指派员工，为第一张卡片做好准备。"
+          : "Starting without a board? Connect a test repository and assign employees before adding the first card.",
+        "getting-started/first-software-factory",
+      ),
+      guide(
+        zh
+          ? "在已有看板上交付一条 Issue"
+          : "Deliver an issue on an existing board",
+        zh
+          ? "看板已经就绪？确认 Issue 的范围，跟进实现，再审阅变更和测试结果。"
+          : "Board already set up? Confirm the scope, follow implementation, and review the change and test results.",
+        "getting-started/quickstart",
+      ),
+      guide(
+        zh ? "排查卡住的任务" : "Find out why a task is stuck",
+        zh
+          ? "按你看到的症状，找到交付卡片、自动化运行或本机执行的排查步骤。"
+          : "Choose the symptom you see on a delivery card, in a Job run, or on your own computer.",
+        "resources/troubleshooting",
+      ),
     ],
     buildSoftware: [
       guide(

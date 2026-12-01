@@ -7,18 +7,22 @@ translation:
   sourceVersion: "2026-11-18"
 ---
 
-Start with the smallest operation that failed. A workspace permission problem, unavailable employee, disconnected device, model-channel failure, and incorrect answer require different fixes.
+Find the symptom that matches what you see. Start with the first check, then open the guide for that case.
 
-## Locate the failing layer
+<span id="locate-the-failing-layer"></span>
 
-| Symptom                             | First checks                                                                |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| Workspace or action unavailable     | Current account, membership, grant, and requested action.                   |
-| Employee cannot start               | Initialization state and the visible initialization error.                  |
-| Model unavailable                   | Selected model, employee runtime, and administrator channel configuration.  |
-| Tool or external source unavailable | Connection state, employee authorization, and external service permissions. |
-| Device execution blocked            | Device online state, authorization, capabilities, and working directory.    |
-| Result is incomplete or incorrect   | Required inputs, plan, tool results, artifact, and acceptance criteria.     |
+## Troubleshoot by symptom
+
+| What you see                                          | First check                                                                                         | Guide                                                                       |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A delivery card stopped moving                        | Open the card and check its current step and any unanswered request.                                | [Unblock a delivery card](/getting-started/delivery-board-troubleshooting/) |
+| A scheduled Job did not run, or its result is missing | Open the Job’s run history. Look for a run at the expected time, then check its session and output. | [Inspect runs and recover results](/automate/runs-recovery/)                |
+| Tools will not run on my computer                     | Check whether the paired worker is online and whether the session uses that machine.                | [Troubleshoot a self-hosted worker](/worker/troubleshooting/)               |
+| I cannot open a workspace or perform an action        | Check the current account’s membership and grant for that workspace.                                | [Team and workspace access](/administration/teams-access/)                  |
+| An employee will not start                            | Read the initialization state and error in the workspace employee list.                             | [Check employee setup](/getting-started/first-employee/)                    |
+| The selected model is unavailable                     | Check the models listed for this employee and runtime.                                              | [Model selection](/models/overview/)                                        |
+| A tool or external source is unavailable              | Check the connection, the employee’s grant, and permissions in the external service.                | [Employee tools and connectors](/integrations/employee-tools/)              |
+| An answer is incomplete or incorrect                  | Compare the inputs and the actual output with the task’s acceptance criteria.                       | [Review results and artifacts](/user-guide/artifacts-evidence/)             |
 
 Do not repeatedly create employees or submit an action while its outcome is unknown. First check whether an existing session or automation run already performed the work.
 
