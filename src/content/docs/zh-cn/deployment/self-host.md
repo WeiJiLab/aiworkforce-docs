@@ -11,7 +11,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-20"
-  sourceHash: "377e4eaec6b361850759e5dce3add2049307a3eaafc525b09ae85f42504109bc"
+  sourceHash: "83c346e390b691e3c5a4e66149881d5accfa9f604a75db6b112312d6519e1954"
 ---
 
 自托管是指由你们自己运行 AI Workforce 的服务：Web 应用、后端、PostgreSQL，以及这些服务保存的工作空间文件。运营方托管的部署是同一套产品，只是由别人替你们运行。使用工作空间、数字员工和工作流的方式不变。变的是谁运维这些服务，以及这些记录放在哪里。
@@ -28,7 +28,7 @@ translation:
 | 哪台机器可以操作项目文件         | 在持有项目文件的电脑上配对设备执行器，创建会话时选中它。平台可以继续由运营方托管。     | 平台管理会话与授权。工具以设备上的操作系统用户身份运行，文件访问范围取决于该用户的权限。 |
 | 哪个服务可以收到推理请求         | 为员工使用的运行内核配置模型端点。要求推理留在企业网络内时，选择在内网完成推理的端点。 | 平台把本次推理所需的提示、文件内容和工具结果发给该端点。                                 |
 
-例如，团队可以让数字员工在一台已配对的开发机上测试私有仓库的变更。如果还要求会话历史由企业保管，就把平台也部署在企业主机上。推理请求发往哪里，取决于模型端点的配置。[选择会话执行位置](/zh-cn/deployment/daemon/session-execution/) · [配置模型渠道](/zh-cn/administration/configuration/)
+例如，团队可以让数字员工在一台已配对的开发机上测试私有仓库的变更。如果还要求会话历史由企业保管，就把平台也部署在企业主机上。推理请求发往哪里，取决于模型端点的配置。[选择会话执行位置](/zh-cn/worker/session-execution/) · [配置模型渠道](/zh-cn/administration/configuration/)
 
 ## 可以运行什么
 
@@ -159,7 +159,7 @@ docker compose --env-file deploy/local/.env -f deploy/local/docker-compose.yml d
 
 在 daemon 源码检出中运行 `python3 tests/kubernetes/test_lifecycle.py`，可在临时 k3d 集群复现执行、取消、租约到期、断线重连、驱逐和非正常退出后的隔离。这个测试使用 Pod 内的本地控制端。部署后在平台再跑一次小会话，验证实际 WSS 路由和设备鉴权。
 
-配对完成后，可以[使用执行池](/zh-cn/deployment/daemon/execution-pools/)，让回合排队等待可用设备。
+配对完成后，可以[使用执行池](/zh-cn/worker/execution-pools/)，让回合排队等待可用设备。
 
 ## 网络与数据
 

@@ -26,7 +26,7 @@ function nested(label, zh, items, collapsed = true) {
 }
 
 const workerSchedulingGuide = "developer/execution-environment-scheduling";
-const executionPoolsGuide = "deployment/daemon/execution-pools";
+const executionPoolsGuide = "worker/execution-pools";
 
 export const PORTALS = {
   [Portal.Docs]: {
@@ -157,14 +157,14 @@ export const PORTALS = {
         items: [
           "deployment/managed-agents",
           "deployment/self-host",
-          nested("Self-Hosted Machines", "自托管机器", [
-            "deployment/daemon",
-            "deployment/daemon/my-machines",
-            "deployment/daemon/device-mcp",
-            "deployment/daemon/session-execution",
-            "deployment/daemon/mobile",
+          nested("Self-Hosted Workers", "自托管 Worker", [
+            "worker",
+            "worker/my-machines",
+            "worker/device-mcp",
+            "worker/session-execution",
+            "worker/mobile",
             executionPoolsGuide,
-            "deployment/daemon/troubleshooting",
+            "worker/troubleshooting",
           ]),
         ],
       },

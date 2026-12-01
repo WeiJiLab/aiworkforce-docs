@@ -1,6 +1,6 @@
 ---
-title: "Mobile automation"
-description: "Connect an Android emulator or iOS Simulator, verify the connection, and capture mobile test evidence."
+title: "Mobile automation on a self-hosted Worker"
+description: "Connect Android and iOS simulators to a Worker you operate, verify the connection, and capture mobile test evidence."
 sidebar:
   label: Mobile automation
 translation:
@@ -9,7 +9,7 @@ translation:
   sourceVersion: "2026-12-01"
 ---
 
-Give a Claude Code employee access to a local simulator through the Daemon. Android supports screen and UI inspection and input. The iOS Simulator connection provides read-only screenshots. Install, launch, and exercise iOS builds from your authorized build or test environment.
+Give a Claude Code employee access to a local simulator through a Worker you operate. Android supports screen and UI inspection and input. The iOS Simulator connection provides read-only screenshots. Install, launch, and exercise iOS builds from your authorized build or test environment.
 
 Get a Worker build with the mobile capabilities you need from your deployment operator. Set a separate private state directory outside the project for each simulator connection. Replace the example paths, platform address, and simulator identifier in the commands below.
 
@@ -46,7 +46,7 @@ The Worker finds `xcrun` on its `PATH`. You can also supply its absolute path wi
 
 ## Verify the connection in a session
 
-Approve the device in the browser and keep the foreground process running. Once it is online, select the simulator under **Execution location** before sending the first message. Ask the employee to inspect the current screen. See [Session execution location](/deployment/daemon/session-execution/).
+Approve the device in the browser and keep the foreground process running. Once it is online, select the simulator under **Execution location** before sending the first message. Ask the employee to inspect the current screen. See [Session execution location](/worker/session-execution/).
 
 - On Android, `mobile_observe` returns a screenshot and the UI tree. `mobile_act` uses a fresh observation ID to send input such as taps or swipes.
 - On iOS, `mobile_ios_observe` returns a screenshot and the selected simulator’s UDID.

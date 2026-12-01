@@ -27,7 +27,7 @@ See [Runtime management](/deployment/runtime-environments/) to choose where to r
 | Which machine can work on project files              | Pair the device executor on the computer holding the files and select it when creating the session. An operator can continue to host the platform. | The platform manages sessions and authorization. Tools run with the device user's OS permissions, which determine which files they can access.                  |
 | Which service receives inference requests            | Configure the model endpoint for the employee's runtime. To keep inference inside your network, choose an endpoint that performs inference there.  | The platform sends the prompts, file contents, and tool results needed for inference to that endpoint.                                                          |
 
-For example, an employee can test a private repository change on a paired development machine. If your organization also needs custody of session history, deploy the platform on a host you operate. The model endpoint configuration determines where inference requests go. [Choose a session execution location](/deployment/daemon/session-execution/) · [Configure a model channel](/administration/configuration/)
+For example, an employee can test a private repository change on a paired development machine. If your organization also needs custody of session history, deploy the platform on a host you operate. The model endpoint configuration determines where inference requests go. [Choose a session execution location](/worker/session-execution/) · [Configure a model channel](/administration/configuration/)
 
 ## What you can run
 
@@ -158,7 +158,7 @@ Start two regular Claude Code employee sessions as the device owner. Before the 
 
 From the daemon checkout, run `python3 tests/kubernetes/test_lifecycle.py` to reproduce execution, cancellation, lease expiry, reconnect, eviction, and fencing after an abrupt exit in a disposable k3d cluster. The test uses a local controller in the Pod. Run a small platform session after deployment to check your WSS route and device authentication.
 
-After pairing the devices, [use an execution pool](/deployment/daemon/execution-pools/) to queue work for an available device.
+After pairing the devices, [use an execution pool](/worker/execution-pools/) to queue work for an available device.
 
 ## Network and data
 

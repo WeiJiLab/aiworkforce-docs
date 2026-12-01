@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-20"
-  sourceHash: "7d8817c922ba117af6b2fa4b879e415090dfcd05fac3484dca098f771b4f198f"
+  sourceHash: "b5be98a74a9bc112a114b1bed0ea1f02c54e43f32602d3c152e0dc32f3a48eb2"
 ---
 
 先在配对的电脑上运行 `aiworkforce-device-exec doctor --json` 检查本机环境，再用 `aiworkforce-device-exec status --json` 查看 worker 是否在线。
@@ -23,4 +23,4 @@ translation:
 
 停止 worker 不会撤销平台凭据。`disconnect` 结束这一次配对，不删除账号。未知的停止状态会保持隔离，直到电脑报告发生了什么。不要删除本地日志来强迫电脑重新上线。
 
-重新配对见[我的机器](/zh-cn/deployment/daemon/my-machines/)。命令参数和服务管理见[设备执行器 CLI](/zh-cn/integrations/cli/)。
+重新配对见[我的机器](/zh-cn/worker/my-machines/)。命令参数和服务管理见[设备执行器 CLI](/zh-cn/integrations/cli/)。

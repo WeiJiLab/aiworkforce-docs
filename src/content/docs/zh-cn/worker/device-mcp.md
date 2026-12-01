@@ -7,12 +7,12 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-30"
-  sourceHash: "20344ff3e28dd1063c8a5bc4d1a224d8a7ae9521754bdd8ef7429780b75e97b9"
+  sourceHash: "05c86952e44f3bc36c4b791485d1b0d89accf4aa5b255f66c8f54659a27f966c"
 ---
 
-设备 MCP 让员工会话可以使用分配到的电脑上运行的 MCP 工具。平台在每轮开始时读取该设备的配置，由 daemon 在那台电脑上启动配置中的服务。
+设备 MCP 让员工会话可以使用分配到的电脑上运行的 MCP 工具。平台在每轮开始时读取该设备的配置，由 Worker 在那台电脑上启动配置中的服务。
 
-平台和 daemon 都需要支持设备 MCP 配置。编辑前，先配对电脑并确认设备在线。[配对电脑](/zh-cn/deployment/daemon/my-machines/)
+平台和 Worker 都需要支持设备 MCP 配置。编辑前，先配对电脑并确认设备在线。[配对电脑](/zh-cn/worker/my-machines/)
 
 ## 设置共享 MCP
 
@@ -32,9 +32,9 @@ translation:
 
 ## 编写 JSON
 
-在 `mcpServers` 中最多添加四个 stdio 服务。将可执行文件写入 `command`，每个参数单独写入 `args`。`env` 的值使用 `${env:API_TOKEN}` 这样的引用，并在执行电脑上将对应变量提供给 daemon 进程。需要清空共享配置时，保存 `{"mcpServers": {}}`。
+在 `mcpServers` 中最多添加四个 stdio 服务。将可执行文件写入 `command`，每个参数单独写入 `args`。`env` 的值使用 `${env:API_TOKEN}` 这样的引用，并在执行电脑上将对应变量提供给 Worker 进程。需要清空共享配置时，保存 `{"mcpServers": {}}`。
 
-下面是编辑器内置的 Chrome DevTools 示例。运行时，daemon 需要能在自己的 `PATH` 中找到 `npx`。
+下面是编辑器内置的 Chrome DevTools 示例。运行时，Worker 需要能在自己的 `PATH` 中找到 `npx`。
 
 ```json
 {
@@ -57,4 +57,4 @@ translation:
 
 ## 在会话中验证
 
-在 Claude Code 员工会话发送第一条消息前，通过**执行位置**选中电脑。开始执行后，会话会提示加载了多少个设备 MCP 工具，发现工具失败时会显示错误。如果服务启动失败，检查 daemon 能否找到对应的可执行文件和环境变量，再发一条消息重试。[会话执行位置](/zh-cn/deployment/daemon/session-execution/)
+在 Claude Code 员工会话发送第一条消息前，通过**执行位置**选中电脑。开始执行后，会话会提示加载了多少个设备 MCP 工具，发现工具失败时会显示错误。如果服务启动失败，检查 Worker 能否找到对应的可执行文件和环境变量，再发一条消息重试。[会话执行位置](/zh-cn/worker/session-execution/)

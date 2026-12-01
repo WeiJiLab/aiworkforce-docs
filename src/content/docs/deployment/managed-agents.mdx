@@ -38,7 +38,7 @@ The employee's role and workflow define the work. Workspace grants and runtime i
 
 **Keep custody of session records.** Run the platform on a host your organization operates. The backend calls the model, PostgreSQL stores session and automation state, and persistent volumes hold workspace files. Your team handles upgrades, backups, and recovery. You can also use an operator-hosted platform and have the operator maintain these services. [Self-host the platform](/deployment/self-host/)
 
-**Run tests on a specific device.** Select an online, paired device before the first session message. Tools run with the device user's OS permissions. The paired directory sets the starting location and the OS account determines file access. Choose platform execution when the task only needs resources already connected to the platform. [Choose a session execution location](/deployment/daemon/session-execution/)
+**Run tests on a specific device.** Select an online, paired device before the first session message. Tools run with the device user's OS permissions. The paired directory sets the starting location and the OS account determines file access. Choose platform execution when the task only needs resources already connected to the platform. [Choose a session execution location](/worker/session-execution/)
 
 **Keep inference inside your network.** Configure the employee's runtime to use a model endpoint that performs inference inside your network. With the external endpoint shown above, prompts, file contents read for the task, and tool results used in a model call reach the provider even when your organization hosts both the checkout and the session database. [Configure a model channel](/administration/configuration/)
 

@@ -1,16 +1,16 @@
 ---
-title: "移动端自动化"
-description: "连接 Android 或 iOS 模拟器，验证设备连接并采集移动端测试证据。"
+title: "自托管 Worker 的移动端自动化"
+description: "将 Android 和 iOS 模拟器连接到自己运维的 Worker，验证设备连接并采集移动端测试证据。"
 sidebar:
   label: 移动端自动化
 translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
-  sourceHash: "268b429e1ecf273b848edd30d0568af6e2c09ac8b9545146d07ebd956ed18599"
+  sourceHash: "7d7815cf5933c3571f63498b4398f88afaf450b296a9ab5282507fe4d411228e"
 ---
 
-通过 Daemon 向 Claude Code 员工授权使用本机模拟器。Android 支持观察画面、读取 UI 树和发送输入。iOS 模拟器连接提供只读截图。iOS 候选应用的安装、启动和操作由已授权的构建或测试环境执行。
+通过自己运维的 Worker 向 Claude Code 员工授权使用本机模拟器。Android 支持观察画面、读取 UI 树和发送输入。iOS 模拟器连接提供只读截图。iOS 候选应用的安装、启动和操作由已授权的构建或测试环境执行。
 
 向部署管理员获取包含所需移动端能力的 Worker 构建。每个模拟器连接都使用项目目录之外独立的私有状态目录。运行以下命令前，替换示例路径、平台地址和模拟器标识。
 
@@ -47,7 +47,7 @@ Worker 从自身的 `PATH` 查找 `xcrun`，也可以用 `--ios-xcrun` 指定其
 
 ## 在会话中验证连接
 
-在浏览器中批准设备，保持前台进程运行。设备上线后，在发送首条消息前将**执行位置**设为对应的模拟器。让员工观察一次当前画面，确认连接可用。见[会话执行位置](/zh-cn/deployment/daemon/session-execution/)。
+在浏览器中批准设备，保持前台进程运行。设备上线后，在发送首条消息前将**执行位置**设为对应的模拟器。让员工观察一次当前画面，确认连接可用。见[会话执行位置](/zh-cn/worker/session-execution/)。
 
 - Android 的 `mobile_observe` 返回截图和 UI 树。`mobile_act` 使用最新的观察 ID 发送点击、滑动等输入。
 - iOS 的 `mobile_ios_observe` 返回截图和所选模拟器的 UDID。

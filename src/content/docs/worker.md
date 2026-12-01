@@ -1,17 +1,17 @@
 ---
-title: "Self-hosted machines overview"
-description: "Run tools on a self-hosted machine, connect mobile simulators, and record device sessions on demand."
+title: "Self-hosted Worker overview"
+description: "Run tools through a Worker you operate, connect mobile simulators, and record device sessions on demand."
 sidebar:
-  label: Overview
+  label: Worker overview
 translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
 ---
 
-A daemon lets an employee run tools on a macOS or Linux computer you manage. You start sessions and read results in AI Workforce. The platform handles the conversation, model calls, and authorization. Your computer executes the commands.
+A self-hosted Worker lets an employee run tools on a macOS or Linux computer you operate. You start sessions and read results in AI Workforce. The platform handles the conversation, model calls, and authorization. Your Worker executes the commands.
 
-## Who should use a daemon
+## Who should use a self-hosted Worker
 
 Select your computer when a task needs a checkout or test service on your private network, hardware attached to that computer, or a build that must run as its OS user. Choose platform execution when the task only needs services already connected to the platform.
 
@@ -19,17 +19,17 @@ To operate the web application and database yourself, see [Self-host](/deploymen
 
 ## What leaves the computer
 
-The checkout and device credentials are stored on your computer. File contents read by the employee and tool results travel to the platform and may reach the employee’s configured model provider. The daemon opens outbound HTTPS and WebSocket connections to the platform. The machine needs no inbound port. See [Security and permissions](/deployment/security/).
+The checkout and device credentials are stored on your computer. File contents read by the employee and tool results travel to the platform and may reach the employee’s configured model provider. The Worker opens outbound HTTPS and WebSocket connections to the platform. The machine needs no inbound port. See [Security and permissions](/deployment/security/).
 
 ## Get started
 
-1. Approve the computer and working directory, then confirm it is online. See [My machines](/deployment/daemon/my-machines/).
-2. Select the computer before sending the first message in an employee session. See [Session execution location](/deployment/daemon/session-execution/).
-3. If approval succeeds but the worker stays offline, see [Troubleshooting](/deployment/daemon/troubleshooting/).
+1. Approve the computer and working directory, then confirm it is online. See [My machines](/worker/my-machines/).
+2. Select the computer before sending the first message in an employee session. See [Session execution location](/worker/session-execution/).
+3. If approval succeeds but the worker stays offline, see [Troubleshooting](/worker/troubleshooting/).
 
-To let AI Workforce pick an available computer from the devices you have paired, [use an execution pool](/deployment/daemon/execution-pools/).
+To let AI Workforce pick an available computer from the devices you have paired, [use an execution pool](/worker/execution-pools/).
 
-For Android and iOS simulator setup and verification, see [Mobile automation](/deployment/daemon/mobile/).
+For Android and iOS simulator setup and verification, see [Mobile automation](/worker/mobile/).
 
 ## Record a device session
 
@@ -37,7 +37,7 @@ Get a worker build that includes session recording from your deployment operator
 
 | Target                     | Agent tool                        | Worker requirements and output                                                                                       |
 | -------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Android and iOS simulators | `mcp__device__mobile_recording`   | H.264 MP4. See [mobile recording setup](/deployment/daemon/mobile/#record-a-mobile-session).                         |
+| Android and iOS simulators | `mcp__device__mobile_recording`   | H.264 MP4. See [mobile recording setup](/worker/mobile/#record-a-mobile-session).                                    |
 | Chromium                   | `mcp__device__browser_recording`  | Worker Browser Host with Playwright’s Chromium and FFmpeg installed. One WebM per recorded page owned by the agent.  |
 | macOS app window           | `mcp__device__computer_recording` | FFmpeg on the worker process’s `PATH` and macOS Screen Recording permission. H.264 MP4 of the authorized app window. |
 
