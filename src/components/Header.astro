@@ -3,12 +3,26 @@ import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
 import Search from "@astrojs/starlight/components/Search.astro";
 import LanguageSelect from "@astrojs/starlight/components/LanguageSelect.astro";
 import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
-import { externalNav, getPortal, portalDestinations } from "../lib/navigation";
+import { localizedGuideHref } from "../lib/landing-content";
+import {
+  canonicalPage,
+  externalNav,
+  getPortal,
+  portalDestinations,
+} from "../lib/navigation";
 
 const locale = Astro.locals.starlightRoute.locale;
 const zh = locale === "zh-cn";
-const current = getPortal(Astro.locals.starlightRoute.entry.id);
-const destinations = portalDestinations(locale);
+const page = canonicalPage(Astro.locals.starlightRoute.entry.id);
+const current = page === "changelog" ? page : getPortal(page);
+const destinations = [
+  ...portalDestinations(locale),
+  {
+    id: "changelog",
+    label: zh ? "更新日志" : "Changelog",
+    href: localizedGuideHref("changelog", zh),
+  },
+];
 const outbound = externalNav(locale);
 const consoleLink = outbound.find((item) => item.id === "console");
 const newWindow = zh ? "（新窗口打开）" : " (opens in a new tab)";
@@ -21,7 +35,10 @@ const newWindow = zh ? "（新窗口打开）" : " (opens in a new tab)";
       {
         destinations.map((destination) => (
           <a
-            class="site-nav-link"
+            class:list={[
+              "site-nav-link",
+              { "site-nav-changelog": destination.id === "changelog" },
+            ]}
             href={destination.href}
             data-active={destination.id === current ? "true" : undefined}
             aria-current={destination.id === current ? "page" : undefined}

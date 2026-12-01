@@ -193,6 +193,26 @@ for (const [route, page] of expectedPages) {
       link.textContent.replace(/\s+/g, " ").trim(),
     );
     const zh = page.locale === "zh-cn";
+    const changelog = siteNav[0].querySelector(".site-nav-changelog");
+    record(
+      changelog?.textContent.trim() === (zh ? "更新日志" : "Changelog") &&
+        pathname(changelog.getAttribute("href"), route) ===
+          routeFor("changelog", page.locale),
+      route,
+      "site nav must link to the localized changelog",
+    );
+    const currentLinks = siteNav[0].querySelectorAll(
+      '.site-nav a[aria-current="page"]',
+    );
+    const expected =
+      page.id === "changelog" ? "changelog" : PORTALS[page.portal].landing;
+    record(
+      currentLinks.length === 1 &&
+        pathname(currentLinks[0].getAttribute("href"), route) ===
+          routeFor(expected, page.locale),
+      route,
+      "site nav must highlight the current destination",
+    );
     record(
       labels.some((label) => label === (zh ? "文档" : "Docs")),
       route,

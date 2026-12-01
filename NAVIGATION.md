@@ -1,6 +1,6 @@
 # Docs / Learn / Customize & Extend / Developer 信息架构
 
-核对日期：2026-11-21。顶栏为 **Docs · Learn · Customize & Extend · Developer · Console**。英文与中文共用相同 slug；侧栏按栏目（portal）切换，上一页 / 下一页不跨栏目、不跨语言。源码仓库不放进顶栏。
+核对日期：2026-12-01。顶栏为 **Docs · Learn · Customize & Extend · Developer · Changelog · Console**。英文与中文共用相同 slug；侧栏按栏目（portal）切换，上一页 / 下一页不跨栏目、不跨语言。源码仓库不放进顶栏。
 
 ## 顶栏去向
 
@@ -10,6 +10,7 @@
 | Learn              | 教程与课程路径        | `/learn/` 与 `/zh-cn/learn/`         |
 | Customize & Extend | 定制和扩展 Agent 能力 | `/build/` 与 `/zh-cn/build/`         |
 | Developer          | 应用开发与程序化集成  | `/developer/` 与 `/zh-cn/developer/` |
+| Changelog          | 产品更新日志          | `/changelog/` 与 `/zh-cn/changelog/` |
 | Console            | 产品控制台（外链）    | `https://aiworkforce.run`            |
 
 Customize & Extend 是文档栏目，中文名为「定制与扩展」。控制台中对应的产品入口是「FDE 工作台」（`/fde/`）。不要把 User / Builder / Platform Engineer 做成顶栏或 Docs 一级栏目；读者角色放在 Learn 路径描述里。
@@ -79,4 +80,4 @@ npm run check:links
 npm run check:navigation
 ```
 
-`check:navigation` 确认每页只有当前栏目侧栏、顶栏含 Docs/Learn/Customize & Extend/Developer/Console、不含源码仓库链接和 Agent Protocol，以及语言切换与分页留在同一栏目。
+`check:navigation` 确认每页只有当前栏目侧栏、顶栏含 Docs/Learn/Customize & Extend/Developer/Changelog/Console、不含源码仓库链接和 Agent Protocol，以及语言切换与分页留在同一栏目。
