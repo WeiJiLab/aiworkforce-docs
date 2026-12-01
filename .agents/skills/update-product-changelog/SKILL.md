@@ -15,7 +15,7 @@ npm run --silent changelog -- collect "$PLATFORM"
 
 Write each distinct user-visible outcome once. Explain what a reader can do or which failure they will stop seeing, in both English and Simplified Chinese. Combine related commits and account for reversions. Skip internal work without a reader-visible effect. Keep private subjects, identities, repository links and operational details out of public copy. The script dates entries by integration into main. Only describe deployment availability when independently established.
 
-Copy `from` and `through` from the collected batch into a temporary JSON object. Add `entries`, an array of objects with these fields:
+Copy `from` and `through` from the collected batch into a temporary JSON object. For a week or month ending before the fetched tip, set `through` to the last commit in the batch up to the requested cutoff. Leave later commits for the next review. Add `entries`, an array of objects with these fields:
 
 - `commit` — full SHA of the candidate delivering the outcome. Group related changes from the same commit in one entry.
 - `kind` — `added`, `improved`, or `fixed`.
@@ -27,4 +27,4 @@ npm run changelog -- apply "$PLATFORM" "$REVIEW_FILE"
 npm run check && npm run build && npm run check:links && npm run check:navigation
 ```
 
-Apply an empty `entries` array when the reviewed interval contains only internal changes. This advances the checkpoint. If a checkpoint is stale, collect again and review the outstanding range. The build generates `/changelog/` and `/zh-cn/changelog/` from `changelog/product.json`. Inspect both pages and the ledger diff before handing off the update.
+Apply an empty `entries` array when the reviewed interval contains only internal changes. This advances the checkpoint. If a checkpoint is stale, collect again and review the outstanding range. The build generates `/changelog/` and `/zh-cn/changelog/` from `changelog/product.json`. The pages group entries by integration date into Monday–Sunday weeks within each calendar month. Inspect both pages and the ledger diff before handing off the update.
