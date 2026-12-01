@@ -24,6 +24,7 @@ const sectionCards: Partial<
     readonly { title: string; description: string; href: string }[]
   >
 > = {
+  "getting-started": content.gettingStarted,
   "build-software": content.buildSoftware,
   "automate-work": content.automateWork,
   "expert-workbench": content.expertWorkbench,
@@ -50,32 +51,6 @@ const sectionCards: Partial<
         {content.secondaryCta.title}
       </a>
     </div>
-  )
-}
-{
-  section === "getting-started" && (
-    <ol class="path-grid getting-started not-content" role="list">
-      {content.gettingStarted.map(({ title, description, href, guides }) => (
-        <li class="path-card">
-          <a class="getting-started-link" href={localizedGuideHref(href, zh)}>
-            <div class="path-card-heading">
-              <h3>{title}</h3>
-              <span aria-hidden="true">→</span>
-            </div>
-            <p class="path-description">{description}</p>
-          </a>
-          {guides && (
-            <ul class="getting-started-guides">
-              {guides.map((guide) => (
-                <li>
-                  <a href={localizedGuideHref(guide.href, zh)}>{guide.title}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ol>
   )
 }
 {
@@ -113,29 +88,3 @@ const sectionCards: Partial<
     </section>
   )
 }
-
-<style>
-  .getting-started {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .getting-started > .path-card {
-    padding: 0;
-  }
-  .getting-started-link {
-    flex: 1;
-    padding: 0.75rem;
-    border-radius: inherit;
-    text-decoration: none;
-  }
-  .getting-started-guides {
-    margin: 0 0.75rem 0.75rem;
-    padding-inline-start: 1rem;
-    color: var(--docs-muted);
-    font-size: 0.8125rem;
-  }
-  .getting-started-guides a {
-    color: var(--docs-accent);
-  }
-</style>

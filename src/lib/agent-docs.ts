@@ -33,15 +33,7 @@ function homeSection(section: string, zh: boolean): string {
     case "cta":
       return linked([content.primaryCta, content.secondaryCta]);
     case "getting-started":
-      return content.gettingStarted
-        .flatMap((guide) => [
-          guideLink(guide, zh),
-          ...(guide.guides ?? []).map(
-            ({ title, href }) =>
-              `  - [${title}](${localizedGuideHref(href, zh)})`,
-          ),
-        ])
-        .join("\n");
+      return linked(content.gettingStarted);
     case "build-software":
       return linked(content.buildSoftware);
     case "automate-work":
