@@ -19,15 +19,25 @@ const locales = {
 const retiredLearnPages = {
   "": "/software-factory/overview/",
   "set-up-software-factory/": "/getting-started/first-software-factory/",
-  "configure-environments/": "/software-factory/environments/",
-  "connect-cicd/": "/software-factory/cicd/",
-  "configure-coding-agents/": "/software-factory/harness/",
+  "configure-environments/": "/deployment/managed-agents/",
+  "connect-cicd/": "/software-factory/build-test/",
+  "configure-coding-agents/": "/build/architecture/",
   "kanban-automation/": "/workflows/kanban-workbench/",
   "automate-issue-processing/": "/workflows/issue-automation/",
   "configure-verification/": "/software-factory/quality-gates/",
   "set-up-governance/": "/software-factory/release-governance/",
   "monitor-runs-cost/": "/software-factory/observability/",
   "scale-autonomous-development/": "/workflows/custom-workflows/",
+};
+
+// Preserve bookmarks to the retired Run Workflows guides.
+const retiredRunWorkflowPages = {
+  "deployment/runtime-environments/": "/deployment/managed-agents/",
+  "software-factory/harness/": "/build/architecture/",
+  "software-factory/environments/": "/software-factory/build-test/",
+  "software-factory/cicd/": "/software-factory/build-test/",
+  "automate/runs-recovery/": "/automate/fundamentals/",
+  "software-factory/evidence/": "/user-guide/artifacts-evidence/",
 };
 
 export default defineConfig({
@@ -42,6 +52,14 @@ export default defineConfig({
       ["", "/zh-cn"].flatMap((locale) =>
         Object.entries(retiredLearnPages).map(([lesson, destination]) => [
           `${locale}/learn/run-software-factory/${lesson}`,
+          { status: 301, destination: `${locale}${destination}` },
+        ]),
+      ),
+    ),
+    ...Object.fromEntries(
+      ["", "/zh-cn"].flatMap((locale) =>
+        Object.entries(retiredRunWorkflowPages).map(([page, destination]) => [
+          `${locale}/${page}`,
           { status: 301, destination: `${locale}${destination}` },
         ]),
       ),

@@ -5,7 +5,6 @@ export type HomeSection =
   | "automate-work"
   | "expert-workbench"
   | "build"
-  | "run-workflows"
   | "daemon"
   | "integrations"
   | "agents";
@@ -26,7 +25,6 @@ interface HomeContent {
   readonly automateWork: readonly LandingGuide[];
   readonly expertWorkbench: readonly LandingGuide[];
   readonly build: readonly LandingGuide[];
-  readonly runWorkflows: readonly LandingGuide[];
   readonly daemon: readonly LandingGuide[];
   readonly integrations: readonly LandingGuide[];
   readonly agents: {
@@ -282,43 +280,6 @@ export function getHomeContent(zh: boolean): HomeContent {
           ? "把校验过的 Agent 包发布为模板。"
           : "Publish a validated Agent Package as a template.",
         "build/publishing",
-      ),
-    ],
-    runWorkflows: [
-      guide(
-        zh ? "环境" : "Environments",
-        zh
-          ? "仓库、设备与流水线资源。"
-          : "Repositories, devices, and pipeline resources.",
-        "software-factory/environments",
-      ),
-      guide(
-        zh ? "编码智能体与 Harness" : "Coding agents and harness",
-        zh
-          ? "执行变更的运行时与约束。"
-          : "Runtime and constraints for applying changes.",
-        "software-factory/harness",
-      ),
-      guide(
-        zh ? "运行时" : "Runtime",
-        zh
-          ? "平台、自托管或已授权设备。"
-          : "Platform, self-hosted, or an authorized device.",
-        "deployment/runtime-environments",
-      ),
-      guide(
-        zh ? "运行与恢复" : "Runs and recovery",
-        zh
-          ? "跟进一次运行并处理失败。"
-          : "Follow a run and recover from failure.",
-        "automate/runs-recovery",
-      ),
-      guide(
-        zh ? "证据" : "Evidence",
-        zh
-          ? "证明工作完成，而不只是对话结束。"
-          : "Proof the work finished, not only that the conversation ended.",
-        "software-factory/evidence",
       ),
     ],
     daemon: [

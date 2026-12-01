@@ -142,7 +142,7 @@
       "kind": "fixed",
       "en": "After a service restart, interrupted delivery work can resume in its original employee session with its earlier context.",
       "zh": "服务重启后，中断的交付任务可以在原员工会话里继续，保留之前的对话上下文。",
-      "guide": "automate/runs-recovery"
+      "guide": "automate/fundamentals"
     },
     {
       "date": "2026-11-03",

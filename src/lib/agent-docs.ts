@@ -42,8 +42,6 @@ function homeSection(section: string, zh: boolean): string {
       return linked(content.expertWorkbench);
     case "build":
       return linked(content.build);
-    case "run-workflows":
-      return linked(content.runWorkflows);
     case "daemon":
       return linked(content.daemon);
     case "integrations":
