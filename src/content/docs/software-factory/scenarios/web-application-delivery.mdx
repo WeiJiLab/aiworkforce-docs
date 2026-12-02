@@ -10,6 +10,8 @@ translation:
   sourceVersion: "2026-12-02"
 ---
 
+import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
+
 Use the Software Factory to deliver a browser-based application from a confirmed card to a reviewed change. The development stage works in the authorized repository and environment. The verification stage uses the built-in Browser mode to open the target application, exercise the agreed flow, and return the evidence needed for review.
 
 Browser verification belongs to the same delivery loops as mobile, API, and service work. The scenario changes the execution evidence while the card, handoff, review, and release decisions stay in the delivery workbench.
@@ -25,6 +27,8 @@ Web application delivery fits work such as:
 - collecting screenshots and browser results before release
 
 ## How a web card moves
+
+<DeliveryScenarioFlow scenario="web" />
 
 1. Confirm the target application, environment, user role, test data, and observable acceptance criteria.
 2. Implement the change in the authorized repository and record the candidate revision.

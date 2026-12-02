@@ -111,6 +111,11 @@ export function toMarkdown(entry: CollectionEntry<"docs">): string {
   const isHome = ["index", "developer", "learn", "build"].includes(canonicalId);
   let body = entry.body ?? "";
   if (isHome) body = landingBody(body, zh);
+  if (canonicalId.startsWith("software-factory/scenarios/")) {
+    body = body
+      .replace(/^import DeliveryScenarioFlow .*\r?\n\r?\n/m, "")
+      .replace(/^<DeliveryScenarioFlow [^>]+\/>\r?\n\r?\n/m, "");
+  }
   if (canonicalId === "deployment/managed-agents") {
     body = body.replace(/^import ManagedAgentExplorer .*\n/m, "").replace(
       "<ManagedAgentExplorer />",

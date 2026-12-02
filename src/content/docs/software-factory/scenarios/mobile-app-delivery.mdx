@@ -10,6 +10,8 @@ translation:
   sourceVersion: "2026-12-02"
 ---
 
+import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
+
 Use the Software Factory to move a mobile application change from a confirmed card to a reviewed candidate. The development employee works in an authorized repository and execution environment. A verification employee installs the candidate on an authorized Android Emulator or iOS Simulator, runs the agreed flow, and records the evidence needed for a release decision.
 
 The delivery card keeps the application scope, candidate revision, target simulator, test data, observed results, and human decision together. The [Worker mobile automation guide](/worker/mobile/) covers device pairing and tool details.
@@ -26,17 +28,7 @@ Mobile app delivery fits work such as:
 
 ## How a mobile card moves
 
-```mermaid
-flowchart TD
-    brief["Confirmed mobile requirement"] --> code["Implement change"]
-    code --> build["Build candidate"]
-    build --> install["Install on authorized simulator"]
-    install --> flow["Run agreed mobile flow"]
-    flow --> evidence["Collect screenshots, logs, and results"]
-    evidence --> review["Review evidence"]
-    review -->|Release| merge["Merge or release"]
-    review -->|Changes needed| code
-```
+<DeliveryScenarioFlow scenario="mobile" />
 
 1. Confirm the target platform, application identifier, candidate build, test data, and observable acceptance criteria.
 2. Let the development stage implement the change and record the candidate revision or build output.

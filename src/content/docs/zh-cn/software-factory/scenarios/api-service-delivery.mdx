@@ -8,8 +8,10 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "d860337b43c99c1806d86fc511f506f1e7d20d3f545eca4518947fbb20c5a788"
+  sourceHash: "4b70744e8a2ff791c78cc16546c42b9b0931b6b080ba38e54b308753f3620f16"
 ---
+
+import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
 软件工厂可以把 API 和服务变更从已确认卡片推进到经过审阅的候选版本。开发阶段在已授权的仓库和执行环境中工作。构建与测试阶段运行项目检查，验证服务契约，并收集发布审阅所需的运行证据。
 
@@ -26,6 +28,8 @@ API 与服务交付适合以下工作：
 - 使用日志和可复现请求诊断服务错误
 
 ## API 或服务卡片如何推进
+
+<DeliveryScenarioFlow scenario="api" />
 
 1. 确认接口或服务边界、请求和响应契约、权限、测试数据和失败情况。
 2. 在已授权仓库和执行环境中实现变更，并记录候选提交。

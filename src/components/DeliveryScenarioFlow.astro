@@ -1,0 +1,212 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import {
+  deliveryScenarioExample,
+  type DeliveryScenario,
+} from "../lib/delivery-scenarios";
+
+interface Props {
+  scenario: DeliveryScenario;
+}
+
+const { scenario } = Astro.props;
+const zh = Astro.locals.starlightRoute.locale === "zh-cn";
+const example = deliveryScenarioExample(scenario, zh);
+const stages = [
+  { id: "card", label: zh ? "确认卡片" : "Confirm card", icon: "list-format" },
+  {
+    id: "verify",
+    label: zh ? "验证候选版本" : "Verify candidate",
+    icon: "magnifier",
+  },
+  {
+    id: "review",
+    label: zh ? "审阅证据" : "Review evidence",
+    icon: "approve-check-circle",
+  },
+] as const;
+---
+
+<fieldset class="scenario-flow">
+  <legend>{zh ? "交付流程示例" : "Example delivery flow"}</legend>
+  <div class="stages">
+    {
+      stages.map(({ id, label, icon }) => (
+        <label class="stage">
+          <input
+            type="radio"
+            name={`delivery-scenario-${scenario}`}
+            value={id}
+            checked={id === "card"}
+          />
+          <Icon name={icon} />
+          <span>{label}</span>
+        </label>
+      ))
+    }
+  </div>
+  <div class="stage-content" aria-live="polite">
+    {
+      stages.map(({ id, icon }) => (
+        <div class="panel" data-stage={id}>
+          <p>{example[id].description}</p>
+          <div class="artifact">
+            <div class="artifact-label">
+              <Icon name={icon} />
+              {example[id].artifact}
+            </div>
+            <strong>{example[id].example}</strong>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</fieldset>
+
+<style>
+  .scenario-flow {
+    min-inline-size: 0;
+    margin-inline: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--docs-line);
+    border-radius: var(--docs-radius-lg);
+    background: var(--docs-soft);
+  }
+
+  legend {
+    padding-inline: 0.5rem;
+    color: var(--docs-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .stages,
+  .panel {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.65rem 0.4rem;
+    border: 1px solid var(--docs-line);
+    border-radius: var(--docs-radius-sm);
+    background: var(--docs-surface);
+    color: var(--docs-body);
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .stage input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+  }
+
+  .stage :global(svg),
+  .artifact-label :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+  }
+
+  .stage span {
+    margin: 0;
+  }
+
+  .stage:hover,
+  .stage:has(input:checked) {
+    border-color: var(--docs-accent);
+    background: var(--docs-accent-soft);
+    color: var(--sl-color-accent-high);
+  }
+
+  .stage:has(input:checked) {
+    box-shadow: inset 0 -2px var(--docs-accent);
+  }
+
+  .stage:has(input:focus-visible) {
+    outline: 2px solid var(--docs-accent);
+    outline-offset: 2px;
+  }
+
+  .stage-content {
+    display: grid;
+    margin-block-start: 0.65rem;
+  }
+
+  .panel {
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.9rem;
+    visibility: hidden;
+    margin: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--docs-line);
+    border-radius: var(--docs-radius-md);
+    background: var(--docs-surface);
+    font-size: 0.875rem;
+  }
+
+  .scenario-flow:has(input[value="card"]:checked) [data-stage="card"],
+  .scenario-flow:has(input[value="verify"]:checked) [data-stage="verify"],
+  .scenario-flow:has(input[value="review"]:checked) [data-stage="review"] {
+    visibility: visible;
+  }
+
+  .panel p,
+  .artifact {
+    margin: 0;
+  }
+
+  .artifact {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--docs-line);
+    border-inline-start: 3px solid var(--docs-accent);
+    border-radius: var(--docs-radius-sm);
+    background: var(--docs-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .artifact-label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--docs-muted);
+    font-size: 0.75rem;
+  }
+
+  .artifact strong {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--docs-ink);
+  }
+
+  @media (max-width: 40rem) {
+    .stage {
+      flex-direction: column;
+    }
+
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+  }
+</style>
