@@ -8,14 +8,14 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "f039834acee1abccb21345215e008d7801b32b1672f3b68fe5ba8ad99b9ea9b4"
+  sourceHash: "c9a2e5a0d6653d4412acb0d72f23dbdb644660ec0e87a9b78257be65519f4674"
 ---
 
 import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
-软件工厂可以把基于浏览器的应用从已确认卡片推进到经过审阅的变更。开发阶段在已授权的仓库和环境中工作。测试验证阶段使用内置 Browser 模式打开目标应用，执行约定流程，并返回审阅所需的证据。
+预览站点部署在内网时，选择一台能访问它的已配对 Worker 做浏览器验证。AI Workforce 负责员工会话，Worker Browser Host 在选定机器上启动 Chromium 打开候选版本，员工在浏览器里执行约定的检查。
 
-浏览器验证与移动端、API 和服务交付使用相同的交付回路。场景的差异在于执行证据，卡片、交接、审阅和发布决定仍然保留在交付工作台中。
+如果内置 Browser 模式可以访问预览，也可以直接使用它。根据候选版本所在的网络选择执行位置。
 
 ## 什么时候使用这个场景
 
@@ -34,9 +34,13 @@ Web 应用交付适合以下工作：
 1. 确认目标应用、环境、用户角色、测试数据和可观察的验收标准。
 2. 在已授权仓库和环境中实现变更，并记录候选提交。
 3. 在卡片选择的环境中部署或启动候选版本。
-4. 使用 Browser 模式执行约定流程并检查结果。
-5. 将候选提交、目标 URL、浏览器结果、截图和验证结论加入交付记录。
+4. 在普通员工会话的「执行位置」选择配有 Browser Host 的 Worker。让员工打开已授权的预览，执行约定流程并观察结果。
+5. 将候选提交、目标地址、Worker 标识、浏览器结果和可用截图带回卡片。
 6. 审阅证据，决定合并、发布，或将卡片退回修改。
+
+## 选择能访问预览的 Worker
+
+使用装有 Browser Host 和 Chromium 的 Worker。开始验证前，请设备管理员授权该 Worker 访问预览站点。确认 Worker 能访问候选版本，并为会话准备所需的测试权限。参见[我的设备](/zh-cn/worker/my-machines/)和[会话执行位置](/zh-cn/worker/session-execution/)。
 
 ## 审阅证据
 

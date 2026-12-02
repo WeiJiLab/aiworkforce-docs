@@ -7,177 +7,186 @@ type FlowStep = {
 };
 
 type ScenarioExample = {
-  card: FlowStep;
-  verify: FlowStep;
-  review: FlowStep;
+  worker: string;
+  dispatch: FlowStep;
+  execute: FlowStep;
+  evidence: FlowStep;
 };
 
-const examples: Record<
+export const deliveryScenarioExamples: Record<
   "en" | "zh-cn",
   Record<DeliveryScenario, ScenarioExample>
 > = {
   en: {
     mobile: {
-      card: {
+      worker: "Android Emulator",
+      dispatch: {
         description:
-          "Agree that an item added to the shopping list must survive an app restart.",
-        artifact: "Delivery card",
-        example: "Save Milk × 2 on Android",
+          "The delivery board sends the candidate build ID and the persistence check to a per-card verification lane bound to the simulator Worker.",
+        artifact: "Board · Verification lane",
+        example: "Check that Milk × 2 survives an app restart",
       },
-      verify: {
+      execute: {
         description:
-          "Install the candidate on the emulator, add the item, then reopen the app and inspect the list.",
-        artifact: "Android Emulator · Shopping list",
-        example: "Milk × 2 is still in the list",
+          "The employee adds the item through the paired Worker. After the test environment restarts the app, the employee checks the list through the same Worker.",
+        artifact: "Worker · Android Emulator",
+        example: "Milk × 2 remains in the list",
       },
-      review: {
+      evidence: {
         description:
-          "Compare the screenshot with the expected list and confirm which build was tested.",
-        artifact: "Evidence on the card",
-        example: "Candidate build + screenshot after restart",
+          "The lane records the result for the card. A reviewer checks that the screenshot comes from the candidate build.",
+        artifact: "Card evidence",
+        example: "Candidate build + simulator + screenshot after restart",
       },
     },
     desktop: {
-      card: {
+      worker: "macOS · Computer Use",
+      dispatch: {
         description:
-          "Agree that the editor should remember the Word wrap setting after the Settings window closes.",
-        artifact: "Delivery card",
-        example: "Keep Word wrap enabled",
+          "Take the candidate build and the Word wrap check from the card into a Claude Code employee session. Select the paired Mac for that session.",
+        artifact: "Employee session · Execution location",
+        example: "Mac Worker paired for the editor",
       },
-      verify: {
+      execute: {
         description:
-          "In an employee session bound to the Mac Worker, use Computer Use to toggle the setting, reopen Settings, and inspect the window again.",
-        artifact: "macOS · Authorized editor window",
-        example: "Word wrap is still on",
+          "The Mac Worker performs the input inside the authorized editor window. The employee reopens Settings and obtains a fresh observation.",
+        artifact: "Worker · Authorized app window",
+        example: "Word wrap is still on after reopening Settings",
       },
-      review: {
+      evidence: {
         description:
-          "Bring the observed result back to the card so a reviewer can accept it or ask for changes.",
-        artifact: "Evidence on the card",
-        example: "Candidate build + observed setting after reopening",
+          "Bring the session result back to the card. A reviewer compares the newly observed setting with the acceptance criterion.",
+        artifact: "Card evidence",
+        example: "Candidate build + Mac and app + observed setting",
       },
     },
     web: {
-      card: {
+      worker: "Chromium · Browser Host",
+      dispatch: {
         description:
-          "Agree that an administrator can choose the Viewer role when inviting someone.",
-        artifact: "Delivery card",
-        example: "Invite a workspace Viewer",
+          "Take the internal preview URL and the invitation check from the card into an employee session. Select a paired Worker with Browser Host.",
+        artifact: "Employee session · Execution location",
+        example: "Network access to the approved preview origin",
       },
-      verify: {
+      execute: {
         description:
-          "Open the candidate preview in Browser mode, send a test invitation, and check the invitations list.",
-        artifact: "Browser · Workspace invitations",
+          "Browser Host opens the preview in Chromium on that Worker. The employee sends a test invitation and checks the role in the invitations list.",
+        artifact: "Worker · Chromium preview",
         example: "Pending invitation · Viewer",
       },
-      review: {
+      evidence: {
         description:
-          "Check that the evidence comes from the preview and shows the role persisted with the invitation.",
-        artifact: "Evidence on the card",
-        example: "Preview URL + screenshot of the Viewer invitation",
+          "Bring the session result back to the card. A reviewer checks the candidate URL and that the invitation kept the selected role.",
+        artifact: "Card evidence",
+        example: "Candidate preview URL + invitation screenshot",
       },
     },
     api: {
-      card: {
+      worker: "Commands · Private test network",
+      dispatch: {
         description:
-          "Agree that an authorized caller can fetch an order and see its current status.",
-        artifact: "Delivery card",
-        example: "Return the current order status",
+          "A custom per-card lane assigns the service contract check to an employee and binds the lane to a paired Worker in Command execution mode.",
+        artifact: "Board · Custom lane",
+        example: "Check the order response on the test service",
       },
-      verify: {
+      execute: {
         description:
-          "Start the candidate in a test environment, request a known order, and compare the response with the contract.",
-        artifact: "Test service · GET /orders/42",
+          "The Worker runs the test command from its authorized checkout, using the host's access to the private test service.",
+        artifact: "Worker · GET /orders/42",
         example: '200 OK · {"status":"shipped"}',
       },
-      review: {
+      evidence: {
         description:
-          "Check the response against the contract and confirm which revision ran in the test environment.",
-        artifact: "Evidence on the card",
-        example: "Candidate revision + test request and response",
+          "Record the response and exit status for the card. A reviewer checks the service contract against the exact revision that was tested.",
+        artifact: "Card evidence",
+        example: "Candidate revision + test command + response",
       },
     },
   },
   "zh-cn": {
     mobile: {
-      card: {
+      worker: "Android 模拟器",
+      dispatch: {
         description:
-          "约定购物清单新增商品后，即使重启应用，商品和数量也应保留。",
-        artifact: "交付卡片",
-        example: "在 Android 上保存「牛奶 × 2」",
+          "交付看板将候选构建编号与数据保留检查交给绑定了模拟器 Worker 的按卡验收泳道。",
+        artifact: "看板 · 验收泳道",
+        example: "检查重启后是否仍有「牛奶 × 2」",
       },
-      verify: {
+      execute: {
         description:
-          "在模拟器上安装候选版本，新增商品，再重新打开应用查看清单。",
-        artifact: "Android 模拟器 · 购物清单",
+          "员工通过配对的 Worker 添加商品。测试环境重启应用后，员工再通过同一 Worker 查看清单。",
+        artifact: "Worker · Android 模拟器",
         example: "清单里仍有「牛奶 × 2」",
       },
-      review: {
-        description: "对照截图和预期清单，并核对测试使用的构建版本。",
+      evidence: {
+        description:
+          "泳道记录这张卡的验证结果。审阅人核对截图来自哪一个候选版本。",
         artifact: "卡片证据",
-        example: "候选构建 + 重启后的截图",
+        example: "候选构建 + 模拟器 + 重启后的截图",
       },
     },
     desktop: {
-      card: {
-        description: "约定关闭设置窗口后，编辑器仍应记住自动换行选项。",
-        artifact: "交付卡片",
-        example: "保留自动换行设置",
-      },
-      verify: {
+      worker: "macOS · Computer Use",
+      dispatch: {
         description:
-          "在绑定 Mac Worker 的员工会话里，用 Computer Use 打开自动换行，重新打开设置并观察窗口。",
-        artifact: "macOS · 已授权的编辑器窗口",
-        example: "自动换行仍为开启",
+          "将卡片上的候选构建和自动换行检查交给 Claude Code 员工，并在会话里选择已配对的 Mac。",
+        artifact: "员工会话 · 执行位置",
+        example: "已为编辑器单独配对的 Mac Worker",
       },
-      review: {
-        description: "把实际观察结果带回卡片，由审阅人决定通过还是退回修改。",
+      execute: {
+        description:
+          "Mac Worker 在已授权的编辑器窗口里发送输入。员工重新打开设置并获取最新的窗口观察。",
+        artifact: "Worker · 已授权的应用窗口",
+        example: "重新打开设置后，自动换行仍然开启",
+      },
+      evidence: {
+        description:
+          "将会话结果带回卡片，由审阅人对照验收标准检查重新观察到的状态。",
         artifact: "卡片证据",
-        example: "候选构建 + 重开设置后的观察结果",
+        example: "候选构建 + Mac 与应用 + 实际观察结果",
       },
     },
     web: {
-      card: {
-        description: "约定管理员邀请成员时可以选择「查看者」角色。",
-        artifact: "交付卡片",
-        example: "邀请工作区查看者",
-      },
-      verify: {
+      worker: "Chromium · Browser Host",
+      dispatch: {
         description:
-          "在 Browser 模式打开候选预览，发送测试邀请，再查看邀请列表。",
-        artifact: "浏览器 · 工作区邀请",
+          "将卡片上的内网预览地址和邀请流程交给员工，在会话里选用已安装 Browser Host 的配对 Worker。",
+        artifact: "员工会话 · 执行位置",
+        example: "能访问已获授权的预览站点",
+      },
+      execute: {
+        description:
+          "Browser Host 在这台 Worker 上启动 Chromium 并打开预览。员工发送测试邀请，再查看邀请列表中的角色。",
+        artifact: "Worker · Chromium 预览窗口",
         example: "待接受 · 查看者",
       },
-      review: {
-        description: "核对证据来自候选预览，并确认邀请保留了所选角色。",
+      evidence: {
+        description:
+          "将会话结果带回卡片，由审阅人核对候选预览地址和邀请保留的角色。",
         artifact: "卡片证据",
-        example: "预览地址 + 查看者邀请截图",
+        example: "候选预览地址 + 邀请截图",
       },
     },
     api: {
-      card: {
-        description: "约定已获授权的调用方可以查询订单并看到当前状态。",
-        artifact: "交付卡片",
-        example: "返回订单当前状态",
-      },
-      verify: {
+      worker: "命令执行 · 内网测试环境",
+      dispatch: {
         description:
-          "在测试环境启动候选版本，请求一笔已知订单，对照接口契约检查响应。",
-        artifact: "测试服务 · GET /orders/42",
+          "自定义按卡泳道把契约检查交给数字员工，并通过「命令执行」模式绑定已配对的 Worker。",
+        artifact: "看板 · 自定义泳道",
+        example: "检查测试服务返回的订单状态",
+      },
+      execute: {
+        description:
+          "Worker 在已授权的代码工作区运行测试命令，通过本机网络访问内网测试服务。",
+        artifact: "Worker · GET /orders/42",
         example: '200 OK · {"status":"shipped"}',
       },
-      review: {
-        description: "按接口契约审阅响应，并核对测试环境使用的代码版本。",
+      evidence: {
+        description:
+          "在卡片记录响应和退出状态。审阅人核对测试所用的具体版本，并按契约检查响应。",
         artifact: "卡片证据",
-        example: "候选提交 + 测试请求与响应",
+        example: "候选提交 + 测试命令 + 响应",
       },
     },
   },
 };
-
-export function deliveryScenarioExample(
-  scenario: DeliveryScenario,
-  zh: boolean,
-) {
-  return examples[zh ? "zh-cn" : "en"][scenario];
-}

@@ -31,6 +31,8 @@ To let AI Workforce pick an available computer from the devices you have paired,
 
 For Android and iOS simulator setup and verification, see [Mobile automation](/worker/mobile/).
 
+For examples of using a Worker with a delivery card, see [Delivery scenarios](/software-factory/overview/#delivery-scenarios).
+
 ## Record a device session
 
 Get a worker build that includes session recording from your deployment operator. The `v0.1.0` release predates the recorder. In an ordinary device session, the worker advertises the recording tool for the authorized target when its recorder is available.

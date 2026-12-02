@@ -12,7 +12,7 @@ translation:
 
 import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
 
-Use the Software Factory to move a mobile application change from a confirmed card to a reviewed candidate. The development employee works in an authorized repository and execution environment. A verification employee installs the candidate on an authorized Android Emulator or iOS Simulator, runs the agreed flow, and records the evidence needed for a release decision.
+Use a self-hosted Worker to verify the candidate on the simulator attached to a machine you manage. The delivery board supplies the candidate and the acceptance criteria. The employee uses the selected Worker's mobile tools to inspect the simulator and, where supported, interact with it. The board records the result for the card.
 
 The delivery card keeps the application scope, candidate revision, target simulator, test data, observed results, and human decision together. The [Worker mobile automation guide](/worker/mobile/) covers device pairing and tool details.
 
@@ -32,10 +32,14 @@ Mobile app delivery fits work such as:
 
 1. Confirm the target platform, application identifier, candidate build, test data, and observable acceptance criteria.
 2. Let the development stage implement the change and record the candidate revision or build output.
-3. Install the candidate on the selected simulator in the test deployment stage.
-4. Run the agreed flow in the testing stage. Use fresh observations for each interaction and record the result of each step.
+3. Install the candidate on the selected simulator using the configured test environment and record the installed build.
+4. The verification lane uses the bound Worker to run the agreed checks on that simulator. Verify the installed candidate first, then use fresh observations to check each action's effect.
 5. Attach the candidate revision, simulator identity, screenshots, logs, recording references, and verification result to the delivery record.
 6. Review the evidence and decide whether to merge, release, or return the card for changes.
+
+## Bind a simulator Worker to a card lane
+
+Pair the simulator using the [Worker mobile automation guide](/worker/mobile/). In the delivery project's lane settings, bind a Claude Code employee to a custom per-card verification lane. Under **Execution location**, choose the online simulator Worker. This lane grants the supported mobile verification tools. Use the test environment to prepare the installed candidate before the lane starts.
 
 ## Supported delivery paths
 
@@ -51,11 +55,11 @@ Android interaction is available through `mobile_observe` and `mobile_act`. The 
 For a shopping-list change, write criteria that the verification employee can observe:
 
 ```text
-1. Install the candidate Android package.
+1. In the test environment, install the candidate Android package.
 2. Launch the shopping-list application.
 3. Add “Milk” with quantity 2.
 4. Return to the list and observe “Milk” with quantity 2.
-5. Restart the application and observe that the item is still present.
+5. Restart the app from the test environment and use the Worker to observe that the item is still present.
 6. Save a final screenshot and the candidate revision with the verification result.
 7. If a step fails, save the failure screenshot and the relevant Android log output.
 ```

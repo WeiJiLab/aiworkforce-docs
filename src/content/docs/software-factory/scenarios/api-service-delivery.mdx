@@ -12,7 +12,7 @@ translation:
 
 import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
 
-Use the Software Factory to deliver API and service changes from a confirmed card to a reviewed candidate. The development stage works in the authorized repository and execution environment. Build and test stages run the project checks, exercise the service contract, and collect the runtime evidence needed for release review.
+Use a self-hosted Worker when an API or service check needs a private test network, a local checkout, or tools installed on a machine you manage. The delivery board assigns the check to a digital employee. The Worker runs the authorized test command on that machine, and the lane records the result for the card.
 
 This scenario covers backend services, HTTP APIs, workers, scheduled jobs, and service changes that do not require a browser or mobile simulator as their primary verification surface.
 
@@ -34,8 +34,12 @@ API and service delivery fits work such as:
 2. Implement the change in the authorized repository and record the candidate revision.
 3. Build the candidate and run the repository's unit, integration, contract, and migration checks that apply to the card.
 4. Start or deploy the candidate in the selected test environment.
-5. Exercise the agreed requests or job input and collect response, log, metric, and persistence evidence.
+5. Run the agreed check on the bound Worker. Record the test command, exit status, response or job result, and any logs needed for review.
 6. Review the evidence and decide whether to merge, release, or return the card for changes.
+
+## Bind a Worker for command execution
+
+Pair a machine with the checkout, test tooling, and network access required for the test service. In the delivery project's custom per-card lane, bind a Claude Code employee and select the Worker entry marked **Command execution** under **Execution location**. Record the allowed test command or project test entry point on the card. If the project already runs the necessary checks in CI, you can use its pipeline result as the evidence. See [My machines](/worker/my-machines/) and [Kanban automation workbench](/workflows/kanban-workbench/).
 
 ## Example acceptance criteria
 

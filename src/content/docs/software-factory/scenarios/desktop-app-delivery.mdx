@@ -12,7 +12,7 @@ translation:
 
 import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
 
-Use Desktop app delivery when a change needs to be checked in a native macOS window, such as an editor setting, menu action, or keyboard shortcut. Build the candidate in your usual build environment, then use Computer Use in an employee session to check the agreed behavior on a Mac you manage. Bring the result back to the delivery card for review.
+Use a macOS Worker with Computer Use to verify a candidate in a native app window, such as its settings, menus, or shortcuts. AI Workforce runs the employee session and authorizes its tools. The paired Mac Worker observes the window and sends input to the app you approved on that Mac. Bring the observed result back to the delivery card.
 
 ## How a desktop card moves
 
@@ -23,7 +23,7 @@ Use Desktop app delivery when a change needs to be checked in a native macOS win
 3. In a Claude Code employee session bound to the Mac Worker, inspect the authorized app window, perform the agreed action, and inspect the window again.
 4. Add the candidate build, test steps, observed result, and any available evidence to the card. Review the result and decide whether to accept the change or return it for revision.
 
-Run this check in a regular employee session and attach or link the result on the card. The current board verification tool list excludes Computer Use.
+Use a regular employee session with the Mac selected under **Execution location**. Computer Use is exposed to that device-bound session. Attach or link the session result on the card so the reviewer can see which app and candidate were tested.
 
 ## Connect the Mac for verification
 
@@ -46,6 +46,6 @@ Approve the pairing in the browser and keep the foreground Worker running. In a 
 
 For an editor that remembers Word wrap, enable it, close and reopen Settings, and check that the option remains on. The action receipt confirms input dispatch. Use a fresh observation of the reopened window to verify the setting.
 
-Record the candidate revision or build ID, Mac and app identity, acceptance steps, and the visible result. Attach a screenshot if the verification session makes one available for handoff. If a permission or window error blocks the check, record the step that was blocked and what you observed.
+Record the candidate revision or build ID, Mac and app identity, acceptance steps, and the visible result. Attach a screenshot if the verification session makes one available for handoff. If the Worker supports [desktop session recording](/worker/#record-a-device-session), you can also keep a recording on the Mac and link the evidence available to your reviewer. If a permission or window error blocks the check, record the step that was blocked and what you observed.
 
 Use [Card → pull request](/software-factory/card-to-pr/) for implementation and [Pull request → merge](/software-factory/pr-to-merge/) to bring the result into the team's review.

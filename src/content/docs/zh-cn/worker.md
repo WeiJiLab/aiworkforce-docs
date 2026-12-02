@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
-  sourceHash: "b32426765fd6469282fdc5efdeebf08c3fff9cb1e2ff66f6f19155158550bf20"
+  sourceHash: "de9917f7b1c5938d7c23796b6a9ac615284d1222f51396f44d1dcc367f10f080"
 ---
 
 自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
@@ -31,6 +31,8 @@ translation:
 想让 AI Workforce 从已配对的电脑中选择可用设备，可以[使用执行池](/zh-cn/worker/execution-pools/)。
 
 Android 和 iOS 模拟器的配置与验证步骤见[移动端自动化](/zh-cn/worker/mobile/)。
+
+通过[交付场景](/zh-cn/software-factory/overview/#交付场景)了解如何将 Worker 用在交付卡片上。
 
 ## 录制设备会话
 

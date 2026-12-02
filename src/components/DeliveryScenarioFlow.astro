@@ -1,7 +1,7 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 import {
-  deliveryScenarioExample,
+  deliveryScenarioExamples,
   type DeliveryScenario,
 } from "../lib/delivery-scenarios";
 
@@ -11,24 +11,28 @@ interface Props {
 
 const { scenario } = Astro.props;
 const zh = Astro.locals.starlightRoute.locale === "zh-cn";
-const example = deliveryScenarioExample(scenario, zh);
+const example = deliveryScenarioExamples[zh ? "zh-cn" : "en"][scenario];
 const stages = [
-  { id: "card", label: zh ? "确认卡片" : "Confirm card", icon: "list-format" },
   {
-    id: "verify",
-    label: zh ? "验证候选版本" : "Verify candidate",
-    icon: "magnifier",
+    id: "dispatch",
+    label: zh ? "分派任务" : "Dispatch task",
+    icon: "list-format",
   },
   {
-    id: "review",
-    label: zh ? "审阅证据" : "Review evidence",
+    id: "execute",
+    label: zh ? "Worker 执行" : "Worker executes",
+    icon: "server",
+  },
+  {
+    id: "evidence",
+    label: zh ? "证据回到卡片" : "Evidence on card",
     icon: "approve-check-circle",
   },
 ] as const;
 ---
 
 <fieldset class="scenario-flow">
-  <legend>{zh ? "交付流程示例" : "Example delivery flow"}</legend>
+  <legend>{zh ? "Worker 交付示例" : "Worker delivery example"}</legend>
   <div class="stages">
     {
       stages.map(({ id, label, icon }) => (
@@ -37,10 +41,11 @@ const stages = [
             type="radio"
             name={`delivery-scenario-${scenario}`}
             value={id}
-            checked={id === "card"}
+            checked={id === "dispatch"}
           />
           <Icon name={icon} />
           <span>{label}</span>
+          {id === "execute" && <small>{example.worker}</small>}
         </label>
       ))
     }
@@ -88,12 +93,14 @@ const stages = [
 
   .stages {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
     margin: 0;
   }
 
   .stage {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
@@ -108,6 +115,23 @@ const stages = [
     font-weight: 600;
     line-height: 1.35;
     text-align: center;
+  }
+
+  .stage + .stage::before {
+    position: absolute;
+    inset-inline-end: 100%;
+    inset-block-start: 50%;
+    inline-size: 1rem;
+    border-block-start: 1px solid var(--docs-line-hover);
+    content: "";
+  }
+
+  .stage small {
+    margin: 0;
+    color: var(--sl-color-accent-high);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
   }
 
   .stage input {
@@ -165,9 +189,9 @@ const stages = [
     font-size: 0.875rem;
   }
 
-  .scenario-flow:has(input[value="card"]:checked) [data-stage="card"],
-  .scenario-flow:has(input[value="verify"]:checked) [data-stage="verify"],
-  .scenario-flow:has(input[value="review"]:checked) [data-stage="review"] {
+  .scenario-flow:has(input[value="dispatch"]:checked) [data-stage="dispatch"],
+  .scenario-flow:has(input[value="execute"]:checked) [data-stage="execute"],
+  .scenario-flow:has(input[value="evidence"]:checked) [data-stage="evidence"] {
     visibility: visible;
   }
 
@@ -200,10 +224,6 @@ const stages = [
   }
 
   @media (max-width: 40rem) {
-    .stage {
-      flex-direction: column;
-    }
-
     .panel {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.65rem;

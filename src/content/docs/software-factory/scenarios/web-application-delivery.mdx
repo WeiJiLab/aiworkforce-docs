@@ -12,9 +12,9 @@ translation:
 
 import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
 
-Use the Software Factory to deliver a browser-based application from a confirmed card to a reviewed change. The development stage works in the authorized repository and environment. The verification stage uses the built-in Browser mode to open the target application, exercise the agreed flow, and return the evidence needed for review.
+For a preview hosted on an internal network, run browser verification on a paired Worker that can reach it. AI Workforce runs the employee session. Worker Browser Host opens the candidate in a Chromium instance on the selected machine, where the employee performs the agreed checks.
 
-Browser verification belongs to the same delivery loops as mobile, API, and service work. The scenario changes the execution evidence while the card, handoff, review, and release decisions stay in the delivery workbench.
+For a preview accessible from the built-in Browser mode, you can also verify it there. Choose the execution location according to where the candidate is reachable.
 
 ## When to use this scenario
 
@@ -33,9 +33,13 @@ Web application delivery fits work such as:
 1. Confirm the target application, environment, user role, test data, and observable acceptance criteria.
 2. Implement the change in the authorized repository and record the candidate revision.
 3. Deploy or start the candidate in the environment selected for the card.
-4. Use Browser mode to run the agreed flow and inspect the result.
-5. Attach the candidate revision, target URL, browser results, screenshots, and verification outcome to the delivery record.
+4. In a regular employee session, select the Browser Host Worker under **Execution location**. Have the employee open the approved preview, exercise the agreed flow, and inspect the result.
+5. Bring the candidate revision, target URL, Worker identity, browser results, and available screenshots back to the card.
 6. Review the evidence and decide whether to merge, release, or return the card for changes.
+
+## Choose a Worker that can open the preview
+
+Use a Worker with Browser Host and Chromium installed. Ask the operator to approve the preview's origin on that Worker before you run the check. Confirm that the Worker can reach the candidate and that the session has the test access it needs. See [My machines](/worker/my-machines/) and [Session execution location](/worker/session-execution/).
 
 ## Evidence for review
 
