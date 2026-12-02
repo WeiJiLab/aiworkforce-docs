@@ -8,12 +8,12 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "4c1157574bdc858b0af6ab51a1b0e1291cdb52dd73957f6b2b70dd94a91dad6d"
+  sourceHash: "b1aad4a547b19f34ae18e76377d6502fda1652e371fc3b2e82f3f333f8ee5e4a"
 ---
 
 import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
-当变更需要在 macOS 原生窗口里检查时，例如编辑器设置、菜单操作或快捷键，可采用桌面应用交付流程。在常用的构建环境中产出候选版本，再通过员工会话使用 Computer Use，在你管理的 Mac 上检查约定行为。将结果带回交付卡片供团队审阅。
+通过支持 Computer Use 的 macOS Worker，在原生应用窗口里检查候选版本，例如验证设置、菜单或快捷键。AI Workforce 负责员工会话和工具授权，已配对的 Mac Worker 观察窗口，并在本机向已授权的应用发送输入。将实际观察结果带回交付卡片。
 
 ## 桌面应用卡片如何推进
 
@@ -24,7 +24,7 @@ import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow
 3. 在绑定该 Mac Worker 的 Claude Code 员工会话里，观察已授权的应用窗口，执行约定的操作，再观察一次窗口。
 4. 将候选构建、测试步骤、观察结果和可用证据加入卡片。审阅结果后，决定验收通过还是退回修改。
 
-在普通员工会话中完成验证，然后将结果附到卡片或添加链接。当前看板验收会话的工具列表未包含 Computer Use。
+在普通员工会话的「执行位置」选择目标 Mac。绑定设备的会话会获得 Computer Use 工具。把会话结果附到卡片或添加链接，让审阅人能核对验证的是哪个应用和候选版本。
 
 ## 连接用于验证的 Mac
 
@@ -47,6 +47,6 @@ aiworkforce-device-exec connect --foreground \
 
 以编辑器记住自动换行为例，开启选项后关闭并重新打开设置，检查选项是否仍为开启。操作回执确认了输入已发送。重新观察设置窗口以确认选项状态。
 
-记下候选提交或构建编号、Mac 和应用标识、验收步骤及可见结果。如果验证会话提供可供交接的截图，请附到卡片。如果遇到权限或窗口问题，记录受阻步骤和实际观察到的情况。
+记下候选提交或构建编号、Mac 和应用标识、验收步骤及可见结果。如果验证会话提供可供交接的截图，请附到卡片。如果 Worker 支持[桌面会话录制](/zh-cn/worker/#录制设备会话)，还可以将录制保留在 Mac，并在卡片附上审阅人可以访问的证据。如果遇到权限或窗口问题，记录受阻步骤和实际观察到的情况。
 
 通过[卡片到 PR](/zh-cn/software-factory/card-to-pr/)完成实现，再按 [PR 到合并](/zh-cn/software-factory/pr-to-merge/)的流程将结果带入团队审阅。

@@ -34,16 +34,16 @@ A **card** is the work item these loops hand off. An imported GitHub, GitLab, Yu
 
 ## Delivery scenarios
 
-The same delivery loops support different engineering surfaces. Choose the scenario for the evidence and execution environment the card requires.
+AI Workforce keeps the card, employee session, and review on the platform. When the job needs a simulator, native app, or private network, use a [self-hosted Worker](/worker/) to execute it on a machine you manage. Choose the Worker path for the verification target.
 
-| Scenario                                                                          | What the delivery team verifies                                                                                | Start here               |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| [Mobile app delivery](/software-factory/scenarios/mobile-app-delivery/)           | Android Emulator or iOS Simulator flows, application state, screenshots, logs, and mobile verification results | Mobile app delivery      |
-| [Desktop app delivery](/software-factory/scenarios/desktop-app-delivery/)         | Authorized macOS app windows, native interactions, and observed acceptance results                             | Desktop app delivery     |
-| [Web application delivery](/software-factory/scenarios/web-application-delivery/) | Browser flows, forms, navigation, permissions, visible state, and browser evidence                             | Web application delivery |
-| [API and service delivery](/software-factory/scenarios/api-service-delivery/)     | API contracts, service behavior, jobs, integrations, logs, and runtime results                                 | API and service delivery |
+| Scenario                                                                          | What the Worker runs                                            | Where you select it                            |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
+| [Mobile app delivery](/software-factory/scenarios/mobile-app-delivery/)           | Mobile verification tools for a selected simulator              | Per-card verification lane                     |
+| [Desktop app delivery](/software-factory/scenarios/desktop-app-delivery/)         | Computer Use in an authorized macOS app window                  | Employee session                               |
+| [Web application delivery](/software-factory/scenarios/web-application-delivery/) | Browser Host Chromium on the network that can reach the preview | Employee session                               |
+| [API and service delivery](/software-factory/scenarios/api-service-delivery/)     | Test commands from a checkout with access to the test service   | Custom per-card lane in Command execution mode |
 
-A scenario describes how to prepare, verify, and review a type of change. Collaboration templates and delivery loops still determine the card stages, handoffs, and human decisions.
+Each scenario shows how the check reaches the Worker and what evidence goes back to the card.
 
 ## Choose a collaboration template
 
