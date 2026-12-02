@@ -1,0 +1,51 @@
+---
+title: "Desktop app delivery"
+description: "Verify a macOS desktop candidate through an authorized app window and record the result on its delivery card."
+sidebar:
+  label: Desktop app delivery
+last_verified: "2026-12-02"
+translation:
+  source: en
+  status: complete
+  sourceVersion: "2026-12-02"
+---
+
+import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
+
+Use Desktop app delivery when a change needs to be checked in a native macOS window, such as an editor setting, menu action, or keyboard shortcut. Build the candidate in your usual build environment, then use Computer Use in an employee session to check the agreed behavior on a Mac you manage. Bring the result back to the delivery card for review.
+
+## How a desktop card moves
+
+<DeliveryScenarioFlow scenario="desktop" />
+
+1. Confirm the app, its bundle ID, the candidate build, and what should be visible after each action.
+2. Build the candidate and record the revision or build ID on the card. Open that build on the Mac selected for verification.
+3. In a Claude Code employee session bound to the Mac Worker, inspect the authorized app window, perform the agreed action, and inspect the window again.
+4. Add the candidate build, test steps, observed result, and any available evidence to the card. Review the result and decide whether to accept the change or return it for revision.
+
+Run this check in a regular employee session and attach or link the result on the card. The current board verification tool list excludes Computer Use.
+
+## Connect the Mac for verification
+
+Ask your deployment operator for a platform deployment and macOS Worker build that support Computer Use. The Worker build needs the bundled Computer Use helper. On the Mac, grant the terminal that runs the foreground Worker **Accessibility** and **Screen Recording** permissions in System Settings.
+
+Use a separate device connection and private state directory for the target app. Replace the example paths, platform address, and bundle ID. The bundle ID limits Computer Use to that app’s windows.
+
+```bash
+aiworkforce-device-exec connect --foreground \
+  --workspace /absolute/project/path \
+  --platform https://platform.example.org \
+  --state-dir /absolute/private/desktop-state \
+  --name "Mac · Desktop app verification" \
+  --computer-application com.example.Editor
+```
+
+Approve the pairing in the browser and keep the foreground Worker running. In a new Claude Code employee session, select the online Mac under **Execution location** before sending the first message. Ask the employee to check access and inspect the candidate window before running the acceptance steps. See [My machines](/worker/my-machines/) and [Session execution location](/worker/session-execution/).
+
+## Capture evidence for review
+
+For an editor that remembers Word wrap, enable it, close and reopen Settings, and check that the option remains on. The action receipt confirms input dispatch. Use a fresh observation of the reopened window to verify the setting.
+
+Record the candidate revision or build ID, Mac and app identity, acceptance steps, and the visible result. Attach a screenshot if the verification session makes one available for handoff. If a permission or window error blocks the check, record the step that was blocked and what you observed.
+
+Use [Card → pull request](/software-factory/card-to-pr/) for implementation and [Pull request → merge](/software-factory/pr-to-merge/) to bring the result into the team's review.

@@ -10,6 +10,8 @@ translation:
   sourceVersion: "2026-12-02"
 ---
 
+import DeliveryScenarioFlow from "../../../../components/DeliveryScenarioFlow.astro";
+
 Use the Software Factory to deliver API and service changes from a confirmed card to a reviewed candidate. The development stage works in the authorized repository and execution environment. Build and test stages run the project checks, exercise the service contract, and collect the runtime evidence needed for release review.
 
 This scenario covers backend services, HTTP APIs, workers, scheduled jobs, and service changes that do not require a browser or mobile simulator as their primary verification surface.
@@ -25,6 +27,8 @@ API and service delivery fits work such as:
 - diagnosing a service error with logs and a reproducible request
 
 ## How an API or service card moves
+
+<DeliveryScenarioFlow scenario="api" />
 
 1. Confirm the endpoint or service boundary, request and response contract, permissions, test data, and failure cases.
 2. Implement the change in the authorized repository and record the candidate revision.

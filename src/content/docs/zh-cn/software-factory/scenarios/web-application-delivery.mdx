@@ -8,8 +8,10 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "06d0adc494b48265f0e3a379957f5dd1c4455aabfee97fc94866471676f70e59"
+  sourceHash: "f039834acee1abccb21345215e008d7801b32b1672f3b68fe5ba8ad99b9ea9b4"
 ---
+
+import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
 软件工厂可以把基于浏览器的应用从已确认卡片推进到经过审阅的变更。开发阶段在已授权的仓库和环境中工作。测试验证阶段使用内置 Browser 模式打开目标应用，执行约定流程，并返回审阅所需的证据。
 
@@ -26,6 +28,8 @@ Web 应用交付适合以下工作：
 - 在发布前收集截图和浏览器结果
 
 ## Web 卡片如何推进
+
+<DeliveryScenarioFlow scenario="web" />
 
 1. 确认目标应用、环境、用户角色、测试数据和可观察的验收标准。
 2. 在已授权仓库和环境中实现变更，并记录候选提交。

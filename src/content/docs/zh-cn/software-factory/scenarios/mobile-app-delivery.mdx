@@ -8,8 +8,10 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "70333a6f33ff922d7461d36580b9e87bfda663e669a72c5a13df947f8e5d49d5"
+  sourceHash: "14b8d1ec8299308e69c1c3fa27858864ce0db76f627ca85ad13e2964af794eda"
 ---
+
+import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
 软件工厂可以把移动端应用变更从已确认卡片推进到经过审阅的候选版本。开发员工在已授权的仓库和执行环境中工作。测试验证员工把候选应用安装到已授权的 Android 模拟器或 iOS Simulator，执行约定流程，并记录发布决定所需的证据。
 
@@ -27,17 +29,7 @@ translation:
 
 ## 移动端卡片如何推进
 
-```mermaid
-flowchart TD
-    brief["已确认的移动端需求"] --> code["实现变更"]
-    code --> build["构建候选版本"]
-    build --> install["安装到已授权模拟器"]
-    install --> flow["执行约定的移动端流程"]
-    flow --> evidence["采集截图、日志和结果"]
-    evidence --> review["审阅证据"]
-    review -->|发布| merge["合并或发布"]
-    review -->|需要修改| code
-```
+<DeliveryScenarioFlow scenario="mobile" />
 
 1. 确认目标平台、应用标识、候选构建、测试数据和可观察的验收标准。
 2. 让开发阶段实现变更，并记录候选提交或构建产物。

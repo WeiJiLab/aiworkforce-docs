@@ -1,0 +1,52 @@
+---
+title: "桌面应用交付"
+description: "在已授权的 macOS 应用窗口中验证桌面候选版本，并将结果记到交付卡片。"
+sidebar:
+  label: 桌面应用交付
+last_verified: "2026-12-02"
+translation:
+  source: en
+  status: complete
+  sourceVersion: "2026-12-02"
+  sourceHash: "4c1157574bdc858b0af6ab51a1b0e1291cdb52dd73957f6b2b70dd94a91dad6d"
+---
+
+import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
+
+当变更需要在 macOS 原生窗口里检查时，例如编辑器设置、菜单操作或快捷键，可采用桌面应用交付流程。在常用的构建环境中产出候选版本，再通过员工会话使用 Computer Use，在你管理的 Mac 上检查约定行为。将结果带回交付卡片供团队审阅。
+
+## 桌面应用卡片如何推进
+
+<DeliveryScenarioFlow scenario="desktop" />
+
+1. 确认目标应用、Bundle ID、候选构建，以及每步操作后应观察到的结果。
+2. 构建候选版本，并在卡片记录提交或构建编号。在选定的验证 Mac 上打开该版本。
+3. 在绑定该 Mac Worker 的 Claude Code 员工会话里，观察已授权的应用窗口，执行约定的操作，再观察一次窗口。
+4. 将候选构建、测试步骤、观察结果和可用证据加入卡片。审阅结果后，决定验收通过还是退回修改。
+
+在普通员工会话中完成验证，然后将结果附到卡片或添加链接。当前看板验收会话的工具列表未包含 Computer Use。
+
+## 连接用于验证的 Mac
+
+向部署管理员获取支持 Computer Use 的平台部署和 macOS Worker 构建。Worker 构建需自带 Computer Use 助手程序。在 Mac 的「系统设置」中，为前台运行 Worker 的终端授予「辅助功能」和「屏幕录制」权限。
+
+为目标应用单独配对设备，并使用独立的私有状态目录。替换示例中的路径、平台地址和 Bundle ID。Computer Use 的操作范围由 Bundle ID 限定在该应用的窗口内。
+
+```bash
+aiworkforce-device-exec connect --foreground \
+  --workspace /absolute/project/path \
+  --platform https://platform.example.org \
+  --state-dir /absolute/private/desktop-state \
+  --name "Mac · 桌面应用验证" \
+  --computer-application com.example.Editor
+```
+
+在浏览器中确认配对，并保持 Worker 在前台运行。在新的 Claude Code 员工会话中，发送首条消息前，通过「执行位置」选择这台在线 Mac。让员工先检查权限和候选版本的窗口，再开始验收。参见[我的设备](/zh-cn/worker/my-machines/)和[会话执行位置](/zh-cn/worker/session-execution/)。
+
+## 留存证据供审阅
+
+以编辑器记住自动换行为例，开启选项后关闭并重新打开设置，检查选项是否仍为开启。操作回执确认了输入已发送。重新观察设置窗口以确认选项状态。
+
+记下候选提交或构建编号、Mac 和应用标识、验收步骤及可见结果。如果验证会话提供可供交接的截图，请附到卡片。如果遇到权限或窗口问题，记录受阻步骤和实际观察到的情况。
+
+通过[卡片到 PR](/zh-cn/software-factory/card-to-pr/)完成实现，再按 [PR 到合并](/zh-cn/software-factory/pr-to-merge/)的流程将结果带入团队审阅。

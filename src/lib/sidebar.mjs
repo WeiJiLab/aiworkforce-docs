@@ -87,6 +87,7 @@ export const PORTALS = {
             "交付场景",
             [
               "software-factory/scenarios/mobile-app-delivery",
+              "software-factory/scenarios/desktop-app-delivery",
               "software-factory/scenarios/web-application-delivery",
               "software-factory/scenarios/api-service-delivery",
             ],
