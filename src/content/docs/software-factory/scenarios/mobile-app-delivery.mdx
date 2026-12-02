@@ -1,0 +1,114 @@
+---
+title: "Mobile app delivery"
+description: "Deliver Android and iOS application changes through authorized build, simulator, verification, and evidence stages."
+sidebar:
+  label: Mobile app delivery
+last_verified: "2026-12-02"
+translation:
+  source: en
+  status: complete
+  sourceVersion: "2026-12-02"
+---
+
+Use the Software Factory to move a mobile application change from a confirmed card to a reviewed candidate. The development employee works in an authorized repository and execution environment. A verification employee installs the candidate on an authorized Android Emulator or iOS Simulator, runs the agreed flow, and records the evidence needed for a release decision.
+
+The delivery card keeps the application scope, candidate revision, target simulator, test data, observed results, and human decision together. The [Worker mobile automation guide](/worker/mobile/) covers device pairing and tool details.
+
+## When to use this scenario
+
+Mobile app delivery fits work such as:
+
+- implementing a feature in an Android or iOS application
+- checking a smoke flow after a candidate build
+- validating login, forms, lists, scrolling, and state persistence
+- diagnosing a failed interaction with screenshots and device logs
+- reviewing a candidate before merge or release
+
+## How a mobile card moves
+
+```mermaid
+flowchart TD
+    brief["Confirmed mobile requirement"] --> code["Implement change"]
+    code --> build["Build candidate"]
+    build --> install["Install on authorized simulator"]
+    install --> flow["Run agreed mobile flow"]
+    flow --> evidence["Collect screenshots, logs, and results"]
+    evidence --> review["Review evidence"]
+    review -->|Release| merge["Merge or release"]
+    review -->|Changes needed| code
+```
+
+1. Confirm the target platform, application identifier, candidate build, test data, and observable acceptance criteria.
+2. Let the development stage implement the change and record the candidate revision or build output.
+3. Install the candidate on the selected simulator in the test deployment stage.
+4. Run the agreed flow in the testing stage. Use fresh observations for each interaction and record the result of each step.
+5. Attach the candidate revision, simulator identity, screenshots, logs, recording references, and verification result to the delivery record.
+6. Review the evidence and decide whether to merge, release, or return the card for changes.
+
+## Supported delivery paths
+
+| Target           | Typical checks                                                                                                     | Execution evidence                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Android Emulator | Screen and UI-tree inspection, taps, swipes, printable ASCII input, Android keys, and application lifecycle checks | Screenshots, operation receipts, Android logs, and mobile recordings when the Worker build provides recording  |
+| iOS Simulator    | Simulator screenshots and checks performed by the authorized build or test environment                             | Screenshots, simulator identity, build or test output, and recordings when the Worker build provides recording |
+
+Android interaction is available through `mobile_observe` and `mobile_act`. The iOS Simulator connection currently provides `mobile_ios_observe` screenshots. Confirm the deployed Worker build before using newer mobile assertions, accessibility-tree support, or application lifecycle operations in a card.
+
+## Example acceptance criteria
+
+For a shopping-list change, write criteria that the verification employee can observe:
+
+```text
+1. Install the candidate Android package.
+2. Launch the shopping-list application.
+3. Add “Milk” with quantity 2.
+4. Return to the list and observe “Milk” with quantity 2.
+5. Restart the application and observe that the item is still present.
+6. Save a final screenshot and the candidate revision with the verification result.
+7. If a step fails, save the failure screenshot and the relevant Android log output.
+```
+
+Keep platform, package or bundle identifier, test data, and cleanup rules on the card. A person should be able to review the acceptance criteria without reading the employee conversation.
+
+## Evidence for review
+
+A mobile verification record should include:
+
+- candidate revision or build identifier
+- Worker and simulator identity
+- installation, launch, termination, or cleanup result when used
+- action receipts and fresh observation references
+- screenshots at the agreed checkpoints
+- UI-tree or semantic assertion output when the deployed Worker supports it
+- Android or iOS diagnostic output available to the test environment
+- recording reference and media status when recording is enabled
+- verification result and human decision
+
+Use screenshots to review the visible state. Use UI trees or semantic assertions for stable element checks when the selected Worker supports them. Use logs and recordings to investigate failures and explain what happened during a multi-step flow.
+
+## Environment requirements
+
+Prepare these resources before dispatching the card:
+
+- an online Worker with the required mobile capability
+- an authorized workspace and repository
+- an Android Emulator or iOS Simulator selected for the session
+- Android SDK Platform-Tools for Android execution
+- Xcode and `xcrun simctl` for iOS Simulator execution
+- a build command or pipeline that produces the candidate application
+- test accounts and deterministic test data
+- a verification session with access to the required evidence tools
+
+Use [Runtime management](/deployment/runtime-environments/) to choose an execution location, [Development environments](/software-factory/environments/) to define the evidence boundary, and [Session execution location](/worker/session-execution/) to select the Worker for a session.
+
+## Current boundaries
+
+- The stable interactive path is Android Emulator automation through an authorized Worker.
+- The current iOS Worker path provides Simulator screenshots. Installation, launch, and interaction of iOS candidates depend on the authorized build or test environment and the deployed Worker version.
+- Android text input currently targets printable ASCII. Validate Chinese, emoji, and complex IME flows separately.
+- The current mobile Worker path targets simulators. Treat physical Android and iPhone coverage as a separate environment requirement.
+- Board verification uses a dedicated tool allowlist. Session recording may be unavailable in that session, so capture the screenshots and evidence references exposed by the verification environment.
+
+## Continue with the delivery path
+
+Start with [Requirements → card](/software-factory/requirements-to-card/) to record the mobile scope and acceptance criteria. Continue with [Card → pull request](/software-factory/card-to-pr/) for implementation and [Pull request → merge](/software-factory/pr-to-merge/) for candidate verification and release review.

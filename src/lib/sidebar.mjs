@@ -83,10 +83,22 @@ export const PORTALS = {
         items: [
           "software-factory/overview",
           nested(
-            "Collaboration templates",
-            "协作模板",
+            "Delivery scenarios",
+            "交付场景",
             [
-              "software-factory/templates",
+              "software-factory/scenarios/mobile-app-delivery",
+              "software-factory/scenarios/web-application-delivery",
+              "software-factory/scenarios/api-service-delivery",
+            ],
+            false,
+          ),
+          nested("Collaboration templates", "协作模板", [
+            "software-factory/templates",
+          ]),
+          nested(
+            "Delivery loops",
+            "交付回路",
+            [
               "software-factory/requirements-to-card",
               "software-factory/card-to-pr",
               "software-factory/pr-to-merge",
@@ -94,11 +106,13 @@ export const PORTALS = {
             ],
             false,
           ),
-          "workflows/issue-automation",
-          "workflows/kanban-workbench",
-          "workflows/pull-request-automation",
-          "recipes/issue-to-pr",
-          nested("Software Factory path", "软件工厂路径", [
+          nested("Board workflows", "看板工作流", [
+            "workflows/issue-automation",
+            "workflows/kanban-workbench",
+            "workflows/pull-request-automation",
+            "recipes/issue-to-pr",
+          ]),
+          nested("Delivery lifecycle", "交付生命周期", [
             "software-factory/intake",
             "software-factory/dispatch",
             "software-factory/orchestration",

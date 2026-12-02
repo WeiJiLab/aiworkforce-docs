@@ -4,8 +4,8 @@ description: "把需求、实现、审阅和反馈连成可以重复的交付流
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-21"
-  sourceHash: "39f74657a85fc5084f6ae78eabaeb7992d9fc24c818d40bd6e487066391de102"
+  sourceVersion: "2026-12-02"
+  sourceHash: "221ec5f7231c253b5f7fc3e2fda992ff4206906800c459802c394ddcd834da75"
 ---
 
 import SoftwareFactoryLoop from "../../../../components/SoftwareFactoryLoop.astro";
@@ -32,6 +32,18 @@ AI Workforce 由专业数字员工、研发协作与交付体系、企业级运�
 <SoftwareFactoryLoop locale="zh-cn" />
 
 **卡片**是这些回路交接的工作项。导入的 GitHub、GitLab、云效、Jira 或 Linear 事项，在转入项目并确认之后成为这张卡片。卡片保留已确认的范围、会话、代码引用、测试记录和人工决定。
+
+## 交付场景
+
+同一组交付回路可以服务不同的工程对象。根据卡片需要的执行环境和证据类型选择场景。
+
+| 场景                                                                        | 交付团队验证什么                                                          | 从这里开始     |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------- |
+| [移动端应用交付](/zh-cn/software-factory/scenarios/mobile-app-delivery/)    | Android 模拟器或 iOS Simulator 流程、应用状态、截图、日志和移动端验证结果 | 移动端应用交付 |
+| [Web 应用交付](/zh-cn/software-factory/scenarios/web-application-delivery/) | 浏览器流程、表单、导航、权限、可见状态和浏览器证据                        | Web 应用交付   |
+| [API 与服务交付](/zh-cn/software-factory/scenarios/api-service-delivery/)   | API 契约、服务行为、任务、集成、日志和运行结果                            | API 与服务交付 |
+
+场景页说明一类变更如何准备环境、执行验证和审阅证据。卡片阶段、交接和人工决定仍由协作模板与交付回路定义。
 
 ## 选择协作模板
 

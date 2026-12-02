@@ -4,7 +4,7 @@ description: "Connect requirements, implementation, review, and feedback into a 
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-21"
+  sourceVersion: "2026-12-02"
 ---
 
 import SoftwareFactoryLoop from "../../../components/SoftwareFactoryLoop.astro";
@@ -31,6 +31,18 @@ Lane employees carry a requirement to a reviewed change. A connected pipeline de
 <SoftwareFactoryLoop locale="en" />
 
 A **card** is the work item these loops hand off. An imported GitHub, GitLab, Yunxiao, Jira, or Linear issue becomes that card when you route it to a project and confirm it. The card keeps the confirmed scope, the session, the code reference, the test record, and the human decision.
+
+## Delivery scenarios
+
+The same delivery loops support different engineering surfaces. Choose the scenario for the evidence and execution environment the card requires.
+
+| Scenario                                                                          | What the delivery team verifies                                                                                | Start here               |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| [Mobile app delivery](/software-factory/scenarios/mobile-app-delivery/)           | Android Emulator or iOS Simulator flows, application state, screenshots, logs, and mobile verification results | Mobile app delivery      |
+| [Web application delivery](/software-factory/scenarios/web-application-delivery/) | Browser flows, forms, navigation, permissions, visible state, and browser evidence                             | Web application delivery |
+| [API and service delivery](/software-factory/scenarios/api-service-delivery/)     | API contracts, service behavior, jobs, integrations, logs, and runtime results                                 | API and service delivery |
+
+A scenario describes how to prepare, verify, and review a type of change. Collaboration templates and delivery loops still determine the card stages, handoffs, and human decisions.
 
 ## Choose a collaboration template
 
