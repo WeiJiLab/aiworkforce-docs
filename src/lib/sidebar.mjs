@@ -138,19 +138,6 @@ export const PORTALS = {
         ],
       },
       {
-        label: "Run Workflows",
-        zh: "运行工作流",
-        collapsed: true,
-        items: [
-          "deployment/runtime-environments",
-          "software-factory/harness",
-          "software-factory/environments",
-          "software-factory/cicd",
-          "automate/runs-recovery",
-          "software-factory/evidence",
-        ],
-      },
-      {
         label: "Deploy Managed Agents",
         zh: "部署托管智能体",
         collapsed: true,
