@@ -5,10 +5,12 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-18"
-  sourceHash: "7dd5b0374db6aba4bbd65da7cc1901576278ad70c5503d077bdd6077301aabaa"
+  sourceHash: "989bc13bbac1e3abc3fe480650f7969176d4037e3d83fbe607b12323701a4b45"
 ---
 
 业务验证问的是：对需要该结果的人来说，变更是否做了已确认需求所说的事。测试可以支持这个答案。测试不能代替它。当前工作台记录需求、测试结果和人工决定。它不包含单独的业务验证产品、指标目录或自动验收分数。
+
+选定的 Worker 和会话提供相应能力时，浏览器、模拟器和桌面检查可以增加直接观察和录屏。通过[通过 Worker 验证](/zh-cn/verify/)确定目标、证据和结果边界。
 
 ## 使用你已经确认的标准
 

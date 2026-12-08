@@ -11,6 +11,8 @@ translation:
 
 A self-hosted Worker lets an employee run tools on a macOS or Linux computer you operate. You start sessions and read results in AI Workforce. The platform handles the conversation, model calls, and authorization. Your Worker executes the commands.
 
+For tasks that exercise a running application and return acceptance evidence, start with [Verify with a Worker](/verify/).
+
 ## Who should use a self-hosted Worker
 
 Select your computer when a task needs a checkout or test service on your private network, hardware attached to that computer, or a build that must run as its OS user. Choose platform execution when the task only needs services already connected to the platform.

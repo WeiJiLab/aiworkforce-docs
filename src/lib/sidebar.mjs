@@ -127,6 +127,12 @@ export const PORTALS = {
         ],
       },
       {
+        label: "Verify",
+        zh: "验证",
+        collapsed: false,
+        items: ["verify/index", "verify/browser", "verify/evidence"],
+      },
+      {
         label: "Automate Work",
         zh: "自动化工作",
         collapsed: true,

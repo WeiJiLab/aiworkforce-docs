@@ -9,6 +9,8 @@ translation:
 
 Business verification asks whether the change does what the confirmed requirement said, for the people who needed that outcome. Tests can support that answer. They do not replace it. The current workbench records requirements, test results, and human decisions. It does not include a separate business-verification product, a metric catalog, or an automatic acceptance score.
 
+Browser, simulator, and desktop checks can add direct observations and recordings when the selected Worker and session expose them. Use [Verify with a Worker](/verify/) to define the target, evidence, and result boundaries.
+
 ## Use the criteria you already confirmed
 
 Start from the identifiers and observable behavior written at intake. [Requirements writing](/learn/requirements-writing/) is the method. On the card, keep those criteria visible in the development session. A design note that mentions a behavior does not add it to the agreed scope.

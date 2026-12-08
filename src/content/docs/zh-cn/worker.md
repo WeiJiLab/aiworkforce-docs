@@ -7,10 +7,12 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
-  sourceHash: "de9917f7b1c5938d7c23796b6a9ac615284d1222f51396f44d1dcc367f10f080"
+  sourceHash: "ef899f5c873200f635f39e9192dba563c9b80e5e4bd01df8f79ac9ae280b0954"
 ---
 
 自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
+
+任务需要操作运行中的应用并返回验收证据时，从[通过 Worker 验证](/zh-cn/verify/)开始。
 
 ## 谁应该使用自托管 Worker
 
