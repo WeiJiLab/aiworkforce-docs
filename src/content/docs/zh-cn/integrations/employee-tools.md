@@ -6,8 +6,8 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-19"
-  sourceHash: "c1b179f5a2ee2b8e5d7f59a35c6fbe2ea7ce3f226343d93b60f5da13629fb871"
+  sourceVersion: "2026-12-08"
+  sourceHash: "0440d0fcc7a04ecda67f49f3c42ae0c0a78dc9cafb41a3aa78422b75e737f425"
 ---
 
 员工可以使用已配置 MCP 服务提供的工具。需要在产品中选择或检查已有连接时，按本文操作。在 Agent 包中声明依赖的构建者应阅读 [MCP 服务](/zh-cn/build/mcp-integration/)。配置协议端点的操作者应阅读 [MCP 集成](/zh-cn/integrations/mcp/)。
@@ -31,6 +31,14 @@ translation:
 工具没有出现时，先检查预期的模板或插件配置是否真正应用到了员工。需要授权时，完成或重新连接外部账号。目录中有该服务、连接检查成功，都不代表可以访问外部账号下的全部资源，还应核对账号权限。
 
 给员工分配会写入其他系统的任务前，先尝试一次小范围读取，保留会话和工具结果，以说明成功或失败的环节。配置本身需要修正时，将服务名称和错误上下文交给模板维护者。
+
+## 验证 Jenkins 构建
+
+1. 确认员工能看到 Jenkins 工具，在员工会话里用 `getJob` 读取一个获准访问的测试 Job。
+2. 确认账号有构建权限后，在该 Job 上调用一次 `triggerBuild`。记录返回的队列 ID，用 `getQueueItem` 查到构建号。
+3. 用同一构建号调用 `getBuild` 和 `getBuildLog`，核对最终结果和日志。如果任务归档了构建产物，也按这个构建号检查。
+
+接入步骤见 [Jenkins MCP 配置](/zh-cn/integrations/mcp/#示例连接外部-jenkins-mcp-服务)。
 
 ## 相关文档
 
