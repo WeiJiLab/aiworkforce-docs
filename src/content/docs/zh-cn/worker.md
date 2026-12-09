@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
-  sourceHash: "4dbd667f38685ff744210d9194a73bab5d8d64bf691d8aefe8638793d32d4379"
+  sourceHash: "c85afd96b2de8bdbc20aba0449689ca0b2a470762bde426fbdea2c144e2e69ab"
 ---
 
 自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
@@ -42,7 +42,7 @@ Android 和 iOS 模拟器的配置与验证步骤见[移动端自动化](/zh-cn/
 
 | 目标                  | Agent 工具                        | Worker 端依赖与产物                                                                                     |
 | --------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Android 和 iOS 模拟器 | `mcp__device__phone_recording`   | 输出 H.264 MP4。见[移动端录制配置](/zh-cn/worker/mobile/#录制移动端会话)。                              |
+| Android 和 iOS 模拟器 | `mcp__device__phone_recording`    | 输出 H.264 MP4。见[移动端录制配置](/zh-cn/worker/mobile/#录制移动端会话)。                              |
 | Chromium 浏览器       | `mcp__device__browser_recording`  | Worker Browser Host 安装 Playwright 的 Chromium 和 FFmpeg。每个由该 Agent 打开的录制页面输出一个 WebM。 |
 | macOS 应用窗口        | `mcp__device__computer_recording` | Worker 进程的 `PATH` 中有 FFmpeg，并获得 macOS 屏幕录制权限。输出已授权窗口的 H.264 MP4。               |
 
