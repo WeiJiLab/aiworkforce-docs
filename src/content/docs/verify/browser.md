@@ -33,15 +33,14 @@ See [My machines](/worker/my-machines/) and [Session execution location](/worker
 
 Use the AiWorkforce Chrome extension when verification depends on an existing browser session, such as a user's SSO login or a page already open in Chrome. Chrome and the Worker must run on the same macOS or Linux machine under the same operating-system user.
 
-The Worker pair flow is bounded to a selected tab:
+The Worker receives access to the tabs you select for the current turn.
 
 1. Install the extension and register the Native Messaging Host for that Worker.
-2. In the employee session, ask the employee to call `chrome_tab_connect`.
-3. Open the extension's web collection tool, select one page, enter the short-lived pairing code, and authorize it.
-4. Let the employee observe, find, read, or click elements from a fresh observation of the approved document.
-5. Revoke access by disconnecting, closing the tool, or ending or cancelling the execution.
+2. In the Platform employee session, select that Worker. Use `@` or the Chrome button in the composer to choose the tabs to authorize.
+3. Send the message. Platform connects the Worker for that turn, and the employee can observe, find, read, or click elements in the approved documents.
+4. Use **Revoke control of [tab title]** in the composer to stop new browser actions. Finishing or cancelling the execution closes the connection.
 
-The current Worker tools authorize that one selected document. Navigation or reloads can require a fresh observation and new authorization. The extension does not read cookies, storage, password values, or current form values as part of page collection.
+Navigation or reloads can require a fresh observation and new authorization. The extension does not read cookies, storage, password values, or current form values when attaching a page to a chat message.
 
 The Chrome tab connector is an interaction path. It currently does not expose session recording for the user-selected tab. Use Browser Host when a browser recording is a required artifact, and state that limitation in the verification brief instead of treating the two paths as interchangeable.
 

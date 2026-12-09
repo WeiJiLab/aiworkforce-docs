@@ -8,7 +8,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-08"
-  sourceHash: "22a005df994b125397889bd2af4e6d2aea6ebc4535bb1c21cc21358c7fafed69"
+  sourceHash: "d86d02ff3a248c9fe6ffe9c8bc95feada1eb17a0283fdd713b40a7571e3d71bc"
 ---
 
 浏览器验证会话需要可访问的目标和明确的授权边界。AI Workforce 提供两条 Worker 路径：由 Worker 拥有的隔离浏览器，以及用户选中并批准的 Chrome 标签页。
@@ -34,15 +34,14 @@ Browser Host 将每个 Agent 的浏览器上下文与用户 Chrome 配置隔离�
 
 当验证依赖已有浏览器会话时使用 AiWorkforce Chrome 扩展，例如现有 SSO 登录态或已经在 Chrome 打开的页面。Chrome 与 Worker 必须在同一台 macOS 或 Linux 机器上，并使用同一操作系统用户运行。
 
-Worker 配对流程只授权选定的一个标签页：
+Worker 可操作你为本轮消息选择的标签页。
 
 1. 安装扩展并为该 Worker 注册 Native Messaging Host。
-2. 在员工会话中让员工调用 `chrome_tab_connect`。
-3. 打开扩展的网页采集工具，选中一个页面，输入短时配对码并授权。
-4. 让员工基于已授权文档的新观察执行页面观察、查找、读取或点击。
-5. 通过断开连接、关闭工具，或结束、取消执行来撤销授权。
+2. 在 Platform 员工会话中选择该 Worker，然后通过消息输入框中的 `@` 或 Chrome 按钮选择要授权的标签页。
+3. 发送消息后，Platform 会为本轮执行连接 Worker。员工可在已授权的文档中观察、查找、读取或点击元素。
+4. 在消息输入框中点击「撤销标签页授权」可阻止新的浏览器操作。执行结束或取消后，连接会关闭。
 
-当前 Worker 工具只授权这一份选定文档。页面导航或重载后，可能需要重新观察和重新授权。扩展采集网页时不会读取 Cookie、Storage、密码输入值或表单当前值。
+页面导航或重载后，可能需要重新观察和重新授权。将网页附加到聊天消息时，扩展不会读取 Cookie、Storage、密码输入值或表单当前值。
 
 Chrome 标签页连接是操作入口。当前它不会为用户选定标签页声明会话录制。若录屏是必需证据，请使用 Browser Host，并在验证说明中写明这一限制，不要把两条路径当成可互换方式。
 
