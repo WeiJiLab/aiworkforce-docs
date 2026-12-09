@@ -48,14 +48,14 @@ The Worker finds `xcrun` on its `PATH`. You can also supply its absolute path wi
 
 Approve the device in the browser and keep the foreground process running. Once it is online, select the simulator under **Execution location** before sending the first message. Ask the employee to inspect the current screen. See [Session execution location](/worker/session-execution/).
 
-- On Android, `mobile_observe` returns a screenshot and the UI tree. `mobile_act` uses a fresh observation ID to send input such as taps or swipes.
-- On iOS, `mobile_ios_observe` returns a screenshot and the selected simulator’s UDID.
+- On Android, `phone_observe` returns a screenshot and the UI tree. `phone_act` uses a fresh observation ID to send input such as taps or swipes.
+- On iOS, `phone_ios_observe` returns a screenshot and the selected simulator’s UDID.
 
 ## Record a mobile session
 
 Use a Worker build that includes session recording. The `v0.1.0` release predates the recorder. For Android, install `scrcpy` on the Worker process’s `PATH` and reconnect the Worker if it is already running. On iOS, the Worker records the selected simulator using `xcrun simctl`.
 
-In an ordinary device session, ask the employee to call `mcp__device__mobile_recording` with `{"action":"start"}` before the first device interaction. Have the employee wait for `status` to report `recording` in `captureState`, then run the test. Call `stop` through the same tool to finalize the H.264 MP4 and return its manifest. Find the video under `execution/recordings/<recordingId>/` in the Worker’s state directory.
+In an ordinary device session, ask the employee to call `mcp__device__phone_recording` with `{"action":"start"}` before the first device interaction. Have the employee wait for `status` to report `recording` in `captureState`, then run the test. Call `stop` through the same tool to finalize the H.264 MP4 and return its manifest. Find the video under `execution/recordings/<recordingId>/` in the Worker’s state directory.
 
 ## Capture board verification evidence
 
