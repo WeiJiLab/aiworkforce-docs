@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>从竞品调研到软件交付 · AI Workforce</title>
+  <link rel="stylesheet" href="delivery-board.css" />
+  <figure>
+    <img
+      src="delivery-board.svg"
+      width="1200"
+      height="600"
+      alt="交付看板上的 Story #128、经团队审阅的调研发现，以及关联的 GitHub Actions 运行结果"
+    />
+    <figcaption>
+      <fieldset hidden>
+        <legend>选择看板视图</legend>
+        <label><input type="radio" name="view" value="" checked />总览</label>
+        <label
+          ><input
+            type="radio"
+            name="view"
+            value="origin"
+            data-caption="定时调研任务从竞品更新日志中发现，邀请成员时可以选择角色。团队审阅并确认这条发现，将其作为 Story #128 加入待办。"
+          />调研与审阅</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="view"
+            value="story"
+            data-caption="PR #62 关联到 GitHub Actions 运行 #482。构建和测试通过，变更已部署到测试环境，等待生产发布。"
+          />CI/CD 结果</label
+        >
+        <label
+          ><input
+            type="radio"
+            name="view"
+            value="board"
+            data-caption="待办中有两项需求。开发员工正在实现权限变更日志，Story #128 已进入测试验证。"
+          />看板</label
+        >
+      </fieldset>
+      <p aria-live="polite">
+        团队审阅调研发现后，将其作为 Story #128
+        加入待办。在「交付」页签可以查看关联的代码变更和流水线结果。
+      </p>
+    </figcaption>
+  </figure>
+  <script src="delivery-board.js" defer></script>
+</html>

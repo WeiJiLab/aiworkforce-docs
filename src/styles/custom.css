@@ -1052,6 +1052,13 @@ body,
 .home-cta-primary:hover {
   color: var(--docs-surface);
 }
+.delivery-board-preview {
+  display: block;
+  width: 100%;
+  height: clamp(23rem, 58vw, 40rem);
+  border: 0;
+  border-radius: var(--docs-radius-md);
+}
 .domain-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  font:
+    16px/1.6 MiSans,
+    "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: #182c41;
+  background: #fff;
+}
+body {
+  margin: 0;
+}
+figure {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 600;
+  border-radius: 14px;
+  background: #102a40;
+}
+fieldset[hidden] {
+  display: none;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 0;
+  margin: 0.8rem 0 0.4rem;
+  padding: 0;
+}
+label {
+  position: relative;
+  cursor: pointer;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+}
+label:has(:checked) {
+  background: #def0f7;
+  color: #075b76;
+  font-weight: 650;
+}
+label:has(:focus-visible) {
+  outline: 2px solid #1481a1;
+  outline-offset: 1px;
+}
+input,
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+p {
+  margin: 0 0.3rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e1eaf1;
+    background: #121923;
+  }
+  label:has(:checked) {
+    background: #1b3c4e;
+    color: #91d9ef;
+  }
+}
+@media (max-width: 32rem) {
+  label {
+    padding: 0.4rem 0.55rem;
+  }
+}
