@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-01"
-  sourceHash: "7d7815cf5933c3571f63498b4398f88afaf450b296a9ab5282507fe4d411228e"
+  sourceHash: "922fdb6c444507b0481079718a3382bf1329b9ceef9754d6c6dab3ab9366efa8"
 ---
 
 通过自己运维的 Worker 向 Claude Code 员工授权使用本机模拟器。Android 支持观察画面、读取 UI 树和发送输入。iOS 模拟器连接提供只读截图。iOS 候选应用的安装、启动和操作由已授权的构建或测试环境执行。
@@ -49,14 +49,14 @@ Worker 从自身的 `PATH` 查找 `xcrun`，也可以用 `--ios-xcrun` 指定其
 
 在浏览器中批准设备，保持前台进程运行。设备上线后，在发送首条消息前将**执行位置**设为对应的模拟器。让员工观察一次当前画面，确认连接可用。见[会话执行位置](/zh-cn/worker/session-execution/)。
 
-- Android 的 `mobile_observe` 返回截图和 UI 树。`mobile_act` 使用最新的观察 ID 发送点击、滑动等输入。
-- iOS 的 `mobile_ios_observe` 返回截图和所选模拟器的 UDID。
+- Android 的 `phone_observe` 返回截图和 UI 树。`phone_act` 使用最新的观察 ID 发送点击、滑动等输入。
+- iOS 的 `phone_ios_observe` 返回截图和所选模拟器的 UDID。
 
 ## 录制移动端会话
 
 使用包含会话录制能力的 Worker 构建。`v0.1.0` 发布时录制功能尚未加入。Android 录制需要将 `scrcpy` 安装到 Worker 进程的 `PATH` 上。若 Worker 已运行，安装后重新连接。iOS 由 Worker 通过 `xcrun simctl` 录制所选模拟器。
 
-在普通设备会话中，让员工在首次操作设备前调用 `mcp__device__mobile_recording`，传入 `{"action":"start"}`。用 `status` 确认 `captureState` 为 `recording` 后执行测试。结束时用同一工具调用 `stop`，完成 H.264 MP4 写入并取得产物清单。视频位于 Worker 状态目录下的 `execution/recordings/<recordingId>/`。
+在普通设备会话中，让员工在首次操作设备前调用 `mcp__device__phone_recording`，传入 `{"action":"start"}`。用 `status` 确认 `captureState` 为 `recording` 后执行测试。结束时用同一工具调用 `stop`，完成 H.264 MP4 写入并取得产物清单。视频位于 Worker 状态目录下的 `execution/recordings/<recordingId>/`。
 
 ## 采集看板验收证据
 

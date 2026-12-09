@@ -8,7 +8,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-02"
-  sourceHash: "6687fd47ccbc655d14476d540c8a713c98355c5d0f4e706b0cf2acf3537f5547"
+  sourceHash: "af44f5d95302fd26c31b0907edf9d92f40bff7afcb18d1b70083f109752f453f"
 ---
 
 import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
@@ -49,7 +49,7 @@ import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow
 | Android 模拟器 | 画面和 UI 树观察、点击、滑动、可打印 ASCII 输入、Android 按键和应用生命周期检查 | 截图、操作回执、Android 日志，以及 Worker 构建提供录制时的移动端录屏 |
 | iOS Simulator  | 模拟器截图，以及由已授权构建或测试环境执行的检查                                | 截图、模拟器标识、构建或测试输出，以及 Worker 构建提供录制时的录屏   |
 
-Android 交互通过 `mobile_observe` 和 `mobile_act` 提供。iOS Simulator 连接当前通过 `mobile_ios_observe` 提供截图。卡片需要使用更新的移动端断言、无障碍树或应用生命周期操作时，先确认已部署的 Worker 构建。
+Android 交互通过 `phone_observe` 和 `phone_act` 提供。iOS Simulator 连接当前通过 `phone_ios_observe` 提供截图。卡片需要使用更新的移动端断言、无障碍树或应用生命周期操作时，先确认已部署的 Worker 构建。
 
 ## 验收标准示例
 

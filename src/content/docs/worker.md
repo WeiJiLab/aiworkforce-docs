@@ -41,7 +41,7 @@ Get a worker build that includes session recording from your deployment operator
 
 | Target                     | Agent tool                        | Worker requirements and output                                                                                       |
 | -------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Android and iOS simulators | `mcp__device__mobile_recording`   | H.264 MP4. See [mobile recording setup](/worker/mobile/#record-a-mobile-session).                                    |
+| Android and iOS simulators | `mcp__device__phone_recording`    | H.264 MP4. See [mobile recording setup](/worker/mobile/#record-a-mobile-session).                                    |
 | Chromium                   | `mcp__device__browser_recording`  | Worker Browser Host with Playwright’s Chromium and FFmpeg installed. One WebM per recorded page owned by the agent.  |
 | macOS app window           | `mcp__device__computer_recording` | FFmpeg on the worker process’s `PATH` and macOS Screen Recording permission. H.264 MP4 of the authorized app window. |
 
