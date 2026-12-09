@@ -1,77 +1,37 @@
 ---
-title: 企业级 AI 研发协作与交付平台
-description: 组织数字员工、研发团队和工程系统，持续完成可验证的软件交付。
+title: 体验 AI Workforce 的软件交付流程
+description: "探索软件交付能力地图，跟随 Story #128 查看需求来源、交付看板和验证结果。"
+tableOfContents: false
 prev: false
 next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "4a25e99f94de1602d4ee4105f7583252f2ffec0a9900133cbdbb3c03ece0d83f"
+  sourceVersion: "2026-12-09"
+  sourceHash: "3c829c9fa4119d28f4dc8e46359943d074988c47972582fb966b0561e01d2e04"
 ---
 
-import HomeContent from "../../../components/HomeContent.astro";
 import CapabilityMap from "../../../components/CapabilityMap.astro";
-import PlatformPillars from "../../../components/PlatformPillars.astro";
-
-**AI Workforce 是面向企业的 AI 研发协作与交付平台。**
-
-<span id="选择你的起点"></span>
 
 <span id="开始使用"></span>
 
-## 你想完成什么？
-
-<HomeContent section="getting-started" />
-
-平台把专业数字员工、研发人员、项目知识和工程系统组织在一条从需求、开发、测试、安全到发布的路径上。团队可以和现场交付工程师（FDE）一起定义岗位，用样例验证，再交给项目使用。[从岗位访谈到第一份交付结果](/zh-cn/build/)
-
-平台由专业数字员工、研发协作与交付体系、企业级运行底座组成。AI Workforce 管理会话、工具权限、执行环境、系统集成和交付证据，让团队可以持续改进软件交付方式。[比较企业部署方式](/zh-cn/deployment/managed-agents/)
-
-<PlatformPillars />
+[探索交付能力地图](#ai-workforce-如何组织软件交付) · [跟随 Story #128 查看交付过程](#从交付信号到可验证的软件)
 
 ## AI Workforce 如何组织软件交付
 
+选择图中的团队协作入口、岗位或工程工具，查看它在交付流程中的作用。
+
 <CapabilityMap />
-
-## 专家工作台
-
-<HomeContent section="expert-workbench" />
 
 ## 从交付信号到可验证的软件
 
-在下面的交付看板上，跟着 Story #128 看团队如何把「邀请工作空间成员时选择角色」从调研发现推进到测试环境。
+切换看板视图，跟随 Story #128 查看「邀请成员时选择角色」如何从竞品调研发现进入待办，并通过测试环境验证。
 
-![AI Workforce 三列交付看板。竞品调研发现经人工审阅后，以 Story #128 加入 Backlog，后续关联 GitHub Actions 流水线结果。](/illustrations/delivery-board.svg)
+<iframe
+  class="delivery-board-preview"
+  src="/illustrations/delivery-board.html"
+  title="Story #128 交互式交付看板"
+  loading="lazy"
+></iframe>
 
-1. **收集发现。** 定时调研 Job 从竞品更新日志中发现了邀请时选择角色的功能，将发现和来源一起记录到任务收件箱。[配置定时 Job](/zh-cn/automate/triggers-schedules/)
-2. **人工审阅并加入 Backlog。** 团队成员在任务收件箱审阅发现，将它作为 Story #128 转入交付项目。开始开发前，团队在卡片上确认工作范围和验收条件。[审阅需求并确认范围](/zh-cn/user-guide/human-approval/)
-3. **验证变更。** 在「交付」页签，PR #62 关联到 GitHub Actions 运行 #482。构建与测试已通过，变更已部署到测试环境，生产发布仍待执行。[接入 CI/CD 流水线](/zh-cn/software-factory/cicd/)
-
-[在自己的看板上交付一条 Issue](/zh-cn/getting-started/quickstart/)
-
-<HomeContent section="cta" />
-
-## 软件工厂
-
-<HomeContent section="build-software" />
-
-## 自动化工作
-
-<HomeContent section="automate-work" />
-
-## 定制与扩展
-
-<HomeContent section="build" />
-
-## 在自己的电脑上运行工具
-
-<HomeContent section="daemon" />
-
-## 集成
-
-<HomeContent section="integrations" />
-
-## 让智能体读取文档
-
-<HomeContent section="agents" />
+[单独打开交付看板](/illustrations/delivery-board.html)

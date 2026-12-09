@@ -82,7 +82,7 @@ function portalSection(
 function landingBody(body: string, zh: boolean): string {
   return body
     .replace(
-      /^import (?:HomeContent|PortalLanding) from ["'][^"']+["'];?\r?\n/gm,
+      /^import (?:CapabilityMap|HomeContent|PortalLanding) from ["'][^"']+["'];?\r?\n/gm,
       "",
     )
     .replace(
@@ -100,6 +100,12 @@ function landingBody(body: string, zh: boolean): string {
           throw new Error(`Unsupported landing portal: ${portal}`);
         return portalSection(portal, attributes.section, zh);
       },
+    )
+    .replace(
+      "<CapabilityMap />",
+      zh
+        ? "[打开交付能力地图](/zh-cn/#ai-workforce-如何组织软件交付)"
+        : "[Open the delivery map](/#how-ai-workforce-organizes-software-delivery)",
     )
     .trim();
 }
