@@ -1,12 +1,25 @@
 ---
 title: "Introduction"
 description: "Understand AI Workforce as an enterprise platform for AI collaboration and software delivery."
-last_verified: "2026-11-27"
+last_verified: "2026-12-12"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-27"
+  sourceVersion: "2026-12-12"
 ---
+
+## Your first result: acceptance criteria for report exports
+
+1. Open **New task**. If the primary agent is ready, ask a question directly. Delegation needs a workspace and an available employee.
+2. Expand **Try an example · Report exports**. Compare the request with the sample output, then choose **Insert example**. You can edit or undo the draft before sending.
+3. Add “Consider what happens when an admin switches projects.” Paste notes, drop up to five files, or pick a page through the browser extension. Check the recipient, files and permissions before sending. Device sessions do not accept files.
+4. Read the response in your primary chat or the selected employee’s new conversation. Check for cross-project exports, direct downloads by ordinary members and an audit record. Look for an open question about log retention.
+
+If the primary agent is unconfigured, choose an available employee. If none are available, check templates under **Explore options**. Ask an administrator for missing templates or access, then select **Check recipients again**. You can preview the sample output while waiting.
+
+Resume work from workspace activity on the home page. Find work delegated through the primary agent under **My requests** and team intake under [Workspace issues](/user-guide/inbox-tasks/). After an employee finishes, you can open the delivery workbench or set up automation for that employee. These links do not create cards or start scheduled work.
+
+## About the platform
 
 AI Workforce is an enterprise platform for AI collaboration and software delivery. It brings professional digital employees, people, project knowledge, engineering systems, and delivery evidence into one path from requirements through development, testing, security, and release.
 
@@ -59,7 +72,7 @@ The employee reruns the test on `b72e` and attaches the result to the card. The 
 
 ## Before you begin
 
-You need an account on an AI Workforce deployment and access to a workspace. A Member (`NORMAL_USER`) signs in to **Workbench** (工作台). That account does not get **FDE workbench** or **Admin console**. An FDE user or a system administrator publishes a missing digital employee template. A system administrator publishes a missing collaboration template. Someone who can manage digital employees in the workspace checks an employee that will not start. The workspace creator, a team leader, or an administrator changes grants. There is no workspace manager account. [Teams and access](/administration/teams-access/) lists these roles. For a delivery workflow, the project also needs a repository connection, ready lane employees, and a way to verify the change. Availability depends on that deployment. Capabilities that are not in the current release are marked **Planned**.
+You need an account on an AI Workforce deployment. Team delivery also requires workspace access. A Member (`NORMAL_USER`) signs in to **Workbench** (工作台). That account does not get **FDE workbench** or **Admin console**. An FDE user or a system administrator publishes a missing digital employee template. A system administrator publishes a missing collaboration template. Someone who can manage digital employees in the workspace checks an employee that will not start. The workspace creator, a team leader, or an administrator changes grants. There is no workspace manager account. [Teams and access](/administration/teams-access/) lists these roles. For a delivery workflow, the project also needs a repository connection, ready lane employees, and a way to verify the change. Availability depends on that deployment. Capabilities that are not in the current release are marked **Planned**.
 
 For a first change, use one small Issue with acceptance criteria a reviewer can check. For a first task that does not change software, use a small input you are allowed to share and ask for a written output with explicit acceptance criteria.
 
