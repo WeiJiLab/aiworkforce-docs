@@ -1,17 +1,17 @@
 ---
-title: "Task inbox"
+title: "Workspace issues"
 description: "Review incoming requests and decide which work should proceed to delivery."
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-12"
 ---
 
-The workspace Task inbox holds requests collected by automation or imported into the workspace. It gives each item a source and a review state so teams can decide what deserves attention before committing to execution.
+Use **New task** to start work. **My requests** tracks work delegated through the primary agent. **Workspace issues** holds requests collected, imported or entered by the team, with their sources and review states.
 
-## Open Task inbox
+## Find an issue
 
-Open workspace management and select **Task inbox**. Review the available views, such as waiting items, linked work, snoozed items, and archived items. Filters help narrow the list by source, type, or state.
+Open **Pending across workspaces** in the sidebar to see pending issues in accessible workspaces. Select a workspace for **Workspace issues**, including **On board** and **All history**. Filter by source, type or state.
 
 Select an item to inspect its description, source link, structured fields, and any collected evidence. A summary is a starting point; check the original source when the intended change or business impact is unclear.
 
