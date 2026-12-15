@@ -70,6 +70,10 @@ GitHub Actions validates pull requests into `main`. A push to `main` builds and 
 
 GitHub Pages is configured for `docs.aiworkforce.run`, so the site is served from the domain root.
 
+## Chrome extension download
+
+The English and Chinese download pages both read `public/downloads/chrome/latest.json`, which is also served as `/downloads/chrome/latest.json` for the platform. To publish an extension update, copy the released `awf-chrome.zip` and `SHA256SUMS` into `public/downloads/chrome/<version>/`, verify them with `shasum -a 256 -c SHA256SUMS` from that directory, and update the JSON `version` in the same change. Keep previously published version directories so cached manifests and existing links still work.
+
 ## Product accuracy
 
 The initial guides were checked against platform commit `c75d55ab`, including employee creation, employee manifest validation, automation session result collection, and delivery workbench lanes. Contributors should validate UI steps and examples against the current implementation. Do not publish internal source archives, customer material, credentials, or private operational addresses from the adjacent knowledge repository.
