@@ -11,7 +11,7 @@ Use **New task** to start work. **My requests** tracks work delegated through th
 
 ## Find an issue
 
-Open **Pending across workspaces** in the sidebar to see pending issues in accessible workspaces. Select a workspace for **Workspace issues**, including **On board** and **All history**. Filter by source, type or state.
+Open **All issues** in the sidebar to see pending issues in accessible workspaces. Select a workspace for **Workspace issues**, including **On board** and **All history**. Filter by source, type or state.
 
 Select an item to inspect its description, source link, structured fields, and any collected evidence. A summary is a starting point; check the original source when the intended change or business impact is unclear.
 
