@@ -7,7 +7,7 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
+  sourceVersion: "2026-12-16"
 ---
 
 GitHub is a code-host connection and an event source. A workspace token can list repositories you can access, an employee can use that token only after an explicit grant, and a Job can react to activity the platform observes by polling GitHub. The poller reads. It does not comment, label, review, close, or push.
@@ -16,7 +16,7 @@ Use this page for GitHub.com and for a GitHub Enterprise instance you enter as a
 
 ## What it is
 
-The connection stores a personal access token for one GitHub origin, then points at repositories that token can see. Event rules watch one connected repository and admit a matching observation as a Job run. Issue import copies open issues into Task inbox. A Software Factory project can also name a GitHub Actions workflow as a pipeline the board records.
+The connection stores a personal access token for one GitHub origin, then points at repositories that token can see. Event rules watch one connected repository and admit a matching observation as a Job run. Issue import copies open issues into Workspace issues. A Software Factory project can also name a GitHub Actions workflow as a pipeline the board records.
 
 ## When to use it
 

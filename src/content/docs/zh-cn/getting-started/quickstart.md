@@ -6,8 +6,8 @@ next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "4d36c947da00d45ad5c998c850438e826a9c279d02d73a2a4ec576decc7405fa"
+  sourceVersion: "2026-12-16"
+  sourceHash: "54a6d14efbde2c8611cafd589ed480864341d4c18ecf3dff5323a898bf89311d"
 ---
 
 用已有的软件工厂看板完成一条 Issue 的交付审阅。完成后，卡片会关联已确认的需求、代码引用、验证证据和你的审阅决定。
@@ -24,7 +24,7 @@ translation:
 
 ## 1. 在交付看板上确认 Issue
 
-打开工作空间的**任务收件箱**，在 Issue 上选择**创建工作台草稿**。选择有就绪需求员工的项目，再在抽屉中提交。核对草稿的范围、验收标准和可写仓库。出现需求确认请求时，在卡片上答复。见[任务收件箱](/zh-cn/user-guide/inbox-tasks/)。
+打开**空间事项**，在 Issue 上选择**创建工作台草稿**。选择有就绪需求员工的项目，再在抽屉中提交。核对草稿的范围、验收标准和可写仓库。出现需求确认请求时，在卡片上答复。见[空间事项](/zh-cn/user-guide/inbox-tasks/)。
 
 以项目表单为例，名称留空时应显示「请输入项目名称。」这条提示。填写有效名称时，仍能正常创建项目。
 

@@ -5,8 +5,8 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "7e7228c672deb1330a62a95601f4a8bb6867c3873dfcaf28fb6d92612e3b509f"
+  sourceVersion: "2026-12-16"
+  sourceHash: "f69f41539db8c48d9dc35fe2c2e8f6a2da4adde5b6d826c6f99aed46b714ca4c"
 ---
 
 Issue 自动化在事项出现时启动工作流，并把调查留在可以检查的运行里。当前产品可以接收 GitHub Issue，把任务导入收件箱，并把已确认的事项送到交付看板。它没有分类器、重复检测或优先级模型。
@@ -46,7 +46,7 @@ GitHub Issue 轮询或收件箱导入
 
 1. 在工作空间的外部服务凭据中保存 GitHub Token。用引用该 Token 的连接导入仓库。Token 不会被复制到 Job 上。
 2. 为负责调查的员工创建 Job。添加 GitHub Issue 事件和需要的条件，例如标签。新规则默认停用。
-3. 如果 Job 要登记请求，先配置**收集任务 / 事项**，再运行和发布。选择**任务收件箱**时，请求进入审阅队列。选择工作台项目时，请求成为交付草稿。收集界面要求 Claude Code。没有匹配项时也应记录空收集回执。
+3. 如果 Job 要登记请求，先配置**收集任务 / 事项**，再运行和发布。选择**空间事项**时，请求进入审阅队列。选择工作台项目时，请求成为交付草稿。收集界面要求 Claude Code。没有匹配项时也应记录空收集回执。
 4. 用样例预览检查匹配条件和输入 schema。再用有代表性的输入手动运行 Job，检查运行和收集回执。
 5. 手动结果符合预期后，发布 Job 并启用规则。首次成功轮询会建立基线，不会回放历史。
 6. 目标为收件箱时，打开事项并[创建工作台草稿](/zh-cn/user-guide/inbox-tasks/)。目标为工作台项目时，直接在目标看板上打开草稿。遵循目标看板接入规则，在草稿中核对范围、验收标准和允许写入的仓库。
@@ -65,7 +65,7 @@ Jira 和 Linear 会作为导入来源出现。它们只通过管理员已经授�
 
 - [GitHub](/zh-cn/integrations/github/)
 - [事件驱动自动化](/zh-cn/automate/event-driven/)
-- [任务收件箱](/zh-cn/user-guide/inbox-tasks/)
+- [空间事项](/zh-cn/user-guide/inbox-tasks/)
 - [从 Issue 到 Pull Request](/zh-cn/recipes/issue-to-pr/)
 - [工作流概念](/zh-cn/workflows/concepts/)和[工作流应用](/zh-cn/workflows/applications/)
 

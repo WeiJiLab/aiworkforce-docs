@@ -4,7 +4,7 @@ description: "Find why a delivery card stopped, recover it from the workbench, a
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
+  sourceVersion: "2026-12-16"
 ---
 
 Open **Workbench** (工作台) in the primary navigation. The board is at `/automations?tab=board-flow`. Select the affected board. Open the card and note its current lane, its step within that lane, and the latest execution or request. If the card is in a shared test or release batch, check which other cards belong to that batch before changing it.
@@ -22,3 +22,5 @@ Open **Workbench** (工作台) in the primary navigation. The board is at `/auto
 For an intake Job that failed before it created or updated a work item, start with [Runs, results, and recovery](/automate/runs-recovery/). For configuration problems, use [Set up a delivery board](/getting-started/first-software-factory/), [Code repositories](/integrations/code-repositories/), or [CI/CD integration](/software-factory/cicd/).
 
 After recovery, open the linked session and check the card's latest step. If the change was revised, use [Evidence and trace](/software-factory/evidence/) and [Quality gates](/software-factory/quality-gates/) to confirm which checks and decisions apply to the new revision.
+
+Before restarting a batch or changing its members, check [which sessions will stop and which stages will run again](/software-factory/batch-management/).

@@ -6,7 +6,7 @@ next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 Use an existing Software Factory board to turn one Issue into a reviewed code change. By the end, the card will link the confirmed request, a code reference, the verification evidence, and your review decision.
@@ -23,7 +23,7 @@ If you need to prepare a workspace, start with [delivery board setup](/getting-s
 
 ## 1. Confirm the Issue on the delivery board
 
-Open the workspace **Task inbox** (任务收件箱) and choose **Create workbench draft** on the Issue. Select a project with a ready Requirements employee, then submit the drawer. Check the draft’s scope, acceptance criteria, and writable repositories. Answer any requirement-confirmation request on the card. See [Task inbox](/user-guide/inbox-tasks/).
+Open **Workspace issues** (空间事项) and choose **Create workbench draft** on the Issue. Select a project with a ready Requirements employee, then submit the drawer. Check the draft’s scope, acceptance criteria, and writable repositories. Answer any requirement-confirmation request on the card. See [Workspace issues](/user-guide/inbox-tasks/).
 
 For example, submitting the project form with an empty name should display “Enter a project name.” Submitting it with a valid name should still create the project.
 

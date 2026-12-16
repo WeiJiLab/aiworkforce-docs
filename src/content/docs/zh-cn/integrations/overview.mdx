@@ -5,8 +5,8 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "05bd9e88720e2baafeed67e79b0bd1aadbed6d232bb4d06985d13246df9325e9"
+  sourceVersion: "2026-12-16"
+  sourceHash: "000965786add703faca6ce7351c8be5fed48e5f685fd2712bf04d36651962e5b"
 ---
 
 import ConnectorFlow from "../../../../components/ConnectorFlow.astro";
@@ -38,10 +38,10 @@ import ConnectorFlow from "../../../../components/ConnectorFlow.astro";
 
 GitHub 和云效的导入，用的是当前登录用户自己的 Token，以及仓库或项目选择器。步骤在上面两个托管页面里。Jira 和 Linear 出现在同一个导入弹窗里，前提是管理员已经为这个工作空间接好了来源。
 
-| 连接                                  | 适合什么时候                                                               |
-| ------------------------------------- | -------------------------------------------------------------------------- |
-| [Jira](/zh-cn/integrations/jira/)     | 管理员已经接好一个 Jira Cloud 项目，你要把未关闭的 Issue 放进 Task inbox。 |
-| [Linear](/zh-cn/integrations/linear/) | 管理员已经接好一个 Linear 团队，你要把未关闭的 Issue 放进 Task inbox。     |
+| 连接                                  | 适合什么时候                                                            |
+| ------------------------------------- | ----------------------------------------------------------------------- |
+| [Jira](/zh-cn/integrations/jira/)     | 管理员已经接好一个 Jira Cloud 项目，你要把未关闭的 Issue 放进空间事项。 |
+| [Linear](/zh-cn/integrations/linear/) | 管理员已经接好一个 Linear 团队，你要把未关闭的 Issue 放进空间事项。     |
 
 导入只创建收件箱任务。它不会启动会话，也不会在之后继续同步，更不会把状态写回去。
 

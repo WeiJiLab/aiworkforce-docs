@@ -4,7 +4,7 @@ description: "Provide task materials, maintain reviewed workspace memory, and di
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
+  sourceVersion: "2026-12-16"
 ---
 
 An employee needs relevant context to produce useful work. AI Workforce currently provides task messages and attachments, project files, workspace memory, and authorized connections. Treat these as distinct sources rather than assuming that every available document is automatically read.
@@ -40,3 +40,5 @@ This workflow does not promise automatic indexing, synchronization, or exhaustiv
 Check the workspace, source location, memory status, and employee authorization. Ask which source was actually used. Supply the missing excerpt or a precise file reference, then rerun the smallest relevant part of the task.
 
 After sending the task, see [Track execution progress](/user-guide/sessions-planning/). For workspace and connection settings, see [Workspace](/user-guide/workspace/) and [MCP integration](/build/mcp-integration/).
+
+To extract a lesson from a completed task or import project conventions, follow [Review employee experience and workspace memory](/automate/memory-curation/).

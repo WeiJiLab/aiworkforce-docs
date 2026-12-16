@@ -5,7 +5,7 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-19"
+  sourceVersion: "2026-12-16"
 ---
 
 ## Try an issue trigger
@@ -46,17 +46,17 @@ Trigger → Context → Definition → Agent execution → Environment
         → Verification → Evidence → Delivery → Feedback
 ```
 
-| Stage                  | What it answers                                     | In this release                                                                                                    |
-| ---------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Trigger                | What starts the work?                               | Manual run, schedule, webhook, GitHub event poll, Issue, IM message, or a board lane. See the limits below.        |
-| Context                | What may the executor read?                         | Workspace, repository connection, issue or card, session memory, and employee knowledge.                           |
-| Workflow definition    | What are the steps and dependencies?                | One Job, a lane pipeline of executors, or a skill workflow. A free-form process canvas is not a separate product.  |
-| Agent execution        | Who performs the step?                              | The Job's employee, a lane employee, or an allowlisted board code executor.                                        |
-| Execution environment  | Where does it run?                                  | Platform runtime, a self-hosted deployment, or an authorized device. Not a per-card sandbox.                       |
-| Verification           | Did the work meet the agreed outcome?               | Tests on the board, acceptance criteria, and a human comparison. There is no automatic business score.             |
-| Evidence and artifacts | What proves the claim, and what was produced?       | Session, files, code reference or pull request, test record, and the decision on the card.                         |
-| Delivery               | Where does the result go?                           | Task inbox update, pull request, review, release lane, or a message. Release still needs the integration to exist. |
-| Feedback and recovery  | What happens when a person or a failure intervenes? | Human approval, takeover, hand-back, retry on a pipeline node, and a later run.                                    |
+| Stage                  | What it answers                                     | In this release                                                                                                   |
+| ---------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Trigger                | What starts the work?                               | Manual run, schedule, webhook, GitHub event poll, Issue, IM message, or a board lane. See the limits below.       |
+| Context                | What may the executor read?                         | Workspace, repository connection, issue or card, session memory, and employee knowledge.                          |
+| Workflow definition    | What are the steps and dependencies?                | One Job, a lane pipeline of executors, or a skill workflow. A free-form process canvas is not a separate product. |
+| Agent execution        | Who performs the step?                              | The Job's employee, a lane employee, or an allowlisted board code executor.                                       |
+| Execution environment  | Where does it run?                                  | Platform runtime, a self-hosted deployment, or an authorized device. Not a per-card sandbox.                      |
+| Verification           | Did the work meet the agreed outcome?               | Tests on the board, acceptance criteria, and a human comparison. There is no automatic business score.            |
+| Evidence and artifacts | What proves the claim, and what was produced?       | Session, files, code reference or pull request, test record, and the decision on the card.                        |
+| Delivery               | Where does the result go?                           | Issue update, pull request, review, release lane, or a message. Release still needs the integration to exist.     |
+| Feedback and recovery  | What happens when a person or a failure intervenes? | Human approval, takeover, hand-back, retry on a pipeline node, and a later run.                                   |
 
 A trigger does not define the work. Publishing a Job or enabling a pipeline does not create a run. A successful run does not by itself resolve a business request.
 
@@ -95,16 +95,7 @@ Save, publish, and enable are different actions. A paused Job can still be run b
 
 Kanban in this product is the delivery workbench, not a separate board widget on Software Factory. The board is the work-management surface. The workflow is the lane rules. Automation is what starts and continues lane work. The employee is the executor. The run is the record. Evidence is what a reviewer uses to accept the card.
 
-Built-in lanes, in delivery order:
-
-```text
-Requirements (需求) → Development (开发) → Test deployment (测试发布) → Testing (测试验证) → Production (生产发布) → Done (已完成)
-DRAFT → DEV → PREPARE → TEST → RELEASE → DONE
-```
-
-A card's step is execution state: clarifying, ready, coding, running, passed, failed, merge, deploy, verify, or waiting for a person. Do not treat the column as a label someone maintains by hand. Custom lanes can be added. Their behavior comes from the board template, not from the built-in kinds.
-
-There is no WIP-limit control. Cards that share a batch move together in Test deployment (测试发布), Testing (测试验证), Production (生产发布), and Done (已完成). An operation on a batch can affect every member card.
+A board might use Requirements → Development → Testing → Release. A lane identifies the stage. Read the [card status](/workflows/kanban-workbench/) to distinguish a task waiting for capacity from one needing a decision. A [batch change](/software-factory/batch-management/) can restart work for every member.
 
 **Dispatch** assigns a confirmed card to the employee configured on the lane. **Orchestration** is the workbench moving cards and batches through those lanes, including a lane pipeline that chains executors. Dispatch does not choose a model or skip verification. Orchestration is not a general multi-agent runtime. Read [task dispatch](/software-factory/dispatch/) and [agent orchestration](/software-factory/orchestration/).
 

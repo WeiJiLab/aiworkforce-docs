@@ -4,7 +4,7 @@ description: "Choose an available model and reasoning level, and distinguish tok
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
+  sourceVersion: "2026-12-16"
 ---
 
 The models available to a session depend on its employee, runtime kernel, and configured channels. Use the product's available-model list instead of assuming that any provider model name will work.
@@ -36,3 +36,5 @@ Unknown or expired prices must not be interpreted as free usage. A partial estim
 This documentation intentionally provides no fixed price table. Administrators should verify the provider's current terms and the configured catalog conditions before using estimates for planning.
 
 See [configuration](/administration/configuration/), [usage analytics](/administration/analytics/), and [artifacts and evidence](/user-guide/artifacts-evidence/).
+
+For grants, runtime compatibility and the effective connection, see [Configure model channels](/models/channels/).

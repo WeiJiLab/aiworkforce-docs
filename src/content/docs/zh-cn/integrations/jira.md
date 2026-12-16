@@ -7,11 +7,11 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "f67e364cff87e00432717783b9b2dc3e4e6e667690f19fdd5c08166cb85c7eb1"
+  sourceVersion: "2026-12-16"
+  sourceHash: "36aee5c7e0b8b6b50a5d7d20bf05b983239e10184d5e92815084100bcb31126f"
 ---
 
-在 AI Workforce 里，Jira 是一次性的、只读的 Task inbox 导入。只有管理员为这个工作空间、并为指定的人接好一个 Jira Cloud 项目之后，它才会出现。工作空间的集成目录里没有 Jira 卡片，没有项目浏览器，也不会把状态写回 Jira。
+可以从 Jira 将事项一次性只读导入到**空间事项**。只有管理员为这个工作空间、并为指定的人接好一个 Jira Cloud 项目之后，它才会出现。工作空间的集成目录里没有 Jira 卡片，没有项目浏览器，也不会把状态写回 Jira。
 
 挂在员工上的 Jira MCP 服务是另一条路。那是[外部连接器](/zh-cn/integrations/employee-tools/)，有自己的工具和授权。它不是这次导入。
 
@@ -70,7 +70,7 @@ translation:
 
 ## 连接之后能做什么
 
-导入的任务及复制的描述保存在工作空间的任务收件箱。打开一条，确认范围，需要开发时再把它送到工作台草稿。导入不创建会话，也不启动开发。同一条 Issue 再次导入时，会跳过已有的收件箱记录，并保留后来的修改。匹配依据是 Jira 站点加上 Issue ID。手工录入的旧记录，以及自动化用另一个来源键保存的记录，不会被自动合并。
+导入的任务及复制的描述保存在**空间事项**列表中。打开一条，确认范围，需要开发时再把它送到工作台草稿。导入不创建会话，也不启动开发。同一条 Issue 再次导入时，会跳过已有的收件箱记录，并保留后来的修改。匹配依据是 Jira 站点加上 Issue ID。手工录入的旧记录，以及自动化用另一个来源键保存的记录，不会被自动合并。
 
 ## 权限与凭据
 
@@ -86,5 +86,5 @@ API Token 需要能读取该项目中的 Issue。这条连接不会给员工一�
 
 - [集成目录](/zh-cn/integrations/overview/)
 - [Issue 自动化](/zh-cn/workflows/issue-automation/)
-- [任务收件箱](/zh-cn/user-guide/inbox-tasks/)
+- [空间事项](/zh-cn/user-guide/inbox-tasks/)
 - [工具与连接器](/zh-cn/integrations/employee-tools/)

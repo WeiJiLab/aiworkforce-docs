@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": "2e3602937460cdd926e7d4e2909e2b4d46a3d420173d184b7635fec0e18dcd0e",
+  "reviewedThrough": "b29b666def20474920241597c8e0e934f70fabfa0ba7cb06be04245a09d68e50",
   "entries": [
     {
       "date": "2026-11-30",
@@ -150,6 +150,62 @@
       "en": "For automation jobs that start a new session on each run, set how many runs can execute at once. Jobs that reuse one session run one at a time.",
       "zh": "每次运行都新开会话的自动化任务，可以设置同时运行的次数。复用同一会话的任务按次串行执行。",
       "guide": "automate/fundamentals"
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "improved",
+      "en": "Retry failed pipeline nodes without rerunning successful ones.",
+      "zh": "编排失败后，可只重跑失败节点，保留成功节点的结果。",
+      "guide": "automate/workflow-builder"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "added",
+      "en": "Form delivery batches by hand and adjust their members.",
+      "zh": "交付看板支持人工组批和调整批次成员。",
+      "guide": "software-factory/batch-management"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "added",
+      "en": "Extract lessons from completed tasks and review them in the employee profile.",
+      "zh": "从已完成的任务提炼经验，在员工档案中审核。",
+      "guide": "automate/memory-curation"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "improved",
+      "en": "Expand a step in chat to inspect its inputs and outputs.",
+      "zh": "在对话中展开执行步骤，查看输入和输出。",
+      "guide": "user-guide/agent-chat"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "added",
+      "en": "Choose a personal or authorized system channel for model access.",
+      "zh": "可选择个人渠道或已获授权的系统渠道调用模型。",
+      "guide": "models/channels"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "added",
+      "en": "Record QA runs on a compatible Worker without a Chrome extension.",
+      "zh": "QA 工作台可通过兼容的 Worker 录屏，无需安装 Chrome 扩展。",
+      "guide": "verify/browser"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "improved",
+      "en": "Claude Code and Codex now share three approval modes.",
+      "zh": "Claude Code 和 Codex 会话统一使用三种授权模式。",
+      "guide": "user-guide/sessions-planning"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "added",
+      "en": "Ask a Codex employee to triage an issue from its detail view.",
+      "zh": "在事项详情中请 Codex 员工分拣事项并建议下一步。",
+      "guide": "user-guide/issue-triage"
     }
   ]
 }

@@ -4,8 +4,8 @@ description: "查看 MCP Apps 桥接协议、AI Workforce 扩展以及控制台�
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-26"
-  sourceHash: "bc45d95daed29cdb54cedbf1ea37ffae0d3fd9061293c4cff4505e88a41bf042"
+  sourceVersion: "2026-12-16"
+  sourceHash: "56355c621c2b3b5f30033f913a13737e6b04f6e7bae95e28f196d8753ca34b79"
 ---
 
 在界面里使用 MCP Apps 的 `App` 客户端，由 Platform 宿主转发请求。在调用 `connect()` 前注册初始工具输入和结果的处理器。连接后通过 `getHostCapabilities()` 读取能力，再显示当前宿主支持的操作。员工工作台、独立托管工作台和会话内应用支持的能力有所不同。[MCP Apps 客户端参考](https://apps.extensions.modelcontextprotocol.io/api/classes/app.App.html)
@@ -32,6 +32,28 @@ translation:
 - **浏览器状态。** 宿主在 `experimental` 中声明 `com.aiworkforce/app-state` 时，`aiworkforce/app-state/read` 返回 `{ state }`，`aiworkforce/app-state/write` 接受 `{ state: string | null }`。传入 `null` 可清除状态。每份最多 2 MiB，保存在当前浏览器，按应用、用户和工作空间等维度隔离。
 - **仓库上下文。** 在资源的 `_meta.ui` 设置 `aiworkforce/workspaceRepositoryContext: true` 后，员工工作台提供仓库选择。再设置 `aiworkforce/repositoryDocumentation: true`，宿主可以用 `documentation.revision` 和 `documentation.files` 提供已授权的 Markdown 快照。没有快照时查看 `documentationStatus`。
 - **会话报告。** 使用仓库上下文的应用可通过 `aiworkforce/sessionReport` 声明会话文件路径，例如 `output/report-{sessionId}.json`。宿主按会话文件权限读取，通过 `ui/notifications/tool-result` 的 `structuredContent` 传入数据。启用报告时包含 `report` 和 `requestedRunId`，可用运行编号识别当前请求对应的结果。
+
+## 请求 Worker 录制
+
+要进行一次只读观察，请在工作台资源的 `_meta.ui` 中添加以下字段。准备一个只有一个可见状态元素的测试页面。
+
+```json
+{
+  "aiworkforce/sessionReport": "output/walkthrough-{sessionId}.json",
+  "aiworkforce/recording": {
+    "provider": "browser",
+    "options": { "actions": ["observe"], "finish": "observe", "limit": 1 }
+  }
+}
+```
+
+1. 在可编辑草稿中单独写一行 `WORKBENCH_RECORDING: https://example.org/`，将网址替换为已授权的测试页面。
+2. 由用户选择兼容的 Worker，核对目标后发送。宿主会检查设备的实时能力，并为本轮绑定设备与网址。
+3. 员工可调用 `mcp__device__capture_scenario`，传入 `{"steps":[{"role":"status","observe":true}]}`。检查本次运行返回的观察结果和[录像证据](/zh-cn/verify/evidence/)。
+
+独立浏览器有自己的登录状态。如需使用[已有 Chrome 标签页](/zh-cn/verify/browser/)，请单独授权。宿主只接受一种声明格式，请勿在同一资源中混用旧的 `aiworkforce/browserCapture` 声明。
+
+要在宿主注册操作和面板，参阅[扩展内置事项应用](/zh-cn/developer/inbox-extensions/)。
 
 ## 控制台 HTTP 接口
 

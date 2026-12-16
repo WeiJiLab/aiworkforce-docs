@@ -5,11 +5,11 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-19"
-  sourceHash: "30ffb69705670fdef04b3e7c8d9c986b5c43fa7e2504c58163c89636e9501eec"
+  sourceVersion: "2026-12-16"
+  sourceHash: "697c034bffa8ac0134a1b1ae4395a4e71d87c677780181d00ce3f3325fd131e6"
 ---
 
-自定义工作流是产品已经保存的一种定义。它仍然使用与软件工厂和 Issue 处理相同的自动化、员工、运行和证据。离开内置泳道时，你不需要安装另一套引擎。
+自定义工作流与[交付看板](/zh-cn/workflows/kanban-workbench/)共用自动化任务、员工、运行和证据。按实际流程选择执行器和交接规则。
 
 ## 三种定义
 

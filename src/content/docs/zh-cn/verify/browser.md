@@ -7,8 +7,8 @@ last_verified: "2026-12-08"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-08"
-  sourceHash: "d86d02ff3a248c9fe6ffe9c8bc95feada1eb17a0283fdd713b40a7571e3d71bc"
+  sourceVersion: "2026-12-16"
+  sourceHash: "bc6bb0965a7a58e017a7b8afb3878cc89f374dd9c87db626b218a620e2c982f9"
 ---
 
 浏览器验证会话需要可访问的目标和明确的授权边界。AI Workforce 提供两条 Worker 路径：由 Worker 拥有的隔离浏览器，以及用户选中并批准的 Chrome 标签页。
@@ -62,3 +62,9 @@ Chrome 标签页连接是操作入口。当前它不会为用户选定标签页�
 导航、页面变化或派发失败后，先重新观察，再使用元素引用。员工无法验证后置条件时，将检查标为受阻或未知，不要从点击回执推断成功。
 
 继续查看[验证证据](/zh-cn/verify/evidence/)或[Web 应用交付](/zh-cn/software-factory/scenarios/web-application-delivery/)流程。
+
+## 录制 QA 工作台运行
+
+工作台请求独立浏览器录制时，选择标有**免扩展录屏**的 Worker。核对草稿中的目标网址后发送。独立浏览器不会继承个人 Chrome 登录态。需要已有登录态时，另行选择并授权标签页。
+
+打开报告，逐条对照断言与[留存证据](/zh-cn/verify/evidence/)。找不到可选 Worker 时，检查设备连接和它声明的录制能力。应用开发者可以[声明录制请求](/zh-cn/developer/plugin-app-api/#请求-worker-录制)。

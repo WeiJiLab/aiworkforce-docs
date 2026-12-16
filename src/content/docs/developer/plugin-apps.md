@@ -4,7 +4,7 @@ description: "Add a dedicated interface to a digital employee with static HTML o
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-26"
+  sourceVersion: "2026-12-16"
 ---
 
 A Plugin App gives a digital employee a dedicated interface for a task, such as browsing specification files or reviewing a report. Workspace members can open an enabled app in **Custom workbenches** when their workspace permissions allow it. A tool with an MCP UI resource can also show an app beside a completed tool result in an employee session.
@@ -55,3 +55,5 @@ For a static page, `data-workbench-context="Excerpt name"` marks an excerpt a us
 1. Validate and publish the plugin, then apply it to an employee in a test workspace. If you changed an installed package, update the employee’s plugin so the host can use the new revision.
 2. In **Custom workbenches**, open the installed app and check its initial data. Try a declared tool and check that an undeclared tool is unavailable. For a standalone hosted workbench, configure the provider for the workspace and use the provider’s declared read-only tools.
 3. To verify the in-session entry, run the MCP tool in that employee’s conversation and open the app from the completed result. Check the restored arguments and result, then verify how a user can review and send an app-provided draft.
+
+For built-in issue actions and host-managed conversations, see [Extend the built-in Inbox](/developer/inbox-extensions/).

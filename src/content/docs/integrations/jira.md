@@ -7,10 +7,10 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
-Jira in AI Workforce is a one-time, read-only import into Task inbox. It runs only after an administrator connects a Jira Cloud project for this workspace and for specific people. There is no Jira card in the workspace integration catalog, no project browser, and no write-back.
+Jira in AI Workforce is a one-time, read-only import into Workspace issues. It runs only after an administrator connects a Jira Cloud project for this workspace and for specific people. There is no Jira card in the workspace integration catalog, no project browser, and no write-back.
 
 A Jira MCP server attached to an employee is a different path. That server is an [external connector](/integrations/employee-tools/), with its own tools and grants. It is not this import.
 
@@ -69,7 +69,7 @@ Set the backend environment variable `ISSUE_IMPORT_SOURCES` to a JSON array. Rep
 
 ## What you can do afterward
 
-Imported tasks and their copied descriptions are stored in the workspace’s Task inbox. Open one, confirm scope, and route it to a workbench draft when someone should build it. The import does not create a session and does not start development. Later edits in the inbox are kept if you import the same issue again. The match is the Jira site plus the issue id. Older inbox rows that were typed in by hand, or saved by an automation under a different source key, are not merged automatically.
+Imported tasks and their copied descriptions are stored in **Workspace issues**. Open one, confirm scope, and route it to a workbench draft when someone should build it. The import does not create a session and does not start development. Later edits in the inbox are kept if you import the same issue again. The match is the Jira site plus the issue id. Older inbox rows that were typed in by hand, or saved by an automation under a different source key, are not merged automatically.
 
 ## Permissions and credentials
 
@@ -85,5 +85,5 @@ This release imports open issues once per batch. It does not subscribe to Jira w
 
 - [Integration directory](/integrations/overview/)
 - [Issue automation](/workflows/issue-automation/)
-- [Task inbox](/user-guide/inbox-tasks/)
+- [Workspace issues](/user-guide/inbox-tasks/)
 - [Tools and connectors](/integrations/employee-tools/)

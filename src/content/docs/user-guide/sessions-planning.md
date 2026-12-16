@@ -4,7 +4,7 @@ description: "Check session status, follow an execution plan, and see what tools
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 A session connects your request, the employee’s execution, and the resulting files. After you send a task, use the session status, execution plan, and tool activity to see what has happened and whether the employee needs your input.
@@ -15,16 +15,15 @@ The interface distinguishes working, waiting for attention, failed, and interrup
 
 ## Choose an execution boundary
 
-Where the selected runtime supports them, the composer offers these permission modes:
+Check the composer before sending a task. Claude Code and Codex present three choices.
 
-| Mode                       | Intended behavior                                                   |
-| -------------------------- | ------------------------------------------------------------------- |
-| Default permissions        | Ask when an operation needs authorization.                          |
-| Accept edits automatically | Accept file edits; other operations can still require confirmation. |
-| Plan mode                  | Develop a plan without directly editing files.                      |
-| Skip confirmation          | Execute operations automatically with the permitted runtime access. |
+| Mode             | When you will be asked                                                     |
+| ---------------- | -------------------------------------------------------------------------- |
+| Ask for approval | The employee asks before an action that requires additional authorization. |
+| Approve for me   | The runtime reviews requests and can still ask you for a decision.         |
+| Full access      | Operations within platform permissions run without individual approval.    |
 
-Check the current mode before sending. The product can retain session settings; do not infer the mode from a previous conversation. For a connected device, commands run as its local operating-system user. Its working directory is not an operating-system sandbox, and the device authorization controls apply instead of the cloud permission selector.
+Older sessions can retain Plan mode or Accept edits until you change the choice. Full access does not grant a missing repository or device permission. Commands on a connected device run as its operating-system user. The working directory alone does not isolate those commands.
 
 ## Follow plans and tool actions
 

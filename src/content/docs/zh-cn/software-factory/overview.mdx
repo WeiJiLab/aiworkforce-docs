@@ -4,8 +4,8 @@ description: "把需求、实现、审阅和反馈连成可以重复的交付流
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-02"
-  sourceHash: "0ba7c6ba205989b46ebf4d55aafe4b619f884b7edd2ff23e3b28b9ad19248c44"
+  sourceVersion: "2026-12-16"
+  sourceHash: "49056f7573a21921882a13ac7baa997727909775d191817b1014c0ca3a77d2b1"
 ---
 
 import SoftwareFactoryLoop from "../../../../components/SoftwareFactoryLoop.astro";
@@ -88,7 +88,7 @@ AI Workforce 在平台管理卡片、员工会话和审阅。检查需要模拟�
 
 ## 回路如何落在看板上
 
-内置泳道按顺序是：
+以下是一种交付模板的阶段安排。
 
 ```text
 需求 → 开发 → 测试发布 → 测试验证 → 生产发布 → 已完成
@@ -101,7 +101,7 @@ AI Workforce 在平台管理卡片、员工会话和审阅。检查需要模拟�
 | Pull Request → 合并 | 测试发布、测试验证和生产发布。仓库和流水线已连接时，合并和生产才会执行。 |
 | 信号 → 卡片         | 收件箱和采集 Job。已确认的后续工作进入需求泳道。                         |
 
-泳道内的步骤是执行状态。自定义看板可以有不同安排。没有在制品上限。要一起测试的卡片可以共享一个批次。「已完成」泳道负责交付收尾。上线后的事件和用户反馈仍可从生产运行环节回到需求入口。
+泳道表示阶段，卡片显示[执行状态](/zh-cn/workflows/kanban-workbench/)。一起测试的卡片可以共享[批次](/zh-cn/software-factory/batch-management/)。发布后，新的生产信号可以转入下一张卡片。
 
 ## 人保留决定
 

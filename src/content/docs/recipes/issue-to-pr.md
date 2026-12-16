@@ -4,7 +4,7 @@ description: "See how a small Issue goes through implementation, a failed check,
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
+  sourceVersion: "2026-12-16"
 ---
 
 Follow one Issue from the inbox to a review decision. This walkthrough is one pass through [Card → pull request](/software-factory/card-to-pr/). A project form shows “Invalid input” when its name field is empty. The team asks for a clearer message, catches a regression in the first candidate, and verifies the repair before accepting it.
@@ -13,7 +13,7 @@ The card, code references, and results below are illustrative. You can read the 
 
 ## 1. Inspect the Issue
 
-In the workspace **Task inbox** (任务收件箱), read the Issue's source and reproduction steps. In this example, the reviewer opens the project form, leaves the name empty, and submits. They confirm the generic message and identify the frontend repository as the place to make the change. If an Automation collected the Issue, the collection receipt can help confirm where it came from.
+In **Workspace issues** (空间事项), read the Issue's source and reproduction steps. In this example, the reviewer opens the project form, leaves the name empty, and submits. They confirm the generic message and identify the frontend repository as the place to make the change. If an Automation collected the Issue, the collection receipt can help confirm where it came from.
 
 ## 2. Route it to a workbench draft
 
@@ -48,5 +48,5 @@ If the project also handles merge and release, follow the separate records to co
 ## Related guides
 
 - [Software Factory overview](/software-factory/overview/)
-- [Task inbox](/user-guide/inbox-tasks/)
+- [Workspace issues](/user-guide/inbox-tasks/)
 - [Evidence and trace](/software-factory/evidence/)

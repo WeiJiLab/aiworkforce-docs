@@ -5,10 +5,10 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-19"
+  sourceVersion: "2026-12-16"
 ---
 
-A custom workflow is one of the definitions the product already stores. It still uses the same automation, employees, runs, and evidence as Software Factory and issue handling. You do not install another engine to leave the built-in lanes.
+A custom workflow uses the same jobs, employees, runs and evidence as the [delivery board](/workflows/kanban-workbench/). Choose the executors and handoff rules for your process.
 
 ## Three definitions
 

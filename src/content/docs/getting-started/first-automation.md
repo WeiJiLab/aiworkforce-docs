@@ -7,7 +7,7 @@ next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 Create a delivery board in your workspace from a published collaboration template. The template defines the lanes, their prompts and tasks, employee requirements, and automation recipes. Assign employees to the required lanes during setup. After initialization, the board maintains its own delivery policy.
@@ -29,6 +29,6 @@ Choose an available digital employee instance for each required lane. Review the
 
 ## 3. Follow one card through a pipeline run
 
-Open the board and start a requirements session or create a draft from **Task inbox**. Review scope and acceptance criteria and answer any requested confirmation. The standard intake orchestration can move clarified cards automatically. Use **Lane flow** to locate the orchestration run and compare its nodes and session with the card. See [Workflow builder](/automate/workflow-builder/#compose-a-lane-pipeline).
+Open the board and start a requirements session or create a draft from **Workspace issues**. Review scope and acceptance criteria and answer any requested confirmation. The standard intake orchestration can move clarified cards automatically. Use **Lane flow** to locate the orchestration run and compare its nodes and session with the card. See [Workflow builder](/automate/workflow-builder/#compose-a-lane-pipeline).
 
 For a standalone task with one employee, create a Job. Run it manually and inspect the result before enabling a schedule. [Compose a Job](/automate/workflow-builder/#compose-a-job)

@@ -1,17 +1,27 @@
 ---
 title: "My machines"
-description: "Connect a macOS or Linux computer, verify the worker is online, and manage its pairing."
+description: "Connect a macOS, Linux or Windows computer, verify the worker is online, and manage its pairing."
 sidebar:
   label: My machines
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 ## Pair your computer
 
-Get `aiworkforce-device-exec` for your macOS or Linux computer from your deployment operator and install it on `PATH` under the name `aiworkforce-device-exec`. Have the project directory, the platform’s HTTPS address, and an account for that deployment ready.
+Open **Device connections** in personal settings and choose **Connect a computer**. Select the operating system and architecture. Download the Worker and make its executable available on your `PATH`. If Windows package availability cannot be confirmed, follow the release link to check for an x64 or ARM64 build.
+
+### Windows
+
+Open PowerShell in the project directory you want to authorize. Replace the platform address below with your deployment’s HTTPS address. Keep the foreground process running while you work.
+
+```powershell
+aiworkforce-device-exec.exe connect --foreground --workspace . --platform https://platform.example.org
+```
+
+### macOS and Linux
 
 On the computer, run the following commands. Replace both example values with the absolute project path and your platform address.
 
@@ -22,14 +32,16 @@ aiworkforce-device-exec connect \
   --platform https://platform.example.org
 ```
 
+### Approve the connection
+
 Confirm host execution in the terminal. In the browser, review the account, computer, and directory before approving. Over SSH, add `--no-browser` to `connect` and open the printed authorization link on another device.
 
 ## Verify the connection
 
-After approval the CLI starts a background worker. Run `aiworkforce-device-exec status --json` and confirm the worker is online. Then [select the computer for a session](/worker/session-execution/).
+Check the online indicator in **Device connections**. On macOS and Linux, the CLI starts a background worker after approval. Run `aiworkforce-device-exec status --json` and confirm the worker is online. Then [select the computer for a session](/worker/session-execution/).
 
 ## Manage connected computers
 
 Open **Device connections** in personal settings to check status, mark a default computer, or revoke access. `stop` pauses the local worker and retains its pairing. Use `start` to resume. To end the pairing, run `aiworkforce-device-exec disconnect`.
 
-For startup at boot, generate a service definition with `service --format launchd` or `service --format systemd`. Review the user, directory, and platform address before installing it yourself. See the [Device Executor CLI](/integrations/cli/).
+On macOS or Linux, for startup at boot, generate a service definition with `service --format launchd` or `service --format systemd`. Review the user, directory, and platform address before installing it yourself. See the [Device Executor CLI](/integrations/cli/).

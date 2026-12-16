@@ -5,7 +5,7 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 Issue automation starts a workflow when an issue appears, and keeps the investigation in a run you can inspect. The current product ingests GitHub issues, can import tasks into the inbox, and can route a confirmed item onto the delivery board. It does not ship a classifier, a duplicate detector, or a priority model.
@@ -36,7 +36,7 @@ GitHub issue poll or inbox import
 | Assignment      | The Job already names its employee. The board uses the lane's employee.                  | Automatic routing across a team                      |
 | Implementation  | The board admits a clarified draft under its configured intake rules                     | Commits directly from the source event               |
 | Verification    | Run inspection, then board tests and acceptance review                                   | Automatic issue resolution                           |
-| Update          | Task inbox state, card evidence, and a pull request from delivery                        | GitHub write-back from the poller                    |
+| Update          | Issue status, card evidence, and a pull request from delivery                            | GitHub write-back from the poller                    |
 | Failure         | Failed, timed out, or rejected runs; dead-letter after repeated technical failures       | Manual replay of old events                          |
 
 Polling details, including the 60-second floor and the baseline on first sync, are in [event-driven automation](/automate/event-driven/).
@@ -45,7 +45,7 @@ Polling details, including the 60-second floor and the baseline on first sync, a
 
 1. Save a GitHub token under the workspace's external credentials. Import the repository with a connection that references that token. The token is not copied onto the Job.
 2. Create a Job on the employee that should investigate. Add a GitHub issue event and the conditions you need, such as a label. New rules start disabled.
-3. If the Job should file requests, configure **Collect tasks / issues** before running and publishing it. Choose **Task inbox** for a review queue or select a workbench project for a delivery draft. The collection UI requires Claude Code. Record the collection receipt even when no items match.
+3. If the Job should file requests, configure **Collect tasks / issues** before running and publishing it. Choose **Workspace issues** for a review queue or select a workbench project for a delivery draft. The collection UI requires Claude Code. Record the collection receipt even when no items match.
 4. Preview a sample to check the matching rules and input schema. Then run the Job manually with a representative input and inspect its run and collection receipt.
 5. Publish the Job and enable the rule after the manual result is satisfactory. The first successful poll establishes a baseline and does not replay history.
 6. For the inbox destination, open the item and [create a workbench draft](/user-guide/inbox-tasks/). For the project destination, open the draft directly in the target workbench. Follow the board’s intake rules and check scope, acceptance criteria, and allowed repositories on the draft.
@@ -64,7 +64,7 @@ Check both the Job and the rule. A paused source does not admit waiting events, 
 
 - [GitHub](/integrations/github/)
 - [Event-driven automation](/automate/event-driven/)
-- [Task inbox](/user-guide/inbox-tasks/)
+- [Workspace issues](/user-guide/inbox-tasks/)
 - [Issue to PR](/recipes/issue-to-pr/)
 - [Workflow concepts](/workflows/concepts/) and [applications](/workflows/applications/)
 

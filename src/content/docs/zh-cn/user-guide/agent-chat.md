@@ -6,8 +6,8 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
-  sourceHash: "108c9664c59d47fed2fd335155fcbfa116229f32c72e0515961d5931e59c6ad8"
+  sourceVersion: "2026-12-16"
+  sourceHash: "86849298c0ff04704dd638574926c837d444ead0a9a2d1349738d730bb616fb1"
 ---
 
 在工作空间侧栏选择一名已就绪的数字员工，打开会话，说明预期产出和验收标准。如果空间里还没有合适的员工，先[创建数字员工](/zh-cn/getting-started/first-employee/)。
@@ -41,3 +41,7 @@ translation:
 ## 处理不完整结果
 
 缺少输入时，在会话中补充材料。连接不可用时，请空间创建者、团队 leader 或管理员核对授权。见[团队与访问权限](/zh-cn/administration/teams-access/)。执行失败时，先阅读可见错误再决定是否重试；重复发送指令不会修复不可用的执行环境。
+
+## 跟进长任务
+
+发送前在输入框核对执行位置、模型和权限。运行中可展开当前动作或子智能体步骤，查看输入输出。遇到文件修改时，检查具体差异。对话回合结束后，单独核对后台任务的状态。主智能体提示模型请求失败时，先检查已完成的动作，再选择其他[可用模型](/zh-cn/models/channels/)并重试。

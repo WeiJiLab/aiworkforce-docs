@@ -6,11 +6,11 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-01"
-  sourceHash: "c85afd96b2de8bdbc20aba0449689ca0b2a470762bde426fbdea2c144e2e69ab"
+  sourceVersion: "2026-12-16"
+  sourceHash: "f9651e973255f99029427b3d5bad4caebbfb55bc650e24bb6f5c61d50c3b6e5b"
 ---
 
-自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
+自托管 Worker 让数字员工在你运维的[已配对电脑](/zh-cn/worker/my-machines/)上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
 
 任务需要操作运行中的应用并返回验收证据时，从[通过 Worker 验证](/zh-cn/verify/)开始。
 

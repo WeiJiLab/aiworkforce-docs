@@ -1,6 +1,6 @@
 # Docs / Learn / Customize & Extend / Developer 信息架构
 
-核对日期：2026-12-01。顶栏为 **Docs · Learn · Customize & Extend · Developer · Changelog · Console**。英文与中文共用相同 slug；侧栏按栏目（portal）切换，上一页 / 下一页不跨栏目、不跨语言。源码仓库不放进顶栏。
+核对日期：2026-12-16。顶栏为 **Docs · Learn · Customize & Extend · Developer · Changelog · Console**。英文与中文共用相同 slug；侧栏按栏目（portal）切换，上一页 / 下一页不跨栏目、不跨语言。源码仓库不放进顶栏。
 
 ## 顶栏去向
 
@@ -27,9 +27,9 @@ Customize & Extend 是文档栏目，中文名为「定制与扩展」。控制�
 
 1. Get started / 开始使用。侧栏依次提供「创建数字员工」「使用数字员工」「使用交付工作台」。「使用数字员工」收录交办任务、提供上下文、查看进度、人工确认和审阅产物的指南。「使用交付工作台」收录第一条 Issue、第一个看板和首次运行教程。
 2. Expert workbench / 专家工作台。首页和侧栏提供自定义工作台的使用指南和数据导出权限交互示例。
-3. Software Factory / 软件工厂。先是概览和「交付场景」子组，提供 Mobile、Web、API 与服务三类入口。其后是「协作模板」「交付回路」「看板工作流」和「交付生命周期」。卡片排查指南位于软件工厂分组末尾。
+3. Software Factory / 软件工厂。先是概览和「交付场景」子组，提供 Mobile、Web、桌面应用、API 与服务四类入口。其后是「协作模板」「交付回路」「看板工作流」和「交付生命周期」。「交付生命周期」在编排之后介绍批次管理与人工介入。卡片排查指南位于软件工厂分组末尾。
 4. Verify / 验证。按用户目标提供 Worker 验证概览、浏览器验证、证据与决定三类指南；Worker 负责目标执行，交付记录保留验收证据和人工决定。
-5. Automate Work / 自动化工作。直接显示「工作流概念」，其余指南按「创建与配置」「触发与调度」「协作与接」折叠。后者收录任务收件箱、批准与通知、Agent 交接。
+5. Automate Work / 自动化工作。直接显示「工作流概念」，其余指南按「创建与配置」「触发与调度」「协作与交接」折叠。「触发与调度」包含员工经验和空间记忆整理。「协作与交接」收录空间事项、AI 分拣、批准与通知和 Agent 交接。
 6. Deploy Managed Agents / 部署托管智能体。先从企业部署概览比较运行位置，再查看自托管平台指南。「自托管机器」子组收录设备概览、我的机器、会话执行位置、执行池和故障排查。
 7. Integrations / 集成。点击一级栏目「集成」可展开或收起目录。展开后，灰色分类标题下直接列出所有连接器。概览是目录，按代码托管、事项导入、消息渠道、监控告警分组，每项连接有自己的指南。员工工具挂在概览之后。MCP 连接与协议、Webhook 留在 Developer，Agent 的 MCP 依赖声明在定制与扩展。不收录 ACP / A2A。
 8. Resources / 资源。收录简介、核心概念、「托管智能体与数字员工」、工作空间指南和平台地图。
@@ -45,7 +45,7 @@ Customize & Extend 是文档栏目，中文名为「定制与扩展」。控制�
 3. Agent 协作：组合、Hooks 与子 Agent
 4. 测试与评测：结构校验、任务测试与管理员评测
 5. 模板与发布：模板、发布、市场与分发
-6. 运营：项目、权限、模型、评测与治理、审计、安全
+6. 运营：项目、权限、模型与渠道配置、评测与治理、审计、安全
 
 ## Learn 侧栏
 
@@ -65,7 +65,7 @@ Customize & Extend 是文档栏目，中文名为「定制与扩展」。控制�
 3. SDK / CLI
 4. Webhooks
 5. MCP
-6. Apps（开发 Plugin App、Plugin App API、内置 Viewer Apps、开发 Viewer App）
+6. Apps（开发 Plugin App、Plugin App API、扩展内置事项应用、内置 Viewer Apps、开发 Viewer App）
 
 不收录 ACP / A2A，也不恢复 Agent Protocol 文档页。旧地址 `/integrations/agent-protocol/` 与 `/api/` 已重定向。
 

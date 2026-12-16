@@ -7,11 +7,11 @@ last_verified: "2026-11-20"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "5314fa4c2c2ef1a2a2edb53fdea43ef48a36649cb4d11a5b15e24f3e5cc5cb2c"
+  sourceVersion: "2026-12-16"
+  sourceHash: "e13dfc7cd5458847331d3b44f14c5aed44575cd022415bca3f3dea7fb1c28ee5"
 ---
 
-在 AI Workforce 里，Linear 是一次性的、只读的 Task inbox 导入。只有管理员为这个工作空间、并为指定的人接好一个 Linear 团队之后，它才会出现。没有 Linear 的 OAuth 安装，没有团队浏览器，也不会把状态写回 Linear。
+可以从 Linear 将事项一次性只读导入到**空间事项**。只有管理员为这个工作空间、并为指定的人接好一个 Linear 团队之后，它才会出现。没有 Linear 的 OAuth 安装，没有团队浏览器，也不会把状态写回 Linear。
 
 ## 它是什么
 
@@ -65,7 +65,7 @@ translation:
 
 ## 连接之后能做什么
 
-导入的任务及复制的描述保存在工作空间的任务收件箱。人可以打开一条，把已确认的事项送到工作台草稿。导入不创建会话，也不启动开发。同一条 Linear Issue 再次导入时，会跳过已有的收件箱记录，并保留后来的修改。身份是 Linear 的 Issue ID。手工录入的记录，以及自动化用另一个来源键保存的记录，不会被自动合并。
+导入的任务及复制的描述保存在**空间事项**列表中。人可以打开一条，把已确认的事项送到工作台草稿。导入不创建会话，也不启动开发。同一条 Linear Issue 再次导入时，会跳过已有的收件箱记录，并保留后来的修改。身份是 Linear 的 Issue ID。手工录入的记录，以及自动化用另一个来源键保存的记录，不会被自动合并。
 
 ## 权限与凭据
 
@@ -79,5 +79,5 @@ translation:
 
 - [集成目录](/zh-cn/integrations/overview/)
 - [Issue 自动化](/zh-cn/workflows/issue-automation/)
-- [任务收件箱](/zh-cn/user-guide/inbox-tasks/)
+- [空间事项](/zh-cn/user-guide/inbox-tasks/)
 - [Jira](/zh-cn/integrations/jira/)
