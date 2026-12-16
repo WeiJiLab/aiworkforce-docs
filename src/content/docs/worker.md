@@ -6,7 +6,7 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-01"
+  sourceVersion: "2026-12-16"
 ---
 
 A self-hosted Worker lets an employee run tools on a macOS or Linux computer you operate. You start sessions and read results in AI Workforce. The platform handles the conversation, model calls, and authorization. Your Worker executes the commands.
@@ -22,6 +22,8 @@ To operate the web application and database yourself, see [Self-host](/deploymen
 ## What leaves the computer
 
 The checkout and device credentials are stored on your computer. File contents read by the employee and tool results travel to the platform and may reach the employee’s configured model provider. The Worker opens outbound HTTPS and WebSocket connections to the platform. The machine needs no inbound port. See [Security and permissions](/deployment/security/).
+
+If you record a session, the platform can also retrieve video, the action timeline, and the evidence manifest from the Worker. Before recording, close any unrelated sensitive content in the target window or tab.
 
 ## Get started
 
@@ -45,6 +47,12 @@ Get a worker build that includes session recording from your deployment operator
 | Chromium                   | `mcp__device__browser_recording`  | Worker Browser Host with Playwright’s Chromium and FFmpeg installed. One WebM per recorded page owned by the agent.  |
 | macOS app window           | `mcp__device__computer_recording` | FFmpeg on the worker process’s `PATH` and macOS Screen Recording permission. H.264 MP4 of the authorized app window. |
 
-Recording starts on demand. Ask the employee to call the appropriate tool with `{"action":"start"}` before the first device interaction. At the end, have the employee call `stop` with the same tool to finalize the video and return its manifest. The `result` action retrieves the manifest again during the same execution lease.
+Before the first device interaction, ask the employee to call the appropriate tool with `{"action":"start"}`. At the end, have the employee call `stop` with the same tool, then use `result` to check the recording.
 
-Videos, `manifest.json`, and `timeline.jsonl` stay on the worker. For these connections, find them under `execution/recordings/<recordingId>/` inside the worker’s state directory. The session receives the manifest.
+The video may still be transferring after capture stops. When the result includes these fields, check each separately.
+
+- `captureState` tells you whether capture has stopped.
+- `mediaState` tells you whether the recorded media is usable.
+- `uploadState` tracks delivery to the platform. The value `uploaded` means the platform has acknowledged all required recording artifacts.
+
+On a paired computer, find the videos, `manifest.json`, and `timeline.jsonl` under `execution/recordings/<recordingId>/` in the Worker’s state directory. Keep the local files until delivery completes.
