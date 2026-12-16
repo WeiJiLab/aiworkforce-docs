@@ -5,14 +5,14 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-16"
-  sourceHash: "579c5773c5eb33e0a8188bf2a253fad0df8645f527642498283bb4d37b48d7e9"
+  sourceHash: "46f8188fabe3f6fea67dbc56024b5d949137ec9f4d4f00da9d3110a04b1acce4"
 ---
 
-本指南适用于维护平台宿主的开发者。宿主注册受信任的组件，随内置事项应用一起发布。单独安装员工插件不会增加事项操作。在 iframe 中运行的应用请使用 [Plugin App API](/zh-cn/developer/plugin-app-api/)。
+本文演示如何为[内置应用](/zh-cn/developer/built-in-apps/)中的事项详情添加宿主自定义面板。员工 MCP App 也可以通过 `workspace_issue` 上下文提供事项操作，参阅 [Plugin App API](/zh-cn/developer/plugin-app-api/)。
 
 ## 添加只读版本面板
 
-在宿主前端定义一个 ID 唯一的 `IssueContribution`，将它追加到传给 Inbox 页面的 `contributions` 数组，保留已有操作。下面的示例使用宿主的界面组件。
+在宿主前端定义一个 ID 唯一的 `IssueContribution`。在 `frontend/src/app/issue-extensions.tsx` 的 `issueExtensions` 中，仿照分拣对话的注册方式，在传给 `resolveExtensions` 的数组中加入 `{ id: review.id, order: 10, allowed: scope => scope.userId > 0, create: () => review }`。保留现有对话和员工应用。
 
 ```tsx
 import type { IssueContribution } from "@aiworkforce/platform-host/inbox";
