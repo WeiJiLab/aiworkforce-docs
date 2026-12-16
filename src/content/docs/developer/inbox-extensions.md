@@ -7,11 +7,11 @@ translation:
   sourceVersion: "2026-12-16"
 ---
 
-Use this contract when you maintain the Platform host. The host registers trusted components and ships them with the built-in Inbox. Installing an employee plugin alone cannot add an action. For an app running in an iframe, use the [Plugin App API](/developer/plugin-app-api/).
+This guide adds a host-defined panel to the [built-in Inbox](/developer/built-in-apps/). Employee MCP Apps can also offer issue actions through the `workspace_issue` context. See the [Plugin App API](/developer/plugin-app-api/).
 
 ## Add a read-only revision panel
 
-In the host frontend, define an `IssueContribution` with a unique ID. Add it to the existing `contributions` array passed to the Inbox page. Keep the existing actions registered. This example uses the host UI components.
+Define an `IssueContribution` with a unique ID. In `issueExtensions` in `frontend/src/app/issue-extensions.tsx`, add `{ id: review.id, order: 10, allowed: scope => scope.userId > 0, create: () => review }` to the array passed to `resolveExtensions`. Keep the existing chat and employee apps.
 
 ```tsx
 import type { IssueContribution } from "@aiworkforce/platform-host/inbox";

@@ -415,9 +415,9 @@ export const PORTALS = {
             false,
           ),
           nested(
-            "Built-in App Extensions",
-            "内置应用扩展",
-            ["developer/inbox-extensions"],
+            "Built-in Apps",
+            "内置应用",
+            ["developer/built-in-apps", "developer/inbox-extensions"],
             false,
           ),
           nested(

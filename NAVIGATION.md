@@ -67,7 +67,7 @@ Customize & Extend 是文档栏目，中文名为「定制与扩展」。控制�
 5. MCP
 6. Apps
    - 插件应用（开发 Plugin App、Plugin App API）
-   - 内置应用扩展（扩展内置事项应用）
+   - 内置应用（开发内置应用、扩展内置事项应用）
    - 文件查看器（内置 Viewer Apps、开发 Viewer App）
 
 不收录 ACP / A2A，也不恢复 Agent Protocol 文档页。旧地址 `/integrations/agent-protocol/` 与 `/api/` 已重定向。
