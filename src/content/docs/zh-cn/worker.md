@@ -6,8 +6,8 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-01"
-  sourceHash: "c85afd96b2de8bdbc20aba0449689ca0b2a470762bde426fbdea2c144e2e69ab"
+  sourceVersion: "2026-12-16"
+  sourceHash: "3f53fc53539b94820fbaa53267c81df779d3cb54b4080ecfdac5ccdf7dc88d2b"
 ---
 
 自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
@@ -23,6 +23,8 @@ translation:
 ## 什么会离开这台电脑
 
 代码检出目录和设备凭据保存在本机。员工读取的文件内容和工具结果会发送到平台，并可传给该员工配置的模型服务。Worker 主动向平台发起 HTTPS 和 WebSocket 连接，电脑无需开放入站端口。详见[安全与权限](/zh-cn/deployment/security/)。
+
+如果开启会话录制，平台还可以从 Worker 取回视频、操作时间线和证据清单。录制前，请先关闭目标窗口或页面中与任务无关的敏感内容。
 
 ## 开始使用
 
@@ -46,6 +48,12 @@ Android 和 iOS 模拟器的配置与验证步骤见[移动端自动化](/zh-cn/
 | Chromium 浏览器       | `mcp__device__browser_recording`  | Worker Browser Host 安装 Playwright 的 Chromium 和 FFmpeg。每个由该 Agent 打开的录制页面输出一个 WebM。 |
 | macOS 应用窗口        | `mcp__device__computer_recording` | Worker 进程的 `PATH` 中有 FFmpeg，并获得 macOS 屏幕录制权限。输出已授权窗口的 H.264 MP4。               |
 
-录制按需启动。让员工在首次操作设备前调用对应工具，传入 `{"action":"start"}`。结束时用同一工具调用 `stop`，完成视频写入并取得产物清单。执行租约内还可以用 `result` 再次查询清单。
+在首次操作设备前，让员工调用对应工具并传入 `{"action":"start"}`。结束时用同一工具调用 `stop`，再用 `result` 查看录制结果。
 
-视频、`manifest.json` 和 `timeline.jsonl` 保存在 Worker 本机。通过设备配对建立的连接可在 Worker 状态目录下的 `execution/recordings/<recordingId>/` 找到这些文件。会话会收到产物清单。
+停止录制后，视频可能还在传输。如果结果中有以下字段，可以分别检查三件事。
+
+- `captureState` 表示录制是否已经停止。
+- `mediaState` 表示录制文件是否可用。
+- `uploadState` 表示平台接收文件的进度。显示 `uploaded` 时，平台已确认收到全部必需的录制产物。
+
+在已配对的电脑上，视频、`manifest.json` 和 `timeline.jsonl` 位于 Worker 状态目录下的 `execution/recordings/<recordingId>/`。请保留本机文件，直到传输完成。
