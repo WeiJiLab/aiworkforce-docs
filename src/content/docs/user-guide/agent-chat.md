@@ -6,7 +6,7 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
+  sourceVersion: "2026-12-16"
 ---
 
 In the workspace sidebar, select a ready employee and open a session. Send a task with the intended result and how you will check it. If your workspace has no suitable employee, follow [Create a digital employee](/getting-started/first-employee/).
@@ -32,3 +32,7 @@ After sending the task, follow the session status and any tool activity. When th
 ## Recover from an incomplete result
 
 If the employee lacks input, supply the missing material in the session. If a connection is unavailable, ask the workspace creator, a team leader, or an administrator to check the grant. See [Teams and access](/administration/teams-access/). If execution fails, inspect the visible error before repeating the request; a repeated instruction will not fix an unavailable runtime.
+
+## Follow a long task
+
+Check the execution location, model and permissions in the composer. During a run, expand the current action or a subagent step to inspect its inputs and outputs. For a file edit, inspect the diff. Check background tasks separately when the chat turn ends. If the primary agent reports a model failure, review completed actions before selecting another [available model](/models/channels/) and retrying.

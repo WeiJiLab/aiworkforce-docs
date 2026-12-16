@@ -4,8 +4,8 @@ description: "选择可用模型与思考等级，并区分 Token 用量、上�
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
-  sourceHash: "eedfce68f3b79810d62289b3b23ffad0640046fb207cea7373cfb1902fed4463"
+  sourceVersion: "2026-12-16"
+  sourceHash: "8288baa2cd30bdee96a57e23e557841e4921296527eee4f4d910fedc736a99c9"
 ---
 
 会话可用模型取决于员工、运行时内核和已配置渠道。应从产品提供的模型列表中选择，而不是假定填写任意供应商模型名称都能使用。
@@ -37,3 +37,5 @@ translation:
 本文不提供固定价格表。使用估算做规划前，管理员应核对供应商当前条款，以及目录中配置的价格适用条件。
 
 继续阅读[配置管理](/zh-cn/administration/configuration/)、[用量分析](/zh-cn/administration/analytics/)和[产物与证据](/zh-cn/user-guide/artifacts-evidence/)。
+
+配置授权、检查运行时兼容性和生效来源，参阅[配置模型渠道与运行时](/zh-cn/models/channels/)。

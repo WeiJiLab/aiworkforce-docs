@@ -4,11 +4,11 @@ description: "保留来源观察、研判反馈并流转已确认工作，避免
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
-  sourceHash: "6d5d08966e0407b53b379785e54a4265f3e4132b4d7c0e3dc07750524282a17e"
+  sourceVersion: "2026-12-16"
+  sourceHash: "6599325afb8f98bc7735bfbec6eeed9c93ae7674cbc0dc8d04c87b24db78ea66"
 ---
 
-客户反馈和监控信号是做决定的输入。在让员工实施变更前，先明确实际观察到了什么、是否能够复现，以及团队希望改善什么结果。报告如何成为卡片，见[信号到卡片](/zh-cn/software-factory/signal-to-card/)。AI Workforce 通过工作空间任务收件箱提供研判入口；本指南不假定存在独立的反馈主题模块。
+客户反馈和监控信号是做决定的输入。在让员工实施变更前，先明确实际观察到了什么、是否能够复现，以及团队希望改善什么结果。报告如何成为卡片，见[信号到卡片](/zh-cn/software-factory/signal-to-card/)。AI Workforce 通过空间事项列表提供研判入口；本指南不假定存在独立的反馈主题模块。
 
 ## 保留原始观察
 
@@ -46,7 +46,7 @@ translation:
 
 交付后，把记录的结果与最初观察对照。对外说明改动时，关联实际代码或发布证据。已采集事项、已完成会话、已在生产修复的故障含义不同，应按证据支持的状态表述。
 
-新报告揭示不同问题时，应保留为新工作，避免悄悄扩大已经完成的任务。继续阅读[任务收件箱](/zh-cn/user-guide/inbox-tasks/)和[审核与发布](/zh-cn/software-factory/review-release/)。
+新报告揭示不同问题时，应保留为新工作，避免悄悄扩大已经完成的任务。继续阅读[空间事项](/zh-cn/user-guide/inbox-tasks/)和[审核与发布](/zh-cn/software-factory/review-release/)。
 
 ## 延伸阅读
 

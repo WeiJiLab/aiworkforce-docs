@@ -5,8 +5,8 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-19"
-  sourceHash: "a02843cd0007c585cddeac594bfbd781339453081b14d48fdf2ef88ecead1c3b"
+  sourceVersion: "2026-12-16"
+  sourceHash: "78cfc7702aa1e3e8cda174cd7b63108aab3649af7830ff794290fa837c5257eb"
 ---
 
 ## 试一试：用 Issue 触发自动化
@@ -96,16 +96,7 @@ translation:
 
 本产品里的看板是交付工作台，不是软件工厂旁边的另一块看板。看板是工作管理界面。工作流是泳道规则。自动化启动并继续泳道工作。员工负责执行。运行是记录。证据是审阅者用来接受卡片的依据。
 
-内置泳道按交付顺序是：
-
-```text
-需求 → 开发 → 测试发布 → 测试验证 → 生产发布 → 已完成
-DRAFT   DEV     PREPARE     TEST         RELEASE      DONE
-```
-
-卡片上的步骤是执行状态：澄清、就绪、编码、运行中、通过、失败、合并、部署、核对，或等待人。不要把列当成手工维护的标签。可以添加自定义泳道。自定义泳道的行为来自看板模板，不继承内置种类。
-
-没有在制品上限。并行指多张卡片，以及在测试发布、测试验证、生产发布和已完成中把卡片组成批次。对批次的操作可能影响其中每张卡片。
+看板可以按需求、开发、测试、发布划分阶段。泳道标明阶段，查看[卡片状态](/zh-cn/workflows/kanban-workbench/)可以区分等待执行资源和需要人工决定的任务。[调整批次](/zh-cn/software-factory/batch-management/)可能让所有成员重新执行。
 
 **分派**把已确认的卡片交给泳道上配置的员工。**编排**是工作台沿这些泳道推进卡片和批次，包括把执行器串起来的泳道编排。分派不选择模型，也不跳过验证。编排不是通用的多 Agent 运行时。阅读[任务分派](/zh-cn/software-factory/dispatch/)和 [Agent 编排](/zh-cn/software-factory/orchestration/)。
 

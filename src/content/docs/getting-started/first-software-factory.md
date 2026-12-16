@@ -6,7 +6,7 @@ next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 First-run setup connects the tools a delivery board needs, chooses where employees run, and prepares the board for its first card. Connect a code host before the first change. Add messaging or an external issue source when you want those signals on the board. If the board is already configured, go to the [quickstart](/getting-started/quickstart/).
@@ -54,7 +54,7 @@ The platform keeps the conversation, the model loop, and authorization. Commands
 1. Open **Workbench** (工作台) in the primary navigation. The delivery workbench is at `/automations?tab=board-flow`. Select the workspace, and choose **New delivery project**. The **Create board** wizard opens.
 2. Under **Choose a template**, select the published delivery template. Under **Basics**, name the board and review the lane order.
 3. Under **Digital employees**, assign a ready employee to each required lane. The Requirements employee clarifies scope. The Development employee implements a confirmed card. Testing records results. Production carries merge and deploy when those integrations exist.
-4. In **Shared MCP and Skill**, review the tools and skills selected by the template. In **External board and work item sources**, skip external sync for the first run if the issue source above is not ready. You can bring an issue in through Task inbox or open a requirements session on the board.
+4. In **Shared MCP and Skill**, review the tools and skills selected by the template. In **External board and work item sources**, skip external sync for the first run if the issue source above is not ready. You can bring an issue in through Workspace issues or open a requirements session on the board.
 5. In **Confirm and create**, review the configuration and select **Create board**. After successful initialization, select **Open board**. If a module fails, retry that module or use **Back to configuration** to adjust its inputs.
 
 The template wizard shows **Activates after creation**. Successful initialization enables the board and its configured automations. They can run when triggered. Review lane assignments, repository grants, and any external sources on **Confirm and create** before you select **Create board**. Use a test workspace and repository for the first run.

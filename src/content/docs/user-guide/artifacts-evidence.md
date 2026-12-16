@@ -4,7 +4,7 @@ description: "Inspect generated files, file changes, sources, and verification r
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 An artifact is something an employee produces, such as a report, source file, or linked pull request. Evidence explains why you should trust a claim about that work. Review both before accepting a result.
@@ -34,3 +34,9 @@ For inbox items, evidence may include a source URL and an excerpt. Keep that obs
 If the artifact list fails to load, use its reload action and inspect the reported error. If a preview is unavailable, try the source or project-file view offered by the product. If evidence is missing, ask the employee for the specific source or verification result rather than accepting an unsupported completion claim.
 
 Continue with [Assign a task to a digital employee](/user-guide/agent-chat/), [inbox and tasks](/user-guide/inbox-tasks/), and the [Issue to PR recipe](/recipes/issue-to-pr/).
+
+## Review a specific change
+
+Open the Markdown outline to find a section. Select the relevant passage and bring it into the conversation with a precise request. In an editable artifact, annotate the source and check your comments in the preview before submitting the review. For UML or SQL specifications, inspect the comparison and anchor feedback to the changed source. If editing is unavailable, check the lane’s editing permission.
+
+Device recordings have a separate playback path. In sessions with a retained Capture video, open the preview and seek to the marked step. Compare it with the [recorded assertion](/verify/evidence/).

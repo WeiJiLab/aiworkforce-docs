@@ -4,7 +4,7 @@ description: "Reference for the MCP Apps bridge, AI Workforce extensions, and th
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-26"
+  sourceVersion: "2026-12-16"
 ---
 
 Use the MCP Apps `App` client in the view and let the Platform host forward requests. Register handlers for the initial tool input and result before calling `connect()`. After connecting, check `getHostCapabilities()` and show actions supported by that host. Employee workbenches, standalone hosted workbenches, and apps embedded in a conversation expose different capabilities. [MCP Apps client reference](https://apps.extensions.modelcontextprotocol.io/api/classes/app.App.html)
@@ -31,6 +31,28 @@ The host sends `ui/notifications/tool-input`, `ui/notifications/tool-result`, an
 - **Browser state.** If the host advertises `com.aiworkforce/app-state` under `experimental`, `aiworkforce/app-state/read` returns `{ state }` and `aiworkforce/app-state/write` accepts `{ state: string | null }`. Use `null` to clear the value. Each value is limited to 2 MiB and stored in the current browser under the app’s user and workspace scope.
 - **Repository context.** Set `aiworkforce/workspaceRepositoryContext: true` in the resource’s `_meta.ui` for the employee workbench’s repository picker. With `aiworkforce/repositoryDocumentation: true`, the host can supply authorized Markdown via `documentation.revision` and `documentation.files`. Check `documentationStatus` when the snapshot is absent.
 - **Session reports.** For a repository-aware app, set `aiworkforce/sessionReport` to a session file path such as `output/report-{sessionId}.json`. The host reads it under the user’s session-file permissions. It sends data bindings in the `structuredContent` of `ui/notifications/tool-result`, including `report` and `requestedRunId` when enabled. Use the run ID to identify results for the current request.
+
+## Request a Worker recording
+
+For one read-only observation, include these fields in the workbench resource’s `_meta.ui`. Use a test page with one visible status element.
+
+```json
+{
+  "aiworkforce/sessionReport": "output/walkthrough-{sessionId}.json",
+  "aiworkforce/recording": {
+    "provider": "browser",
+    "options": { "actions": ["observe"], "finish": "observe", "limit": 1 }
+  }
+}
+```
+
+1. Include `WORKBENCH_RECORDING: https://example.org/` on its own line in the editable draft. Replace the URL with the authorized test page.
+2. Have the user select a compatible Worker, review the target and send. The host checks live capabilities and binds the device and URL for this turn.
+3. The employee can call `mcp__device__capture_scenario` with `{"steps":[{"role":"status","observe":true}]}`. Check the returned observation and [recording evidence](/verify/evidence/) for that run.
+
+The isolated browser has its own login state. Choose [Chrome tab access](/verify/browser/) separately when needed. Keep the legacy `aiworkforce/browserCapture` declaration out of this resource. The host accepts only one declaration format.
+
+For host-registered actions and panels, see [Extend the built-in Inbox](/developer/inbox-extensions/).
 
 ## Console HTTP reference
 

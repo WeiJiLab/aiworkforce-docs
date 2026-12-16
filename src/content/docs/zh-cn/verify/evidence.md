@@ -7,8 +7,8 @@ last_verified: "2026-12-08"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-08"
-  sourceHash: "64b9db1a965b7610a54f8e956cba660a326ef152d3f2fe6b0f6795d8ab50daf3"
+  sourceVersion: "2026-12-16"
+  sourceHash: "8b05206ffa21d012e44f32f4e446e7f790821d7d9ccf68d2054f4a5735133db9"
 ---
 
 验证证据说明审阅人为什么应该相信一次结果。它不同于候选版本本身，也不同于员工的最终消息。记录内容应足以让另一位读者识别运行了什么、在哪里运行，以及对应哪条验收标准。
@@ -70,3 +70,7 @@ translation:
 审阅每条标准的证据后，接受变更、退回修复，或记录有范围的豁免。豁免要写明跳过的检查、原因、影响范围和剩余风险。“继续”本身不是豁免。
 
 交付卡片应先用[业务验证](/zh-cn/software-factory/business-verification/)比较候选版本与约定结果，再用[审阅与发布](/zh-cn/software-factory/review-release/)作出合并和发布决定。
+
+## 核对 Capture 回放
+
+QA 报告包含录像时，先核对运行和目标，再跳到标记步骤。将断言与动作之后的观察结果对照。预期状态出现前录像就结束时，将该项记为尚未验证。换用另一台 Worker 复测时保留原报告以便对比。参阅[浏览器设置](/zh-cn/verify/browser/)。

@@ -6,7 +6,7 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 Automation starts a workflow and records what happened. It is not the workflow, and it is not only a cron job. The workflow is the reusable definition: a Job's task, a lane pipeline, or a delivery board. The Job is the automation object you configure here. A Job can be invoked by a schedule, a webhook, a platform event, an Issue, or an IM message when that trigger type is available. It can also be run by hand. The sections below keep the Job, the trigger, and the run separate so a failure has a place to look. The shared vocabulary is in [workflow concepts](/workflows/concepts/).
@@ -52,6 +52,6 @@ Open run history and inspect status, output, session, and any collection receipt
 
 ## Related guides
 
-- [Task inbox](/user-guide/inbox-tasks/)
+- [Workspace issues](/user-guide/inbox-tasks/)
 - [Issue to PR](/recipes/issue-to-pr/)
 - [MCP integration](/build/mcp-integration/)

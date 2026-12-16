@@ -4,8 +4,8 @@ description: "查明交付卡片停在哪里，在交付工作台恢复，并核
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
-  sourceHash: "ec0e81d7a23fcda429c500605fc0a8369953298bd294da254c2536601499f5fb"
+  sourceVersion: "2026-12-16"
+  sourceHash: "997177ab6afbbdc9cea324010af883b80793f636abacd7420bc1c18968e62657"
 ---
 
 在主导航打开**工作台**（地址是 `/automations?tab=board-flow`），选择受影响的看板。打开卡片，查看当前泳道、泳道内的步骤，以及最近一次执行或待处理的请求。如果卡片属于共享测试或发布批次，先核对批次内的其他卡片，再操作批次。
@@ -23,3 +23,5 @@ translation:
 如果采集需求的 Job 在创建或更新工作项之前失败，先看[运行、结果与恢复](/zh-cn/automate/runs-recovery/)。遇到配置问题，参见[配置交付看板](/zh-cn/getting-started/first-software-factory/)、[代码仓库](/zh-cn/integrations/code-repositories/)或 [CI/CD 集成](/zh-cn/software-factory/cicd/)。
 
 恢复后，打开关联会话并核对卡片的最新步骤。如果变更经过修订，按[证据与追踪](/zh-cn/software-factory/evidence/)和[质量门禁](/zh-cn/software-factory/quality-gates/)确认哪些检查和决定适用于新版本。
+
+重新开始批次或调整成员前，先确认[哪些会话将终止、哪些阶段会重跑](/zh-cn/software-factory/batch-management/)。

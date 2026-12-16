@@ -4,7 +4,7 @@ description: "Connect requirements, implementation, review, and feedback into a 
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-02"
+  sourceVersion: "2026-12-16"
 ---
 
 import SoftwareFactoryLoop from "../../../components/SoftwareFactoryLoop.astro";
@@ -74,7 +74,7 @@ Choose the template that matches the work, then open its path guide for setup an
 
 ## How the loops sit on the board
 
-Built-in lanes, in order:
+One delivery template uses the following stages.
 
 ```text
 Requirements (需求) → Development (开发) → Test deployment (测试发布) → Testing (测试验证) → Production (生产发布) → Done (已完成)
@@ -87,7 +87,7 @@ Requirements (需求) → Development (开发) → Test deployment (测试发布
 | Pull request → merge | Test deployment (测试发布), Testing (测试验证), and Production (生产发布). Merge and production run when the repository and pipeline are connected. |
 | Signal → card        | The inbox and a collection Job. A confirmed follow-up enters Requirements.                                                                          |
 
-A step inside a lane is execution state. Custom boards can arrange lanes differently. There is no WIP limit. Cards that will be tested together can share a batch. The Done lane closes out delivery resources. Operations continues after release, and production signals can start the next card.
+The lane identifies the stage and the card shows its [execution status](/workflows/kanban-workbench/). Cards tested together can share a [batch](/software-factory/batch-management/). After release, new signals can start another card.
 
 ## People keep the decisions
 

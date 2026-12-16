@@ -7,7 +7,7 @@ last_verified: "2026-12-08"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-08"
+  sourceVersion: "2026-12-16"
 ---
 
 A browser verification session needs a reachable target and an explicit authorization boundary. AI Workforce provides two Worker paths: an isolated browser owned by the Worker, and a Chrome tab selected and approved by the user.
@@ -61,3 +61,9 @@ Write the target URL or page, candidate revision, user role, test data, ordered 
 After navigation, page changes, or a failed delivery, observe again before using an element reference. When the employee cannot verify the postcondition, record the check as blocked or unknown instead of inferring success from the click receipt.
 
 Continue with [verification evidence](/verify/evidence/) or the [web application delivery](/software-factory/scenarios/web-application-delivery/) path.
+
+## Record a QA workbench run
+
+For a workbench that requests an isolated browser recording, choose a Worker marked **Extension-free capture**. Review the target URL in the draft and send. This browser starts separately from your personal Chrome profile. If the site depends on an existing sign-in, choose the authorized tab path separately.
+
+Open the report and compare each assertion with the [retained evidence](/verify/evidence/). If no eligible Worker appears, check its connection and advertised recording capabilities. App developers can [declare the recording request](/developer/plugin-app-api/#request-a-worker-recording).

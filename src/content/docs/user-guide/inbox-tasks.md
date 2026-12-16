@@ -4,7 +4,7 @@ description: "Review incoming requests and decide which work should proceed to d
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-12"
+  sourceVersion: "2026-12-16"
 ---
 
 Use **New task** to start work. **My requests** tracks work delegated through the primary agent. **Workspace issues** holds requests collected, imported or entered by the team, with their sources and review states.
@@ -34,3 +34,5 @@ After review, confirm that the item appears in the intended state or view. If li
 If an expected item is missing, check filters and refresh the list. If an import or collection fails, inspect that operation's error. If an action is unavailable, check the item workflow, required fields, and your workspace permission.
 
 Continue with [automation fundamentals](/automate/fundamentals/), the [software factory overview](/software-factory/overview/), and the [Issue to PR recipe](/recipes/issue-to-pr/).
+
+For a worked example, [triage an export issue with AI](/user-guide/issue-triage/) before sending it to engineering.

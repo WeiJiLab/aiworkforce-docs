@@ -7,7 +7,7 @@ last_verified: "2026-12-08"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-08"
+  sourceVersion: "2026-12-16"
 ---
 
 Verification evidence explains why a reviewer should trust a result. It is different from the candidate itself and from the employee's final message. Keep enough context for another person to identify what ran, where it ran, and which acceptance criterion it covers.
@@ -69,3 +69,7 @@ A blocked or unknown check is not a pass. If a step fails, preserve the expected
 After reviewing the criterion evidence, accept the change, return it for repair, or record a scoped waiver. A waiver names the skipped check, reason, affected scope, and remaining risk. "Continue" alone is not a waiver.
 
 For a delivery card, use [business verification](/software-factory/business-verification/) to compare the candidate with the agreed outcome, then [review and release](/software-factory/review-release/) for the merge and release decision.
+
+## Review a Capture replay
+
+When a QA report includes a recording, check the run and target, then jump to the marked step. Compare the assertion with the observation immediately after the action. If the recording ends before the expected state appears, record that check as unverified. Keep the original report when comparing a repeat run on another Worker. See [browser setup](/verify/browser/).

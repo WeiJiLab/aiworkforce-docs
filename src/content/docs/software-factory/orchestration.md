@@ -4,14 +4,14 @@ description: "Coordinate lane sessions and batches so related cards move togethe
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
+  sourceVersion: "2026-12-16"
 ---
 
 Orchestration in Software Factory is the workbench moving cards and batches through lanes. It is not a general multi-agent runtime. Each lane session keeps its own execution context. A batch groups cards when a stage, such as Test deployment (测试发布) or Testing (测试验证), operates on them together.
 
-## Follow the built-in lanes
+## Follow a card through a template
 
-Built-in lanes are Requirements (需求), Development (开发), Test deployment (测试发布), Testing (测试验证), Production (生产发布), and Done (已完成). Requirements (需求) confirms the request. Development (开发) starts or resumes a session for a ready card. Test deployment (测试发布) groups ready cards into a candidate batch. Testing (测试验证) records results and can return work for repair. Production (生产发布) and Done (已完成) record their own outcomes. Custom boards can use a different arrangement. Read the configured lanes rather than assuming this list. Dispatch assigns the card to the lane employee. Orchestration is this movement of cards and batches, not a separate multi-agent product.
+Open the [board](/workflows/kanban-workbench/) and inspect the configured lanes. For example, a requirements employee confirms scope, a developer produces a change and a verification lane tests it in a [batch](/software-factory/batch-management/). Check each stage report for the result and the configured handoff for the next destination.
 
 An operation on a shared batch can affect every member card. Inspect membership before you confirm. A successful conversation in development is only one record. The batch's test and merge records answer different questions.
 

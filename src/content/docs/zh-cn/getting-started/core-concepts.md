@@ -5,8 +5,8 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "505c3255ee215ca6259801fb1aca71fdcd38ba797b30cb1cdf570baa08174f9c"
+  sourceVersion: "2026-12-16"
+  sourceHash: "076ffcf9843acbc420b120560f5f623dad7fc00b64abedb1ae61b17681c0209f"
 ---
 
 AI Workforce 把专业数字员工、交付工作流和企业级运行底座放在同一套系统里。会话、收件箱事项、自动化运行和交付卡片使用同一套词。这些记录可以显示不同状态，因为它们回答的问题不同。

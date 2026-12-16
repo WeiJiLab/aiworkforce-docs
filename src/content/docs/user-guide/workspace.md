@@ -4,14 +4,14 @@ description: "Organize employees, permissions, connections, and incoming work in
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-17"
+  sourceVersion: "2026-12-16"
 ---
 
 A workspace is the shared context for working with AI employees. It keeps related employees and resources together so you can find the right worker and inspect the work associated with it.
 
 ## Open and organize a workspace
 
-Open **Workspaces**, then select the workspace you want to use. The workspace entry leads to conversations with its employees. Workspace management contains **Digital employees** (数字员工) and **Task inbox** (任务收件箱).
+Start from **New task** to ask the primary agent a question or choose an employee. Select a workspace to see its work and progress. Customize the sidebar for that workspace to keep frequently used entries close at hand.
 
 Use one workspace for a coherent area of work. Choose a descriptive name and make sure members understand its purpose. Creating many spaces with overlapping responsibilities makes it harder to know where to find the current employee or request.
 
@@ -29,7 +29,7 @@ Avoid sharing credentials in conversations. Use the product's configured connect
 
 ## Review workspace work
 
-Use the **Task inbox** to review incoming requests, their sources, and their current states. Use employee sessions to inspect conversations and outputs. For coordinated development, open **Workbench** (工作台) and select the relevant project or board. The address is `/automations?tab=board-flow`.
+Open **All issues** to review requests across accessible workspaces. Use [Workspace issues](/user-guide/inbox-tasks/) for the selected workspace. Open the linked employee session for outputs or the [delivery board](/workflows/kanban-workbench/) for implementation progress.
 
 A useful workspace has employees with clear responsibilities, resources that match those responsibilities, and an agreed review process for outputs.
 

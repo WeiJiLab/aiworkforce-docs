@@ -4,8 +4,8 @@ description: "跟一条 Issue 走完实现、验证失败、退回修复和审�
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-18"
-  sourceHash: "4ea1cae31bb27e6e2ebf9da2b08074b3cd890a16b311183bc6e2683212398d5f"
+  sourceVersion: "2026-12-16"
+  sourceHash: "c789270ae242926fe4ae2d9d768bb37a7c10d18b91f6246b73ad8950b0b2fa6a"
 ---
 
 项目表单在名称留空时只提示「输入无效」。团队希望给出更明确的提示，第一次验证时却发现正常提交也失败了。本案例是[卡片到 Pull Request](/zh-cn/software-factory/card-to-pr/)的一次走通，展示如何从收件箱接手这条 Issue，并在修复后作出审阅决定。
@@ -14,7 +14,7 @@ translation:
 
 ## 1. 检查 Issue
 
-在工作空间的**任务收件箱**读这条 Issue 的来源和复现步骤。审阅者打开项目表单，留空名称并提交，确认页面显示通用提示，并找到需要修改的前端仓库。若 Issue 由自动化采集，可以打开采集回执核对来源。
+在**空间事项**读这条 Issue 的来源和复现步骤。审阅者打开项目表单，留空名称并提交，确认页面显示通用提示，并找到需要修改的前端仓库。若 Issue 由自动化采集，可以打开采集回执核对来源。
 
 ## 2. 转为工作台草稿
 
@@ -49,5 +49,5 @@ translation:
 ## 相关文档
 
 - [软件工厂概览](/zh-cn/software-factory/overview/)
-- [任务收件箱](/zh-cn/user-guide/inbox-tasks/)
+- [空间事项](/zh-cn/user-guide/inbox-tasks/)
 - [证据与追踪](/zh-cn/software-factory/evidence/)

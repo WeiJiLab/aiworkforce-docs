@@ -5,7 +5,7 @@ last_verified: "2026-11-18"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
 AI Workforce brings professional digital employees, delivery workflows, and an enterprise runtime foundation into one system. Use one set of words for a conversation, an inbox item, an automation run, and a delivery card. The records can show different states because they answer different questions.
@@ -63,7 +63,7 @@ A prompt that says "read only" does not replace a tool grant. A green conversati
 | Record          | What it proves                                               |
 | --------------- | ------------------------------------------------------------ |
 | Session         | The conversation and execution context for one goal          |
-| Task inbox item | A tracked request, its source, and its review state          |
+| Workspace issue | A tracked request, its source, and its review state          |
 | Automation run  | One invocation of a Job, including failure and recovery      |
 | Pipeline run    | One pass through a lane pipeline, with a status per node     |
 | Artifact        | An output, such as a report or file                          |

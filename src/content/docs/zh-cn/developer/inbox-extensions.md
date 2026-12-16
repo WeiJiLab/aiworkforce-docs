@@ -1,0 +1,83 @@
+---
+title: "扩展内置事项应用"
+description: "在平台宿主中添加事项操作和版本面板，验证分拣会话如何读取事项。"
+translation:
+  source: en
+  status: complete
+  sourceVersion: "2026-12-16"
+  sourceHash: "579c5773c5eb33e0a8188bf2a253fad0df8645f527642498283bb4d37b48d7e9"
+---
+
+本指南适用于维护平台宿主的开发者。宿主注册受信任的组件，随内置事项应用一起发布。单独安装员工插件不会增加事项操作。在 iframe 中运行的应用请使用 [Plugin App API](/zh-cn/developer/plugin-app-api/)。
+
+## 添加只读版本面板
+
+在宿主前端定义一个 ID 唯一的 `IssueContribution`，将它追加到传给 Inbox 页面的 `contributions` 数组，保留已有操作。下面的示例使用宿主的界面组件。
+
+```tsx
+import type { IssueContribution } from "@aiworkforce/platform-host/inbox";
+import { Eye, RefreshCw, X } from "lucide-react";
+import { IconButton } from "@/shared/ui";
+import { uiText } from "@/shared/lib/front-language";
+
+export const review: IssueContribution = {
+  id: "issue-revision-review",
+  Action: ({ open }) => (
+    <IconButton
+      label={uiText("查看事项版本", "Review issue revision")}
+      onClick={open}
+    >
+      <Eye size={16} />
+    </IconButton>
+  ),
+  Canvas: ({ target, revision, refresh, close }) => (
+    <section>
+      <p>
+        {target.workspaceId} / {target.issueId} · v{revision}
+      </p>
+      {revision !== target.revision && (
+        <IconButton
+          label={uiText("查看当前版本", "Show current revision")}
+          onClick={() => refresh(target.revision)}
+        >
+          <RefreshCw size={16} />
+        </IconButton>
+      )}
+      <IconButton
+        label={uiText("关闭版本面板", "Close revision panel")}
+        onClick={close}
+      >
+        <X size={16} />
+      </IconButton>
+    </section>
+  ),
+};
+```
+
+**Action** 接收当前目标和 `open()` 回调。**Canvas** 接收当前目标和打开面板时选中的版本。只有事项带有版本时，宿主才提供这些操作。加载数据时，用空间 ID 和事项 ID 共同定位事项。
+
+1. 打开事项，点击**查看事项版本**，核对两个 ID 和选中的版本。
+2. 在另一个视图中更新事项，刷新事项数据。版本不同时点击**查看当前版本**。回调会切换选中的版本。面板如果需要正文，还要另行按权限读取。
+3. 关闭面板，切换到另一个空间的同号事项，检查旧面板及其数据是否已清除。
+
+## 接入员工会话
+
+内置的[事项分拣](/zh-cn/user-guide/issue-triage/)使用随应用打包的 Agent Plugin，以下是它的 `plugin.json` 片段。
+
+```json
+{
+  "extensions": {
+    "run.aiworkforce": {
+      "chat": {
+        "context": "workspace_issue",
+        "skills": ["inbox-triage"],
+        "defaultSkill": "inbox-triage"
+      }
+    }
+  }
+}
+```
+
+将声明的技能目录和资源随应用打包。列表要与包内技能一致，并包含默认技能。在宿主中注册应用 ID、插件和上下文提供者。挂载 `AppChatDock` 时传入用户、应用、空间、资源 ID 和版本。宿主通过 `POST /api/sessions/apps` 创建会话，根据返回的 `default_skill` 预填草稿。
+
+创建会话时校验权限与版本，每次发送时按本轮操作者重新读取事项。摘要权限提供标识、版本、标题和状态，详情权限额外提供描述和最近最多 20 条活动。将这些字段作为数据处理。撤销事项访问权后，验证下一次请求是否被拒绝。使用平台托管的 Codex 员工测试，独立预览宿主不提供员工会话。

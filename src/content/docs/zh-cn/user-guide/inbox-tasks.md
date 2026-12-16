@@ -4,8 +4,8 @@ description: "审阅进入空间的事项，决定哪些工作进入交付。"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-12"
-  sourceHash: "07793fa5c454e8b38860dc5120458d8382b65f6c4e3f5e5a122eedd99ace4e84"
+  sourceVersion: "2026-12-16"
+  sourceHash: "4f820ee083b1dafa698663338772349d820c4cc50c442bb60826263ba36f8611"
 ---
 
 **新任务**用来发起一次工作。**我的委托**记录通过主智能体委派的工作。**空间事项**保存团队收集、导入或录入的请求，保留来源和审核状态。
@@ -35,3 +35,5 @@ translation:
 找不到预期事项时，检查筛选条件并刷新。导入或收集失败时，阅读对应操作的错误。操作不可用时，检查事项工作流、必填字段和工作空间权限。
 
 继续阅读[自动化基础](/zh-cn/automate/fundamentals/)、[软件工厂概览](/zh-cn/software-factory/overview/)和 [Issue 到 PR 实践](/zh-cn/recipes/issue-to-pr/)。
+
+将事项转给开发前，可参考[用 AI 分拣导出问题](/zh-cn/user-guide/issue-triage/)的完整示例。

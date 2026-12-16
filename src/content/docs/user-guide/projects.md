@@ -4,16 +4,16 @@ description: "Use a Software Factory project to configure a board, repositories,
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-16"
 ---
 
-A workspace is where people and employees collaborate. A **project** in the current product is the Software Factory workbench project: the board, the repositories, the pipeline resources, and the employees assigned to lanes. There is no separate cross-workspace project object. Use this page when delivery work needs that configuration. Everyday tasks stay in the workspace and Task inbox.
+A workspace is where people and employees collaborate. A **project** in the current product is the Software Factory workbench project: the board, the repositories, the pipeline resources, and the employees assigned to lanes. There is no separate cross-workspace project object. Use this page when delivery work needs that configuration. Track everyday requests in **Workspace issues**.
 
 ## What a project configures
 
 Open **Workbench** (工作台) in the primary navigation. The delivery workbench is at `/automations?tab=board-flow`. **Automations** is the Job page, not this board. The project ties together:
 
-- The board and its lanes. Built-in lanes are Requirements (需求), Development (开发), Test deployment (测试发布), Testing (测试验证), Production (生产发布), and Done (已完成). Custom boards can differ.
+- The [board and its lanes](/workflows/kanban-workbench/). The template and lane configuration determine how a card moves between stages.
 - Repository connections the cards are allowed to use.
 - Pipeline resources required before automated merge or the Production lane.
 - The employees that execute lane work.

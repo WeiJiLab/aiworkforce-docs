@@ -7,10 +7,10 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-16"
-  sourceHash: "3f53fc53539b94820fbaa53267c81df779d3cb54b4080ecfdac5ccdf7dc88d2b"
+  sourceHash: "c3d9a0cdb088f5f1475bb7860619b49bf013ba0b8d1629c7f1d8cc036e578b32"
 ---
 
-自托管 Worker 让数字员工在你运维的 macOS 或 Linux 电脑上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
+自托管 Worker 让数字员工在你运维的[已配对电脑](/zh-cn/worker/my-machines/)上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
 
 任务需要操作运行中的应用并返回验收证据时，从[通过 Worker 验证](/zh-cn/verify/)开始。
 

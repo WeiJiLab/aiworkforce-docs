@@ -4,8 +4,8 @@ description: "验收前检查生成文件、文件变更、信息来源与验证
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
-  sourceHash: "31f4b6bc56d020743b067d600c2c03a68163eccc707305e4964aa021e9816523"
+  sourceVersion: "2026-12-16"
+  sourceHash: "aa0007c79009fa629287fa608b832cde84e0b4fc32a8df1d145c95d97c238e8d"
 ---
 
 产物是员工生成的报告、源文件或关联 Pull Request 等输出。证据则解释为什么可以相信有关工作的判断。接受结果前，应同时检查二者。
@@ -34,4 +34,10 @@ translation:
 
 产物列表读取失败时，使用重新读取操作并查看报错。无法预览时，尝试产品提供的源码或项目文件视图。缺少证据时，要求员工补充具体来源或验证结果，再判断是否完成。
 
-继续阅读 [把任务交给数字员工](/zh-cn/user-guide/agent-chat/)、[任务收件箱](/zh-cn/user-guide/inbox-tasks/)和 [Issue 到 PR 实践](/zh-cn/recipes/issue-to-pr/)。
+继续阅读 [把任务交给数字员工](/zh-cn/user-guide/agent-chat/)、[空间事项](/zh-cn/user-guide/inbox-tasks/)和 [Issue 到 PR 实践](/zh-cn/recipes/issue-to-pr/)。
+
+## 审阅一处具体改动
+
+用 Markdown 目录定位章节，选中相关段落带入对话，并写清修改要求。对于可编辑的产物，在原文中批注，切换到预览核对意见后再提交审阅。审阅 UML 或 SQL 规格时，先查看对比，再对改动处的原文批注。无法编辑时，检查泳道是否允许编辑。
+
+设备录像有单独的回放入口。会话保留了 Capture 视频时，可打开预览，跳到标记步骤并核对[对应断言](/zh-cn/verify/evidence/)。
