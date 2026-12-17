@@ -54,6 +54,13 @@ const files = withBase(`/downloads/chrome/${release.version}`);
             : ", enable Developer mode, select Load unpacked, and choose the folder containing manifest.json."
         }
       </p>
+      <a
+        href={withBase(
+          zh
+            ? "/zh-cn/downloads/chrome/privacy/"
+            : "/downloads/chrome/privacy/",
+        )}>{zh ? "扩展隐私政策" : "Extension privacy policy"}</a
+      >
     </main>
   </body>
 </html>

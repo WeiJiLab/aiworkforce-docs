@@ -1,0 +1,63 @@
+---
+import { withBase } from "../lib/site.mjs";
+import "../styles/custom.css";
+
+const { title, lang } = Astro.props.frontmatter;
+const zh = lang === "zh-CN";
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <link rel="icon" href={withBase("/favicon.svg")} />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href={withBase(
+            zh ? "/zh-cn/downloads/chrome/" : "/downloads/chrome/",
+          )}>{zh ? "下载 Chrome 扩展" : "Download the Chrome extension"}</a
+        >
+        <a
+          href={withBase(
+            zh
+              ? "/downloads/chrome/privacy/"
+              : "/zh-cn/downloads/chrome/privacy/",
+          )}
+          lang={zh ? "en" : "zh-CN"}>{zh ? "English" : "简体中文"}</a
+        >
+      </nav>
+      <article><h1>{title}</h1><slot /></article>
+    </main>
+  </body>
+</html>
+<style>
+  body {
+    margin: 0;
+    color: var(--docs-ink, #17283f);
+    background: var(--docs-surface, #fff);
+    font-family: var(--sl-font, system-ui, sans-serif);
+    line-height: 1.7;
+  }
+  main {
+    max-width: 44rem;
+    margin: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+  }
+  main :global(a) {
+    color: var(--docs-accent, #075985);
+  }
+  h1,
+  article :global(h2) {
+    margin-top: 1.7em;
+    line-height: 1.25;
+  }
+</style>
