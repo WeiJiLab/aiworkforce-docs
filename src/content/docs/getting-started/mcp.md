@@ -16,7 +16,7 @@ How did your team prevent duplicate refunds last time? Use the Model Context Pro
 
 ## 1. Add a remote server
 
-Add a **Streamable HTTP** server named `aiworkforce`. Replace `example.com` with your platform domain and keep `/mcp`. For browser authorization, enter only the URL.
+Add a **Streamable HTTP** server named `aiworkforce`. Replace `example.com` with your platform domain and keep `/mcp`. For browser authorization, enter only the URL. For a personal access token, use the [PAT configuration](#optional-connect-with-a-personal-access-token) below.
 
 ```json
 {
@@ -72,14 +72,50 @@ Read it again and report the ID, version and status.
 | Search stories and read one by ID                 | `search_stories`, `get_story`                  |
 | Create a story and update its content or progress | `create_story`, `update_story`                 |
 
-## If you cannot open a browser
+## Optional: Connect with a personal access token
 
-If your client supports custom headers, use the same URL and supply both headers below. Use an AI Workforce personal access token (PAT). A workspace URL containing `/workspaces/53` has ID `53`. Store the token in your client’s secret store and keep it out of project files and chat.
+Skip this section if you authorized in the browser. If you cannot open a browser, add both your AI Workforce personal access token (PAT) and workspace ID to the server’s `headers` in your client’s MCP configuration.
 
-```http
-Authorization: Bearer <PAT>
-X-Aiwo-Workspace: 53
+1. Set `AIWO_PAT` in the local environment your client inherits. Use the token alone, without the Bearer prefix. Restart the client to pick up the variable. Never commit the token.
+2. Choose the example for your client. Replace the existing `aiworkforce` entry and keep any other servers. Substitute your platform domain for `example.com` and your workspace ID for `"53"`, keeping the quotes. For example, a URL containing `/workspaces/53` identifies workspace `53`.
+3. Reconnect and repeat the read-only query in step 3. PAT connections skip browser authorization.
+
+### [Claude Code](https://code.claude.com/docs/en/mcp) · `.mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "aiworkforce": {
+      "type": "http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AIWO_PAT}",
+        "X-Aiwo-Workspace": "53"
+      }
+    }
+  }
+}
 ```
+
+### [Cursor](https://cursor.com/docs/context/mcp) · `.cursor/mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "aiworkforce": {
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:AIWO_PAT}",
+        "X-Aiwo-Workspace": "53"
+      }
+    }
+  }
+}
+```
+
+### [Qoder IDE](https://docs.qoder.com/user-guide/chat/model-context-protocol) · `.qoder/mcp.json`
+
+Use the URL from step 1 and authorize in the browser. Qoder IDE does not document variable expansion in `headers`. Avoid copying another client’s variable syntax.
 
 ## Troubleshooting
 

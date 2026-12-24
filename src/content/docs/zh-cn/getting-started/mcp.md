@@ -5,7 +5,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-24"
-  sourceHash: "ae1cd2a45c03930796fa4cc7a93dad7281e87ff18db20cacdaa0d7189fec7ade"
+  sourceHash: "c338966ceeeba960736cba6e6fd4592fcec40d74fb905d2b6d8de87b863e6a70"
 ---
 
 想知道团队上次怎么处理重复退款？通过模型上下文协议（MCP），你可以在常用的 AI 客户端里查找团队经验，查看关联的 Story，并在确认后更新进展。无需先创建数字员工。
@@ -17,7 +17,7 @@ translation:
 
 ## 1. 添加远程服务
 
-在客户端添加 **Streamable HTTP** 服务，命名为 `aiworkforce`。将下面的 `example.com` 换成团队的平台域名，保留 `/mcp`。使用网页授权时只填 URL。
+在客户端添加 **Streamable HTTP** 服务，命名为 `aiworkforce`。将下面的 `example.com` 换成团队的平台域名，保留 `/mcp`。使用网页授权时只填 URL。使用个人访问令牌时，直接参考下方的 [PAT 配置](#可选用个人访问令牌连接)。
 
 ```json
 {
@@ -69,14 +69,50 @@ in_progress，进展写「已准备测试数据」。最后重新读取并报告
 | 搜索 Story、按卡号查看详情 | `search_stories`、`get_story`                  |
 | 创建 Story、更新正文或进展 | `create_story`、`update_story`                 |
 
-## 无法打开浏览器时
+## 可选：用个人访问令牌连接
 
-如果客户端支持自定义请求头，可在同一地址手动配置以下两项。使用 AI Workforce 个人访问令牌（PAT）。工作空间地址中 `/workspaces/53` 对应的编号是 `53`。请使用客户端的密钥存储，避免将令牌写入项目仓库或聊天记录。
+已完成网页授权的用户可跳过本节。无法打开浏览器时，可以在客户端的 MCP 配置文件中为同一个服务添加 `headers`，同时指定 AI Workforce 个人访问令牌（PAT）和工作空间编号。
 
-```http
-Authorization: Bearer <PAT>
-X-Aiwo-Workspace: 53
+1. 在本机设置客户端能读取的环境变量 `AIWO_PAT`，值只填令牌本身。重新启动客户端，让它读取变量。不要把真实令牌提交到仓库。
+2. 选择下面与你的客户端匹配的配置，替换原来的 `aiworkforce` 服务，保留其他服务。将 `example.com` 换成平台域名，将 `"53"` 换成目标工作空间的数字编号（保留引号）。例如，地址中包含 `/workspaces/53` 时，编号就是 `53`。
+3. 重新连接服务，重复第 3 步的只读查询。使用 PAT 时无需再发起网页授权。
+
+### [Claude Code](https://code.claude.com/docs/en/mcp) · `.mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "aiworkforce": {
+      "type": "http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AIWO_PAT}",
+        "X-Aiwo-Workspace": "53"
+      }
+    }
+  }
+}
 ```
+
+### [Cursor](https://cursor.com/docs/context/mcp) · `.cursor/mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "aiworkforce": {
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:AIWO_PAT}",
+        "X-Aiwo-Workspace": "53"
+      }
+    }
+  }
+}
+```
+
+### [Qoder IDE](https://docs.qoder.com/zh/user-guide/chat/model-context-protocol) · `.qoder/mcp.json`
+
+建议使用第 1 步的 URL 配置和网页授权。Qoder IDE 的文档未说明 `headers` 中如何引用环境变量，请勿直接套用上面的变量语法。
 
 ## 常见问题
 
