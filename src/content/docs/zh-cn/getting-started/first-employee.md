@@ -5,10 +5,12 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-11-20"
-  sourceHash: "a4ab851a92f7891f6ab46e3fe9313290e42380dac89e4817f7e538ad61f61151"
+  sourceHash: "08a51ced02c1994c3c4ef87700af2c5d9f6e237d37b5fcd9a8cf11e69da4c221"
 ---
 
 这条路径面向使用 AI Workforce 的人，不是编写 Agent 包的人。你选择已发布模板，等到工作空间员工就绪，交给它一项有边界的任务，然后审阅结果。需要定义新岗位的构建者从 [定制与扩展](/zh-cn/build/)的[Agent 定义](/zh-cn/build/employee-definition/)开始。
+
+如果你已经在 Qoder IDE 或 Cursor 中工作，也可以[通过 MCP 接入工作空间](/zh-cn/getting-started/mcp/)，直接查询项目记忆和 Story。
 
 ## 前提
 
