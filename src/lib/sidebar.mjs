@@ -43,6 +43,7 @@ export const PORTALS = {
         collapsed: false,
         items: [
           "getting-started/first-employee",
+          "getting-started/mcp",
           nested(
             "Work with a digital employee",
             "使用数字员工",
