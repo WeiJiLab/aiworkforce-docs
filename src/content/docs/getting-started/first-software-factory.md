@@ -1,70 +1,75 @@
 ---
 title: "Set up your team’s first delivery board"
-description: "Connect a code host, choose where employees run, create a delivery board, and prepare for the first card."
+description: "Connect a test repository, assign ready employees, and prepare the board to verify its first change."
 prev: false
 next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-16"
+  sourceVersion: "2026-12-25"
 ---
 
-First-run setup connects the tools a delivery board needs, chooses where employees run, and prepares the board for its first card. Connect a code host before the first change. Add messaging or an external issue source when you want those signals on the board. If the board is already configured, go to the [quickstart](/getting-started/quickstart/).
+A delivery board is useful when the team needs to move a code change through agreed stages and keep its review evidence together. For a first run, keep the path small:
 
-Use a workspace where you can create a delivery board and manage repository and employee grants. Have an approved test repository, a way to check the change, and a published collaboration template with requirements, development, and verification stages. A missing collaboration template is published by a system administrator. If you cannot add lane employees, the workspace page says to ask a workspace admin. Prepare a ready employee for each required lane with [the employee setup guide](/getting-started/first-employee/).
+```text
+Test repository → confirmed request → code change → verification result
+```
 
-## Give employees access to repositories and delivery tools
+You do not need to connect messaging or an external issue tracker to try this path. Add those sources after the board can handle one change. If your board is already ready, go straight to the [quickstart](/getting-started/quickstart/).
 
-### 1. Connect a code host
+## What you need for the first run
 
-Open **Repositories**. Use **Manage repository connections** to select a connection for the test repository's provider and instance, or create one with an approved workspace credential. Choose **Add repository** and check the clone URL and default branch.
+- A workspace where you can create a delivery board and manage repository and employee access.
+- An approved test repository and a way to verify a change.
+- A published collaboration template with requirements, development, and verification stages.
+- A ready employee for each required lane. If you need to add one, follow [initialize a digital employee](/getting-started/first-employee/).
 
-The host can be [GitHub](/integrations/github/), [GitLab](/integrations/gitlab/), or [Yunxiao Codeup](/integrations/yunxiao/). The shared rules for tokens, instances, and grants are in [code repositories](/integrations/code-repositories/).
+Ask a system administrator to publish a missing collaboration template. If you cannot assign employees or grant repository access, ask your team lead or a workspace administrator.
 
-Grant the development employee access to that credential for the permitted repository. Check the grants for any other lane employee that needs the repository. A workspace connection does not authorize every employee. Use a small read task to confirm access before the development employee changes code. When the change should produce a GitHub pull request, the employee's permitted actions need to cover branch and pull request creation.
+## 1. Connect a test repository
 
-### 2. Connect a messaging channel
+Open **Repositories**. Select **Manage repository connections** and choose a connection for the repository’s provider and instance, or create one with an approved workspace credential. Select **Add repository**, then check the clone URL and default branch.
 
-Open **Integrations** and connect the channel the workspace catalog lists. The choices are [Feishu and Lark](/integrations/feishu/), [DingTalk](/integrations/dingtalk/), [Slack](/integrations/slack/), [Microsoft Teams](/integrations/microsoft-teams/), [WeCom](/integrations/wecom/), and [WeChat](/integrations/wechat/).
+The supported hosts include [GitHub](/integrations/github/), [GitLab](/integrations/gitlab/), and [Yunxiao Codeup](/integrations/yunxiao/). See [Code repositories](/integrations/code-repositories/) for shared rules about credentials, instances, and access.
 
-A connected channel can reach the primary employee. Where the channel accepts inbound messages, an allowed sender can start a Job in one conversation. The channel does not create a delivery card. [Signal → card](/software-factory/signal-to-card/) is how a report becomes work. Skip this step when the first card will start on the board.
+Give the Development employee access to the approved repository. Check access for other lane employees only when their work needs the repository. A workspace connection does not grant every employee access automatically. Before asking an employee to change code, use a small read task to confirm that it can open the repository. If the employee must create a GitHub pull request, its allowed actions must include branch and pull request creation.
 
-### 3. Connect an issue source
+## 2. Create the board and assign employees
 
-GitHub and Yunxiao imports use a repository or project picker. [Jira](/integrations/jira/) and [Linear](/integrations/linear/) appear in the same import dialog after an administrator has connected that source. Import creates inbox tasks. It does not start a session, and it does not write status back to the tracker.
+Choose where commands will run before creating the board. The platform keeps the conversation, model loop, and authorization. The employee runs commands in its configured environment. Creating a card does not create a virtual machine or preview URL.
 
-A Job can also poll GitHub issue events. The supported observations are open, close, reopen, labels, and comments. Setup is in [issue automation](/workflows/issue-automation/). Skip the external source when the first request will be a requirements session on the board.
+| Execution location   | Choose it when                                                                                                                         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Platform-hosted      | The deployment already runs employees and has access to the repository connection.                                                     |
+| Self-hosted platform | The repository and tools must stay on infrastructure your team operates. See [Self-host](/deployment/self-host/).                      |
+| Authorized device    | Commands must run on a paired macOS or Linux computer in an approved working directory. See [Device Executor CLI](/integrations/cli/). |
 
-## Give employees a place to work
+For more detail, see [Runtime management](/deployment/runtime-environments/) and [Development environments](/software-factory/environments/).
 
-### 1. Choose where tools run
+1. Open **Workbench** (工作台), select the workspace, and choose **New delivery project**. The **Create board** wizard opens.
+2. Select a published template and name the board. Review the lane order.
+3. Assign a ready employee to every required lane. Requirements clarifies the request, Development implements a confirmed card, and Testing records results. Production work depends on the repository and deployment integrations your team has configured.
+4. Review the tools and skills selected by the template. For the first run, leave external board and work item sources unconfigured if you do not need them.
+5. Review the assignments and repository access, then select **Create board**. After initialization succeeds, select **Open board**. If a module fails, retry that module or return to configuration to correct its inputs.
 
-The platform keeps the conversation, the model loop, and authorization. Commands run in the environment configured for the employee. Creating a card does not provision a virtual machine or a preview URL.
+The wizard marks that the board activates after creation. Check the lane assignments and repository grants before selecting **Create board**, because configured automations can run when their trigger conditions are met. Use a test workspace and repository for the first run.
 
-| Option                   | When to use it                                                                                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Operator-hosted platform | The deployment already runs employees, and the repository credential is on that workspace.                                                                               |
-| Self-hosted platform     | The repository and tools should stay on infrastructure you operate. Follow [Self-host](/deployment/self-host/).                                                          |
-| Authorized device        | Commands should run on a paired macOS or Linux computer, as the host user, in an approved working directory. Pair it with the [Device Executor CLI](/integrations/cli/). |
+## 3. Check how the change will be verified
 
-[Runtime management](/deployment/runtime-environments/) is the full choice. [Development environments](/software-factory/environments/) explains what a test result has to name before it counts as evidence. Confirm the employee can run in the environment you intend to use.
+In **Board settings**, confirm that the project uses the test repository. Open **Lane configuration** and check the execution identity for every required lane. Use **Lane flow** to review employee assignments and saved automations.
 
-### 2. Name the board and assign employees
+Decide where the team will check the change. If you use an automated pipeline, connect the project’s test workflow and the test environment it runs against. A connected GitHub repository can use a GitHub Actions workflow as a project pipeline. See [CI/CD integration](/software-factory/cicd/) and [GitHub](/integrations/github/). If automated checks are unavailable, record which checks did not run and what you observed. The standard test gate still requires its configured passing result. See [Quality gates](/software-factory/quality-gates/).
 
-1. Open **Workbench** (工作台) in the primary navigation. The delivery workbench is at `/automations?tab=board-flow`. Select the workspace, and choose **New delivery project**. The **Create board** wizard opens.
-2. Under **Choose a template**, select the published delivery template. Under **Basics**, name the board and review the lane order.
-3. Under **Digital employees**, assign a ready employee to each required lane. The Requirements employee clarifies scope. The Development employee implements a confirmed card. Testing records results. Production carries merge and deploy when those integrations exist.
-4. In **Shared MCP and Skill**, review the tools and skills selected by the template. In **External board and work item sources**, skip external sync for the first run if the issue source above is not ready. You can bring an issue in through Workspace issues or open a requirements session on the board.
-5. In **Confirm and create**, review the configuration and select **Create board**. After successful initialization, select **Open board**. If a module fails, retry that module or use **Back to configuration** to adjust its inputs.
+## Add other sources when you need them
 
-The template wizard shows **Activates after creation**. Successful initialization enables the board and its configured automations. They can run when triggered. Review lane assignments, repository grants, and any external sources on **Confirm and create** before you select **Create board**. Use a test workspace and repository for the first run.
+Messaging and external work item sources are optional for the first change. A connected messaging channel can reach the primary employee, but a message does not create a delivery card. Learn how a report becomes work in [Signal to card](/software-factory/signal-to-card/).
 
-### 3. Check the lanes and the verification path
+GitHub and Yunxiao issues can be imported from a repository or project. Jira and Linear appear in the import dialog after an administrator connects them. An import creates an inbox item. It does not start an employee session or write status back to the tracker. For recurring GitHub issue events, see [Issue automation](/workflows/issue-automation/).
 
-1. In **Board settings**, confirm that the project is bound to the test repository. If you skipped an external issues source during creation, bind the repository before adding that source. Open **Lane configuration** and check each required lane's **Execution identity**. Use **Lane flow** to review employee assignments and saved automations.
-2. For automated checks, connect the project's test workflow and the test deployment it uses. A connected GitHub repository can use a GitHub Actions workflow as a project pipeline. Start with [CI/CD integration](/software-factory/cicd/) and [GitHub](/integrations/github/). Read the result on the Test deployment (测试发布) and Testing (测试验证) lanes.
-3. When automated checks are unavailable, record which checks did not run and what you observed in the test environment. The standard test gate still requires its configured passing result. See [quality gates](/software-factory/quality-gates/).
+## You are ready when
 
-## Next step
+- The board opens and every required lane has a ready employee.
+- The Development employee can read the test repository.
+- You know where to find the result for at least one acceptance criterion.
 
-Once the repository is connected, the required lanes have ready employees, and you know where to check test results, pick a small Issue to deliver. [Deliver your first Issue on an existing board](/getting-started/quickstart/).
+Choose a small Issue and [deliver it on the board](/getting-started/quickstart/).
