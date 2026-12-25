@@ -8,14 +8,16 @@ translation:
   sourceVersion: "2026-12-25"
 ---
 
-In AI Workforce, you can ask AI to refine requirements, review code, or design tests, then check the results with your team.
+Most teams do not need to configure the whole platform before trying AI Workforce. Start with one piece of work you can review. If your workspace already has a ready employee, send it a task. If your team needs a shared place to manage code changes, set up a delivery board.
 
 - **Team members** can [send a first task](#team-members-send-your-first-task) to an existing digital employee.
 - **Administrators and team leads** can [create a team and workspace](#administrators-and-team-leads-create-a-team-and-workspace) for colleagues.
 
+The first path ends with a checked answer in a conversation. The second prepares a shared workspace and an employee so a colleague can try the same task. To follow a code change from an Issue through testing, continue with [delivery board setup](/getting-started/first-software-factory/) after the workspace is ready.
+
 ## Team members: Send your first task
 
-If you see **Welcome to the workspace**, select **Join a team**, find your team, and select **Request to join**. Once the team lead approves your request, open the team workspace. If you already have access, start here.
+If you see **Welcome to the workspace**, select **Join a team**, find your team, and select **Request to join**. After the team lead approves your request, open the team workspace. If you already have access, continue below.
 
 1. Open **New task** and select **Recipient** in the composer. Search by workspace or employee name. Choose a **digital employee** who works on requirements. Each employee has a specific role. For example, a requirements assistant turns requests into testable criteria.
 2. Send this request.
@@ -30,7 +32,7 @@ If you see **Primary agent not configured**, select **Choose employee** to switc
 
 ## Administrators and team leads: Create a team and workspace
 
-A team groups the people who work together. A workspace holds project files, tasks, and digital employees. Here’s how to set up a Reports workspace for the Product Engineering team.
+A team groups the people who work together. A workspace holds project files, tasks, and digital employees. In this example, the Product Engineering team creates a Reports workspace and makes one employee available for a colleague’s first task.
 
 1. Select **Create team** on the welcome screen or **New team** on the **Teams** page. Enter “Product Engineering” and submit. You become the team lead. If the team already exists, open its details.
 2. In **Members**, select **Add member** to add existing users or review **Join requests**. Check the roster first because members receive full access by default when you create a team workspace.
