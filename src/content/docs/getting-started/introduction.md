@@ -1,87 +1,40 @@
 ---
 title: "Introduction"
-description: "Understand AI Workforce as an enterprise platform for AI collaboration and software delivery."
-last_verified: "2026-12-12"
+description: "Send your first task as a team member or set up a shared workspace for your team."
+last_verified: "2026-12-25"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-12"
+  sourceVersion: "2026-12-25"
 ---
 
-## Your first result: acceptance criteria for report exports
+In AI Workforce, you can ask AI to refine requirements, review code, or design tests, then check the results with your team.
 
-1. Open **New task**. If the primary agent is ready, ask a question directly. Delegation needs a workspace and an available employee.
-2. Expand **Try an example · Report exports**. Compare the request with the sample output, then choose **Insert example**. You can edit or undo the draft before sending.
-3. Add “Consider what happens when an admin switches projects.” Paste notes, drop up to five files, or pick a page through the browser extension. Check the recipient, files and permissions before sending. Device sessions do not accept files.
-4. Read the response in your primary chat or the selected employee’s new conversation. Check for cross-project exports, direct downloads by ordinary members and an audit record. Look for an open question about log retention.
+- **Team members** can [send a first task](#team-members-send-your-first-task) to an existing digital employee.
+- **Administrators and team leads** can [create a team and workspace](#administrators-and-team-leads-create-a-team-and-workspace) for colleagues.
 
-If the primary agent is unconfigured, choose an available employee. If none are available, check templates under **Explore options**. Ask an administrator for missing templates or access, then select **Check recipients again**. You can preview the sample output while waiting.
+## Team members: Send your first task
 
-Resume work from workspace activity on the home page. Find work delegated through the primary agent under **My requests** and team intake under [Workspace issues](/user-guide/inbox-tasks/). After an employee finishes, you can open the delivery workbench or set up automation for that employee. These links do not create cards or start scheduled work.
+If you see **Welcome to the workspace**, select **Join a team**, find your team, and select **Request to join**. Once the team lead approves your request, open the team workspace. If you already have access, start here.
 
-## About the platform
+1. Open **New task** and select **Recipient** in the composer. Search by workspace or employee name. Choose a **digital employee** who works on requirements. Each employee has a specific role. For example, a requirements assistant turns requests into testable criteria.
+2. Send this request.
 
-AI Workforce is an enterprise platform for AI collaboration and software delivery. It brings professional digital employees, people, project knowledge, engineering systems, and delivery evidence into one path from requirements through development, testing, security, and release.
+   > Only admins can export reports for projects they manage. Write two acceptance criteria. Lin manages only project A. Can Lin export a report for project B after switching to it? What happens when a regular member opens a direct download link?
 
-The platform has three connected layers:
+3. Check the reply in the conversation. Switching projects should not let Lin export reports from B. A regular member cannot download the report even with a direct link. If the answer only mentions hiding the button, ask “What if a member opens the link directly?”
 
-- **Professional digital employees** turn engineering roles into reusable production capability. A requirements assistant, architecture assistant, developer, tester, or security reviewer can each have a clear responsibility, tools, knowledge, permissions, and acceptance criteria.
-- **R&D collaboration and delivery** organizes people and employees around workspaces, tasks, delivery boards, collaboration templates, and handoffs. The team can move from a confirmed requirement to implementation, verification, security review, and release.
-- **The enterprise runtime foundation** provides sessions, execution environments, model endpoints, integrations, access control, audit, evaluation, and evidence. It gives the team a way to operate AI in a real engineering environment.
+**What if the recipient is Primary agent?** The primary agent is the default AI assistant in **New task**. It can answer questions directly or delegate work to a workspace employee. You can send it the example above or select an employee to [continue the conversation](/user-guide/agent-chat/) with that employee.
 
-The long-term direction is an agentic software factory that keeps improving through repeated delivery evidence. The current product already exposes the building blocks for that direction through the [expert workbench](/user-guide/expert-workbench/), [Software Factory](/software-factory/overview/), and enterprise deployment controls.
+If you see **Primary agent not configured**, select **Choose employee** to switch recipients and keep your draft. If no employees are available, ask the workspace owner to assign one and grant permission to start conversations and send messages. Then select **Check recipients again**.
 
-## Start with a verified delivery
+## Administrators and team leads: Create a team and workspace
 
-The same platform model covers a one-shot task, an event from GitHub, a schedule, and a delivery board that keeps consuming cards. These are workflow applications built from the same employees, automations, sessions, and evidence.
+A team groups the people who work together. A workspace holds project files, tasks, and digital employees. Here’s how to set up a Reports workspace for the Product Engineering team.
 
-[Get started](/#get-started) by choosing a small request with acceptance criteria. Use the expert workbench when a person needs to collaborate with one specialist employee, including a security review, code review, or test-evidence check. Use the delivery workbench when several roles need to move a change from requirements to release.
+1. Select **Create team** on the welcome screen or **New team** on the **Teams** page. Enter “Product Engineering” and submit. You become the team lead. If the team already exists, open its details.
+2. In **Members**, select **Add member** to add existing users or review **Join requests**. Check the roster first because members receive full access by default when you create a team workspace.
+3. Open the team’s **Workspaces** tab and select **+** (**Create team workspace**). Enter “Reports”, check that **Workspace owner** is set to Product Engineering, and select **Create and choose an employee**.
+4. [Initialize a digital employee from a template](/getting-started/first-employee/). When the employee is ready, ask a colleague to open **New task**, find that employee, and send the example above.
 
-[Software Factory](/software-factory/overview/) connects four delivery loops: [requirements to a card](/software-factory/requirements-to-card/), [a card to a pull request](/software-factory/card-to-pr/), [a pull request to merge](/software-factory/pr-to-merge/), and [a signal back to a card](/software-factory/signal-to-card/). The card links the confirmed requirement, implementation, verification evidence, security findings, and human decision.
-
-A builder defines a reusable employee. A workspace user creates an employee from a published template. Automation or a person assigns work. The delivery system carries the result to the next stage. To write an Agent Package, see [Customize & Extend](/build/).
-
-## Your turn to review
-
-<div class="intro-review">
-
-**Delivery card · Fix the export button on an empty list**
-
-The team confirmed one acceptance criterion. When the list is empty, the Export button should be disabled. A digital employee submitted a fix. You decide whether it is ready to merge.
-
-| Card record       | Evidence                        |
-| ----------------- | ------------------------------- |
-| Revision to merge | `b72e`                          |
-| Last verification | `a19c` · Empty-list test passed |
-
-**What would you do with this card?**
-
-<details name="intro-review-choice">
-<summary>Accept the change for merge</summary>
-
-Check the revisions again. The test passed on `a19c`. The proposed change is at `b72e`. Accepting now would leave the card without evidence for the revision you reviewed. Try the other decision.
-
-</details>
-<details name="intro-review-choice">
-<summary>Ask the employee to verify the proposed revision</summary>
-
-The employee reruns the test on `b72e` and attaches the result to the card. The Export button is disabled on an empty list. You can now check the result against the criterion, record your acceptance, and follow the team's merge process.
-
-</details>
-</div>
-
-## Before you begin
-
-You need an account on an AI Workforce deployment. Team delivery also requires workspace access. A Member (`NORMAL_USER`) signs in to **Workbench** (工作台). That account does not get **FDE workbench** or **Admin console**. An FDE user or a system administrator publishes a missing digital employee template. A system administrator publishes a missing collaboration template. Someone who can manage digital employees in the workspace checks an employee that will not start. The workspace creator, a team leader, or an administrator changes grants. There is no workspace manager account. [Teams and access](/administration/teams-access/) lists these roles. For a delivery workflow, the project also needs a repository connection, ready lane employees, and a way to verify the change. Availability depends on that deployment. Capabilities that are not in the current release are marked **Planned**.
-
-For a first change, use one small Issue with acceptance criteria a reviewer can check. For a first task that does not change software, use a small input you are allowed to share and ask for a written output with explicit acceptance criteria.
-
-## What success looks like
-
-For a software change, a reviewer can open the confirmed requirement, identify the revision that was checked, read the test and security results, and see whether the team accepted the change or returned it for repair. When work should happen again without a board, you have a Job, one inspected run, and at most one trigger you know how to find. Development does not start until the request is a confirmed delivery card.
-
-If an employee cannot start, check initialization and ask someone who can manage that workspace's digital employees. If an answer or a code change lacks support, ask for the sources or the verification steps before accepting it.
-
-## Next steps
-
-Read [core concepts](/getting-started/core-concepts/) for the shared vocabulary. [Workflow applications](/workflows/applications/) compares the paths above. To understand how a role becomes a governed production unit, read [employee architecture](/build/architecture/).
+If a colleague cannot find the workspace, check team membership and [workspace access](/administration/teams-access/). To track code changes together, [set up a delivery board](/getting-started/first-software-factory/).

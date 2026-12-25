@@ -6,11 +6,11 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-16"
-  sourceHash: "86849298c0ff04704dd638574926c837d444ead0a9a2d1349738d730bb616fb1"
+  sourceVersion: "2026-12-25"
+  sourceHash: "a9be65591117859d202218aafa29d92b3d76f901056df72d80460b6eec91bddd"
 ---
 
-在工作空间侧栏选择一名已就绪的数字员工，打开会话，说明预期产出和验收标准。如果空间里还没有合适的员工，先[创建数字员工](/zh-cn/getting-started/first-employee/)。
+在工作空间侧栏选择一名已就绪的数字员工，打开会话，说明预期产出和验收标准。如果空间里还没有合适的员工，请有管理权限的同事[初始化数字员工](/zh-cn/getting-started/first-employee/)。
 
 ## 试一试：从 Home 找到数字员工
 

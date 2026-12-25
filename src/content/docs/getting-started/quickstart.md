@@ -6,7 +6,7 @@ next: false
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-16"
+  sourceVersion: "2026-12-25"
 ---
 
 Use an existing Software Factory board to turn one Issue into a reviewed code change. By the end, the card will link the confirmed request, a code reference, the verification evidence, and your review decision.
@@ -38,6 +38,35 @@ The development lane records a pull request or another code reference, depending
 Open the verification results on the card. Check the diff against the agreed scope. For each acceptance criterion, confirm the result, the tested commit or candidate revision, and the environment. For the project form, check both empty and valid submissions.
 
 If a check fails, return the work with the failed criterion and its evidence. Recheck the new revision after the fix. Record your review decision on the card with the supporting evidence. Merge and release follow your project's configured [review and release process](/software-factory/review-release/).
+
+## Try it: Is this fix ready to merge?
+
+<div class="intro-review">
+
+**Delivery card · Check the project name**
+
+The team confirmed one acceptance criterion. Submitting an empty project name should display the required field message. A digital employee submitted a fix. You decide whether it is ready to merge.
+
+| Card record       | Evidence                            |
+| ----------------- | ----------------------------------- |
+| Revision to merge | `b72e`                              |
+| Last verification | `a19c` · Required field test passed |
+
+**What would you do with this card?**
+
+<details name="intro-review-choice">
+<summary>Accept the change for merge</summary>
+
+Check the revisions again. The test passed on `a19c`. The proposed change is at `b72e`. Accepting now would leave the card without evidence for the revision you reviewed. Try the other decision.
+
+</details>
+<details name="intro-review-choice">
+<summary>Ask the employee to verify the proposed revision</summary>
+
+The employee reruns the test on `b72e` and attaches the result to the card. The form shows the expected message for an empty name. You can now check the result against the criterion, record your acceptance, and follow the team's merge process.
+
+</details>
+</div>
 
 ## Next steps
 
