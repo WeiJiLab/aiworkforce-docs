@@ -1,51 +1,38 @@
 ---
-title: "Create a digital employee"
-description: "Create a workspace employee from a published template and accept or reject its first result."
+title: "Initialize a digital employee"
+description: "Add a digital employee to a workspace from a published template, wait for it to be ready, and try a sample request."
+last_verified: "2026-12-25"
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-11-20"
+  sourceVersion: "2026-12-25"
 ---
 
-This path is for someone using AI Workforce, not for someone authoring an Agent Package. You select a published template, wait until the workspace employee is ready, give it one bounded task, and review the result. Builders who need to define a new role start in [Customize & Extend](/build/), at [agent definition](/build/employee-definition/).
+Check the employees in your workspace first. If a requirements assistant is ready, [assign it a task](/user-guide/agent-chat/). Follow these steps only when your team needs another employee.
 
-Already working in Qoder IDE or Cursor? [Connect your client with MCP](/getting-started/mcp/) to look up project memory and stories from there.
+## 1. Choose a template in the workspace
 
-## Prerequisites
+If you just selected **Create and choose an employee**, you can pick a template now. In an existing workspace, open workspace management, go to **Digital employee**, and select **+** (**Add digital employee**). If you need a workspace, [set up your team and workspace](/getting-started/introduction/#administrators-and-team-leads-create-a-team-and-workspace) first.
 
-You need a workspace you can access and permission to manage digital employees. **Owner** (所有者), **Full access** (完整权限), and **Team leader** (团队 leader) can, along with the other roles in [Teams and access](/administration/teams-access/). You also need at least one published template. The deployment needs a working execution environment. If no digital employee template is published, ask an FDE user or a system administrator to publish one. When you enter **Marketplace** from the target workspace, a template’s detail page can take you back to that workspace to create the employee.
+The template defines the employee’s responsibilities. To draft acceptance criteria for report exports, choose a template that covers requirements analysis. Enter an **Employee name** such as “Reports assistant”, check the workspace, skills, and tools, then submit.
 
-## 1. Choose the job, then the template
+- If you cannot add an employee, ask [your team lead or someone with employee management permissions](/administration/teams-access/) to add one.
+- If no template fits, ask an FDE user or system administrator to [publish a template](/build/publishing/).
 
-Write down the outcome, the input you will supply, and what you will check. Open workspace management, go to **Digital employees** (数字员工), and choose **Add digital employee** (添加数字员工). The instance is created here from a published template. Read the template's responsibilities and pick the closest match. A template that claims unrelated jobs is harder to judge than a narrow one.
+## 2. Wait for initialization
 
-Give the employee a name that identifies its role in this workspace. Submit once. Initialization prepares execution resources. A name in the list does not mean the employee is ready, and submitting the flow again does not repair a failed initialization.
+The platform prepares the execution environment and loads the employee’s skills and tools. The name may appear in the list while initialization is still in progress. When you see “Reports assistant is ready”, select **Start session**.
 
-## 2. Assign one task
+If you see “Summoning did not finish”, check the error, resolve it, and select **Retry**. Choosing **Previous** to edit and resubmit creates another employee and keeps the one that failed.
 
-Open the employee's conversation only after it is ready. Provide the goal, the source material, and the boundary. For example:
+## 3. Try a sample requirement
 
-```text
-Summarize the following note for a project team.
-Produce three changes, two follow-up questions, and a source quote for each change.
-Use only the text below. Mark anything missing as unknown.
-Do not modify files or contact anyone.
+Send the following message. You can run this example without connecting a repository.
 
-[Paste an approved note here]
-```
+> Only project admins can export reports for the current project. Each export must log who performed it and when.
+>
+> Write two testable acceptance criteria, one for who can export and one for the log contents. List one question the product manager still needs to answer.
 
-Replace the bracketed text before sending. This example needs no external connection.
+Check that the reply specifies an admin of the current project and includes both the user and time in the log. If the employee says to keep logs for 90 days, follow up in the same conversation. Ask “Where does the requirement specify 90 days? Please list the retention period as an open question if the text doesn’t specify it.”
 
-## 3. Watch the work and review the output
-
-Stay in the same session while the goal is unchanged. Read the structure you asked for and check that every quote appears in the input. If the employee creates a file, open that artifact and read it. A fluent summary is not evidence that the quotes are real.
-
-Ask for a specific correction in the same session when something is missing. Start a new session when the goal or the source material changes substantially.
-
-## Expected result
-
-You can name the employee, the input you provided, what it produced, and why you accept or reject that output. You have not published a template or granted a new tool. Those steps belong to [Customize & Extend](/build/) and [employee architecture](/build/architecture/).
-
-## If it does not start
-
-Check initialization with someone who can manage this workspace's digital employees. The page says “Ask a workspace admin to add a digital employee” when you cannot add one yourself. If the employee asks for external access on this example, restate that the pasted text is the only source. Continue with [Assign a task to a digital employee](/user-guide/agent-chat/) or [Review results and artifacts](/user-guide/artifacts-evidence/).
+Next, [follow the session](/user-guide/sessions-planning/) or [connect to the workspace with MCP](/getting-started/mcp/) from Qoder IDE or Cursor.

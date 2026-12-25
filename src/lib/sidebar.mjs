@@ -42,6 +42,7 @@ export const PORTALS = {
         zh: "开始使用",
         collapsed: false,
         items: [
+          "getting-started/introduction",
           "getting-started/first-employee",
           "getting-started/mcp",
           nested(
@@ -216,7 +217,6 @@ export const PORTALS = {
         zh: "资源",
         collapsed: true,
         items: [
-          "getting-started/introduction",
           "getting-started/core-concepts",
           "user-guide/ai-employees",
           "user-guide/workspace",

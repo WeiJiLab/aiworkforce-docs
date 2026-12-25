@@ -6,10 +6,10 @@ sidebar:
 translation:
   source: en
   status: complete
-  sourceVersion: "2026-12-16"
+  sourceVersion: "2026-12-25"
 ---
 
-In the workspace sidebar, select a ready employee and open a session. Send a task with the intended result and how you will check it. If your workspace has no suitable employee, follow [Create a digital employee](/getting-started/first-employee/).
+In the workspace sidebar, select a ready employee and open a session. Send a task with the intended result and how you will check it. If no employee fits the task, ask someone with employee management permissions to [initialize a digital employee](/getting-started/first-employee/).
 
 ## Start a useful session
 
