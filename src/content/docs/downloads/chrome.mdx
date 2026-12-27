@@ -1,0 +1,55 @@
+---
+title: "AI Workforce Chrome extension"
+description: "Install the official AI Workforce Chrome extension from the Chrome Web Store and connect browser tabs to your employee sessions."
+sidebar:
+  label: Chrome extension
+last_verified: "2026-12-27"
+translation:
+  source: en
+  status: complete
+  sourceVersion: "2026-12-27"
+---
+
+import { LinkButton } from "@astrojs/starlight/components";
+import release from "../../../../public/downloads/chrome/latest.json";
+
+<LinkButton
+  href="https://chromewebstore.google.com/detail/aiworkforce/nknflgmfkhoangdgjmobnildpbkhamgc"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Install from the Chrome Web Store <span aria-hidden="true">↗</span>
+</LinkButton>
+
+## Install the extension
+
+1. Open the [official AI Workforce listing in the Chrome Web Store](https://chromewebstore.google.com/detail/aiworkforce/nknflgmfkhoangdgjmobnildpbkhamgc).
+2. Select **Add to Chrome**, then follow Chrome's installation prompt.
+3. Return to AI Workforce, sign in to your workspace, and open the Chrome side panel when you are ready to use a tab.
+
+Chrome Web Store installations receive updates through Chrome. The current published package is **v{release.version}**.
+
+## Use a tab in a session
+
+1. In a task composer, type `@` or choose the Chrome tab action.
+2. Select the tab you want to share with the employee for this task.
+3. Send the task and continue the conversation from the Chrome side panel. You can revoke the tab authorization when the task is complete.
+
+Only select pages you are allowed to share. The extension does not expose your Chrome cookies, storage, passwords, or current form values when a tab is attached to a message.
+
+## Offline package
+
+Use the ZIP package when you need an offline install or want to test a package outside the Chrome Web Store.
+
+- <a href={`/downloads/chrome/${release.version}/awf-chrome.zip`} download>
+    Download the ZIP package (v{release.version})
+  </a>
+- <a href={`/downloads/chrome/${release.version}/SHA256SUMS`} download>
+    Download SHA-256 checksums
+  </a>
+
+To install the ZIP, open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked** after extracting the archive. Chrome Web Store installs are recommended for normal use.
+
+## Privacy
+
+Read the [Chrome extension privacy policy](/downloads/chrome/privacy/).

@@ -225,6 +225,7 @@ export const PORTALS = {
           "resources/troubleshooting",
           "changelog",
           "resources/releases-support",
+          "downloads/chrome",
           "concepts/glossary",
         ],
       },
