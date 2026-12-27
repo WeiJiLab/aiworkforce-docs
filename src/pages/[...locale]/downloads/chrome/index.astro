@@ -20,85 +20,79 @@ const languageUrl = withBase(
 );
 const copy = zh
   ? {
-      title: "在 Chrome 中使用 AI Workforce",
+      title: "AI Workforce Chrome 扩展",
       description:
-        "从官方 Chrome 应用商店安装 AiWorkforce，在浏览器里把正在查看的网页交给数字员工处理。",
+        "从官方 Chrome 应用商店安装 AiWorkforce，在浏览器里引用标签页并继续数字员工会话。",
       store: "从 Chrome 应用商店安装",
-      storeNote: "官方发布 · 免费安装 · 自动更新",
+      storeNote: "官方发布 · 自动更新",
       language: "English",
       docs: "AI Workforce 文档",
-      badge: "Chrome 应用商店 · 公开发布",
-      version: `版本 ${release.version}`,
+      badge: "Chrome 应用商店",
       intro:
-        "扩展会出现在 Chrome 侧边栏。你可以引用当前标签页、继续已有会话，或让数字员工在获得授权的网页上完成操作。",
-      recommended: "推荐安装方式",
-      stepOneTitle: "打开商店页面",
-      stepOneText: "进入 AiWorkforce 的官方 Chrome 应用商店页面。",
-      stepTwoTitle: "点击添加到 Chrome",
-      stepTwoText: "Chrome 会自动完成安装，并在有新版本时提醒更新。",
-      stepThreeTitle: "打开 AI Workforce",
-      stepThreeText: "登录你的工作空间，然后从侧边栏开始引用标签页。",
-      capabilities: "你可以用它做什么",
-      capabilityOne: "引用正在查看的网页",
-      capabilityOneText:
-        "在任务输入框中按 @ 查找标签页，核对后将网页作为上下文附加。",
-      capabilityTwo: "在 Chrome 侧边栏聊天",
-      capabilityTwoText:
-        "在浏览网页时继续已有会话，补充说明或查看数字员工的进度。",
-      capabilityThree: "按需授权网页操作",
-      capabilityThreeText:
-        "只连接你明确选择的页面。任务完成后可以移除页面授权。",
-      backup: "备用安装",
-      backupText:
-        "如果你需要离线安装或测试未上架的构建，可以下载 ZIP 并使用 Chrome 的开发者模式加载。",
+        "在浏览网页时，把当前页面交给 AI Workforce 数字员工。扩展支持标签页引用、侧边栏聊天和按需授权的网页操作。",
+      installTitle: "安装扩展",
+      stepOneTitle: "打开官方商店页面",
+      stepOneText: "进入 AiWorkforce 的 Chrome 应用商店页面。",
+      stepTwoTitle: "点击“添加到 Chrome”",
+      stepTwoText: "Chrome 会安装扩展，并在新版本发布时自动提示更新。",
+      stepThreeTitle: "回到 AI Workforce",
+      stepThreeText: "登录工作空间，从任务输入框或 Chrome 侧边栏开始使用。",
+      useTitle: "安装后可以做什么",
+      useOne: "引用标签页",
+      useOneText: "在任务输入框中按 @ 查找并附加正在查看的网页。",
+      useTwo: "侧边栏聊天",
+      useTwoText: "浏览网页时继续已有会话，补充说明并查看进度。",
+      useThree: "授权网页操作",
+      useThreeText: "只连接你明确选择的页面，任务结束后可以移除授权。",
+      fallbackTitle: "备用安装",
+      fallbackText:
+        "离线安装或测试未上架构建时，可以下载 ZIP 并使用 Chrome 开发者模式加载。",
       zip: `下载 ZIP（${release.version}）`,
-      checksum: "下载 SHA-256 校验文件",
+      checksum: "SHA-256 校验文件",
       installHint:
-        "解压后打开 chrome://extensions，开启开发者模式，选择「加载已解压的扩展程序」，再选中包含 manifest.json 的目录。",
-      privacy: "查看扩展隐私政策",
-      footer: "需要帮助？请从文档站开始。",
+        "解压后打开 chrome://extensions，开启开发者模式，选择“加载已解压的扩展程序”。",
+      privacy: "扩展隐私政策",
+      footer: "需要帮助？请查看 AI Workforce 文档。",
     }
   : {
-      title: "Use AI Workforce in Chrome",
+      title: "AI Workforce Chrome extension",
       description:
-        "Install AiWorkforce from the official Chrome Web Store and hand the page you are viewing to an AI Workforce employee.",
+        "Install AiWorkforce from the official Chrome Web Store to reference tabs and continue AI Workforce sessions in your browser.",
       store: "Install from the Chrome Web Store",
-      storeNote: "Official release · Free to install · Automatic updates",
+      storeNote: "Official release · Automatic updates",
       language: "简体中文",
       docs: "AI Workforce Docs",
-      badge: "Chrome Web Store · Public release",
-      version: `Version ${release.version}`,
+      badge: "Chrome Web Store",
       intro:
-        "The extension lives in Chrome’s side panel. Reference the current tab, continue an existing session, or let an employee work on pages you explicitly authorize.",
-      recommended: "Recommended installation",
-      stepOneTitle: "Open the store page",
-      stepOneText:
-        "Go to the official AiWorkforce listing in the Chrome Web Store.",
-      stepTwoTitle: "Select Add to Chrome",
+        "Hand the page you are viewing to an AI Workforce employee while you browse. The extension supports tab references, side-panel chat, and page actions you explicitly authorize.",
+      installTitle: "Install the extension",
+      stepOneTitle: "Open the official store page",
+      stepOneText: "Go to the AiWorkforce listing in the Chrome Web Store.",
+      stepTwoTitle: "Select “Add to Chrome”",
       stepTwoText:
-        "Chrome installs the extension and keeps you informed about new releases.",
-      stepThreeTitle: "Open AI Workforce",
+        "Chrome installs the extension and prompts you about new releases.",
+      stepThreeTitle: "Return to AI Workforce",
       stepThreeText:
-        "Sign in to your workspace and start attaching tabs from the side panel.",
-      capabilities: "What you can do with it",
-      capabilityOne: "Reference the page you are viewing",
-      capabilityOneText:
-        "Type @ in a task composer, find a tab, review it, and attach it as context.",
-      capabilityTwo: "Chat from Chrome’s side panel",
-      capabilityTwoText:
-        "Continue a session while you browse, add instructions, or check progress.",
-      capabilityThree: "Authorize page actions when needed",
-      capabilityThreeText:
-        "Connect only the pages you choose. Remove page access when the task is complete.",
-      backup: "Offline installation",
-      backupText:
-        "For offline installation or testing an unpublished build, download the ZIP and load it with Chrome Developer mode.",
+        "Sign in to your workspace and start from a task composer or Chrome’s side panel.",
+      useTitle: "What you can do after installation",
+      useOne: "Reference tabs",
+      useOneText:
+        "Type @ in a task composer to find and attach the page you are viewing.",
+      useTwo: "Chat from the side panel",
+      useTwoText:
+        "Continue a session while you browse, add instructions, and check progress.",
+      useThree: "Authorize page actions",
+      useThreeText:
+        "Connect only the pages you choose, then remove access when the task is complete.",
+      fallbackTitle: "Offline installation",
+      fallbackText:
+        "For offline installation or an unpublished build, download the ZIP and load it with Chrome Developer mode.",
       zip: `Download ZIP (${release.version})`,
-      checksum: "Download SHA-256 checksums",
+      checksum: "SHA-256 checksums",
       installHint:
-        "Extract the archive, open chrome://extensions, enable Developer mode, choose Load unpacked, and select the folder containing manifest.json.",
-      privacy: "Read the extension privacy policy",
-      footer: "Need help? Start with the documentation.",
+        "Extract the archive, open chrome://extensions, enable Developer mode, and select Load unpacked.",
+      privacy: "Extension privacy policy",
+      footer: "Need help? Read the AI Workforce documentation.",
     };
 ---
 
@@ -115,7 +109,7 @@ const copy = zh
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href={docsUrl} aria-label={copy.docs}>
-          <img src={withBase("/favicon.svg")} alt="" width="34" height="34" />
+          <img src={withBase("/favicon.svg")} alt="" width="32" height="32" />
           <span>AI Workforce <small>Docs</small></span>
         </a>
         <nav aria-label={zh ? "页面导航" : "Page navigation"}>
@@ -126,7 +120,7 @@ const copy = zh
 
       <main>
         <section class="hero" aria-labelledby="page-title">
-          <div class="hero-copy">
+          <div class="hero-content">
             <p class="eyebrow"><span class="status-dot"></span>{copy.badge}</p>
             <h1 id="page-title">{copy.title}</h1>
             <p class="lead">{copy.description}</p>
@@ -141,80 +135,79 @@ const copy = zh
               </a>
               <span class="store-note">{copy.storeNote}</span>
             </div>
-            <div class="release-meta">
-              <span>{copy.version}</span>
-            </div>
+            <p class="version">v{release.version}</p>
           </div>
-          <div class="hero-mark" aria-hidden="true">
-            <div class="mark-glow"></div>
+          <div class="hero-art" aria-hidden="true">
             <img
               src={withBase("/favicon.svg")}
               alt=""
-              width="124"
-              height="124"
+              width="112"
+              height="112"
             />
-            <span class="chrome-chip">Chrome</span>
+            <span>Chrome</span>
           </div>
         </section>
 
         <p class="intro">{copy.intro}</p>
 
-        <section class="section" aria-labelledby="installation-title">
+        <section class="section" aria-labelledby="install-title">
           <div class="section-heading">
-            <p class="section-kicker">01</p>
-            <h2 id="installation-title">{copy.recommended}</h2>
+            <span class="section-number">01</span>
+            <h2 id="install-title">{copy.installTitle}</h2>
           </div>
           <div class="steps">
-            <article class="step-card">
-              <span class="step-number">1</span>
-              <h3>{copy.stepOneTitle}</h3>
-              <p>{copy.stepOneText}</p>
+            <article class="step-row">
+              <span class="step-index">1</span>
+              <div><h3>{copy.stepOneTitle}</h3><p>{copy.stepOneText}</p></div>
             </article>
-            <article class="step-card">
-              <span class="step-number">2</span>
-              <h3>{copy.stepTwoTitle}</h3>
-              <p>{copy.stepTwoText}</p>
+            <article class="step-row">
+              <span class="step-index">2</span>
+              <div><h3>{copy.stepTwoTitle}</h3><p>{copy.stepTwoText}</p></div>
             </article>
-            <article class="step-card">
-              <span class="step-number">3</span>
-              <h3>{copy.stepThreeTitle}</h3>
-              <p>{copy.stepThreeText}</p>
+            <article class="step-row">
+              <span class="step-index">3</span>
+              <div>
+                <h3>{copy.stepThreeTitle}</h3><p>{copy.stepThreeText}</p>
+              </div>
             </article>
           </div>
         </section>
 
-        <section class="section" aria-labelledby="capabilities-title">
+        <section class="section" aria-labelledby="use-title">
           <div class="section-heading">
-            <p class="section-kicker">02</p>
-            <h2 id="capabilities-title">{copy.capabilities}</h2>
+            <span class="section-number">02</span>
+            <h2 id="use-title">{copy.useTitle}</h2>
           </div>
-          <div class="capability-grid">
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">↗</span>
-              <h3>{copy.capabilityOne}</h3>
-              <p>{copy.capabilityOneText}</p>
+          <div class="use-grid">
+            <article>
+              <span class="use-icon" aria-hidden="true">↗</span><h3>
+                {copy.useOne}
+              </h3><p>{copy.useOneText}</p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">✦</span>
-              <h3>{copy.capabilityTwo}</h3>
-              <p>{copy.capabilityTwoText}</p>
+            <article>
+              <span class="use-icon" aria-hidden="true">✦</span><h3>
+                {copy.useTwo}
+              </h3><p>{copy.useTwoText}</p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">⌁</span>
-              <h3>{copy.capabilityThree}</h3>
-              <p>{copy.capabilityThreeText}</p>
+            <article>
+              <span class="use-icon" aria-hidden="true">⌁</span><h3>
+                {copy.useThree}
+              </h3><p>{copy.useThreeText}</p>
             </article>
           </div>
         </section>
 
-        <section class="backup-card" aria-labelledby="backup-title">
+        <section class="fallback" aria-labelledby="fallback-title">
           <div>
-            <p class="section-kicker">03</p>
-            <h2 id="backup-title">{copy.backup}</h2>
-            <p>{copy.backupText}</p>
-            <p class="install-hint"><code>{copy.installHint}</code></p>
+            <div class="section-heading compact">
+              <span class="section-number">03</span><h2 id="fallback-title">
+                {copy.fallbackTitle}
+              </h2>
+            </div>
+            <p>{copy.fallbackText}</p>
+            <code>{copy.installHint}</code>
           </div>
-          <div class="backup-actions">
+          <div class="fallback-actions">
             <a
               class="button button-secondary"
               href={`${files}/awf-chrome.zip`}
@@ -257,36 +250,38 @@ const copy = zh
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    max-width: 1180px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 1rem clamp(1.25rem, 4vw, 3rem);
-  }
-  .brand,
-  nav a {
-    text-decoration: none;
+    padding: 1rem clamp(1.25rem, 4vw, 2rem);
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    color: var(--docs-ink);
     font-weight: 700;
     letter-spacing: -0.02em;
+    text-decoration: none;
   }
   .brand img {
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgb(10 34 64 / 0.16);
+    border-radius: 9px;
   }
   .brand small {
     color: var(--docs-muted);
     font-size: 0.8em;
     font-weight: 500;
-    margin-inline-start: 0.25rem;
+    margin-inline-start: 0.2rem;
   }
   nav {
     display: flex;
     gap: 1rem;
     color: var(--docs-muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+  }
+  nav a,
+  .text-link,
+  .page-footer a {
+    text-decoration: none;
   }
   nav a:hover,
   .text-link:hover,
@@ -294,41 +289,37 @@ const copy = zh
     color: var(--docs-accent);
   }
   main {
-    max-width: 1180px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: clamp(1rem, 4vw, 2rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 2rem) 3rem;
   }
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr);
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 2rem;
     align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
-    padding: clamp(2rem, 6vw, 5rem);
+    padding: clamp(2rem, 5vw, 3.25rem);
     border: 1px solid var(--docs-card-border);
-    border-radius: 1.5rem;
+    border-radius: 1.1rem;
     background: var(--docs-surface);
-    box-shadow: 0 20px 60px rgb(10 34 64 / 0.08);
-  }
-  .eyebrow,
-  .section-kicker {
-    margin: 0;
-    color: var(--docs-accent);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    box-shadow: 0 12px 36px rgb(10 34 64 / 0.06);
   }
   .eyebrow {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--docs-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .status-dot {
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: #1fa774;
-    box-shadow: 0 0 0 4px #d9f5e9;
   }
   h1,
   h2,
@@ -337,46 +328,37 @@ const copy = zh
     margin-top: 0;
   }
   h1 {
-    max-width: 13ch;
-    margin-bottom: 1rem;
-    color: var(--docs-ink);
-    font-size: clamp(2.4rem, 6vw, 4.75rem);
-    line-height: 1.03;
-    letter-spacing: -0.055em;
+    max-width: 15ch;
+    margin-bottom: 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
   }
   .lead {
-    max-width: 42rem;
-    margin-bottom: 1.75rem;
+    max-width: 38rem;
+    margin-bottom: 1.4rem;
     color: var(--docs-body);
-    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-size: 1.08rem;
   }
   .hero-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.8rem 1rem;
+    gap: 0.7rem 0.9rem;
   }
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    border-radius: 0.65rem;
-    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+    border-radius: 0.55rem;
+    padding: 0.68rem 0.9rem;
     font-weight: 700;
     text-decoration: none;
-    transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      background 160ms ease;
-  }
-  .button:hover {
-    transform: translateY(-1px);
   }
   .button-primary {
     color: #fff;
-    background: #08789b;
-    box-shadow: 0 8px 18px rgb(8 120 155 / 0.22);
+    background: var(--docs-accent);
   }
   .button-primary:hover {
     background: #06607e;
@@ -391,188 +373,194 @@ const copy = zh
     background: var(--docs-hover);
   }
   .store-note,
-  .release-meta {
+  .version {
     color: var(--docs-muted);
     font-size: 0.83rem;
   }
-  .release-meta {
-    display: flex;
-    gap: 0.55rem;
-    margin-top: 1.25rem;
+  .version {
+    margin: 0.85rem 0 0;
   }
-  .hero-mark {
-    position: relative;
+  .hero-art {
     display: grid;
     place-items: center;
-    min-height: 270px;
-  }
-  .hero-mark img {
-    position: relative;
-    width: min(100%, 170px);
-    border-radius: 34px;
-    box-shadow: 0 18px 40px rgb(10 34 64 / 0.22);
-  }
-  .mark-glow {
-    position: absolute;
-    width: 80%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgb(51 181 231 / 0.34),
-      rgb(51 181 231 / 0)
-    );
-  }
-  .chrome-chip {
-    position: absolute;
-    right: 8%;
-    bottom: 12%;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--docs-card-border);
-    border-radius: 999px;
-    color: var(--docs-accent);
-    background: var(--docs-surface);
+    gap: 0.65rem;
+    color: var(--docs-muted);
     font-size: 0.8rem;
-    font-weight: 700;
-    box-shadow: 0 8px 20px rgb(10 34 64 / 0.1);
+  }
+  .hero-art img {
+    width: 112px;
+    border-radius: 23px;
+    box-shadow: 0 12px 25px rgb(10 34 64 / 0.14);
   }
   .intro {
-    max-width: 780px;
-    margin: 2rem auto 0;
+    max-width: 700px;
+    margin: 1.5rem auto 0;
     color: var(--docs-body);
-    font-size: 1.05rem;
     text-align: center;
   }
   .section {
-    margin-top: clamp(3rem, 7vw, 5rem);
+    margin-top: 3rem;
   }
   .section-heading {
     display: flex;
     align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
   }
-  .section-heading h2,
-  .backup-card h2 {
-    margin-bottom: 0;
-    font-size: clamp(1.4rem, 3vw, 2rem);
+  .section-heading.compact {
+    margin-bottom: 0.55rem;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 1.45rem;
     letter-spacing: -0.03em;
   }
-  .steps,
-  .capability-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+  .section-number {
+    color: var(--docs-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
   }
-  .step-card,
-  .capability-card {
-    min-height: 190px;
-    padding: 1.4rem;
+  .steps {
     border: 1px solid var(--docs-card-border);
-    border-radius: 1rem;
+    border-radius: 0.9rem;
     background: var(--docs-surface);
+    overflow: hidden;
   }
-  .step-number,
-  .capability-icon {
+  .step-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 1.1rem 1.25rem;
+  }
+  .step-row + .step-row {
+    border-top: 1px solid var(--docs-line);
+  }
+  .step-index,
+  .use-icon {
     display: inline-grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: 1.25rem;
-    border-radius: 0.6rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.5rem;
     color: var(--docs-accent);
     background: var(--docs-accent-soft);
-    font-weight: 800;
+    font-weight: 700;
   }
-  .step-card h3,
-  .capability-card h3 {
-    margin-bottom: 0.4rem;
-    font-size: 1rem;
+  .step-row h3,
+  .use-grid h3 {
+    margin: 0 0 0.2rem;
+    font-size: 0.98rem;
   }
-  .step-card p,
-  .capability-card p,
-  .backup-card p {
-    margin-bottom: 0;
+  .step-row p,
+  .use-grid p,
+  .fallback p {
+    margin: 0;
     color: var(--docs-body);
-    font-size: 0.93rem;
+    font-size: 0.9rem;
   }
-  .backup-card {
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--docs-card-border);
+    border-radius: 0.9rem;
+    background: var(--docs-line);
+    overflow: hidden;
+  }
+  .use-grid article {
+    min-height: 155px;
+    padding: 1.25rem;
+    background: var(--docs-surface);
+  }
+  .use-icon {
+    margin-bottom: 1rem;
+  }
+  .fallback {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem;
     align-items: center;
-    margin-top: clamp(3rem, 7vw, 5rem);
-    padding: clamp(1.4rem, 3vw, 2rem);
-    border: 1px solid var(--docs-line);
-    border-radius: 1rem;
-    background: color-mix(in srgb, var(--docs-soft) 68%, var(--docs-surface));
+    margin-top: 3rem;
+    padding: 1.35rem 1.5rem;
+    border: 1px solid #cfe5ed;
+    border-radius: 0.9rem;
+    background: var(--docs-accent-soft);
   }
-  .install-hint {
-    margin-top: 1rem;
-  }
-  code {
+  .fallback code {
     display: inline-block;
-    padding: 0.55rem 0.7rem;
-    border-radius: 0.5rem;
+    margin-top: 0.85rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.4rem;
     color: var(--docs-body);
-    background: var(--sl-color-bg-inline-code);
-    font-size: 0.82rem;
+    background: var(--docs-surface);
+    font-size: 0.78rem;
   }
-  .backup-actions {
+  .fallback-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.8rem;
-    min-width: 210px;
+    gap: 0.65rem;
+    min-width: 185px;
   }
   .text-link {
     color: var(--docs-accent);
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    text-decoration: none;
   }
   .page-footer {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     color: var(--docs-muted);
-    font-size: 0.85rem;
+    font-size: 0.83rem;
   }
   .page-footer a {
     color: var(--docs-accent);
-    text-decoration: none;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 700px) {
     .site-header {
       align-items: flex-start;
     }
     nav {
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.35rem;
+      gap: 0.3rem;
+    }
+    main {
+      padding-top: 0.75rem;
     }
     .hero {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
     }
-    .hero-mark {
-      order: -1;
-      min-height: 180px;
+    .hero-art {
+      grid-row: 1;
+      justify-items: start;
+      grid-template-columns: auto auto;
+      justify-content: start;
     }
-    .hero-mark img {
-      width: 120px;
-      border-radius: 24px;
+    .hero-art img {
+      width: 72px;
+      border-radius: 15px;
     }
-    .steps,
-    .capability-grid,
-    .backup-card {
+    .hero-art span {
+      align-self: center;
+    }
+    h1 {
+      font-size: clamp(2rem, 10vw, 2.75rem);
+    }
+    .use-grid,
+    .fallback {
       grid-template-columns: 1fr;
     }
-    .step-card,
-    .capability-card {
+    .use-grid article {
       min-height: 0;
     }
-    .backup-actions {
+    .fallback-actions {
       min-width: 0;
     }
     .page-footer {
