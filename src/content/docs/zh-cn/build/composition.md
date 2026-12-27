@@ -1,6 +1,6 @@
 ---
 title: "Agent 组合"
-description: "把有边界的任务委派给另一个 Agent，不要把正文里的提及当成真正的交接。"
+description: "把简报中的来源核对工作交给子 Agent，并在执行轨迹中检查调用结果。"
 translation:
   source: en
   status: complete
@@ -8,22 +8,22 @@ translation:
   sourceHash: "82e9042a64aa672b4e968bb48cd79bfaff9e3011ab7dafda324257f5cf6ec4d5"
 ---
 
-组合是一名员工把任务的一部分委派给另一个 Agent，并仍然对结果负责。当前 Agent 包把 subagent 放在 `agents/*.md`，把 hooks 当作执行扩展。某个运行时是否真的调用它们，要在追踪里核实。在 Skill 里写下“subagent”并不会创建委派。
+一名数字员工可以把部分工作委派给子 Agent。例如，研究助手可以请子 Agent 核对简报的来源，再根据核对结果修改简报。负责委派的父 Agent 对最终结果负责。
 
-没有一个单独的多 Agent 产品能保证父 Agent、子 Agent 和共享记忆一定存在。在把工作流描述成已委派之前，使用本页的检查。
+在 Agent 包中，子 Agent 的定义保存在 `agents/*.md` 文件里。你可以通过 hooks 扩展执行过程，并在执行轨迹中查看运行时调用了哪些扩展。
 
 ## 何时拆分
 
-当子任务有不同的输入、更小的范围，以及父 Agent 可以审阅的输出时，再拆分。不要拆成两个 Agent 重复同一套指令。可复用方法留在 Skill 里。父 Agent 仍然对员工定义中的输出和排除项负责。
+如果一部分工作有明确的输入和范围，而且父 Agent 能够检查返回结果，就可以把它拆成子任务。可复用的方法可以写成 Skill，供不同任务调用。父 Agent 汇总结果时必须遵守员工定义中的输出要求和职责限制。
 
-人不是子 Agent。下一步需要人决定时，使用[人工确认](/zh-cn/user-guide/human-approval/)或交付卡片上的接管。[Agent 交接](/zh-cn/automate/agent-handoff/)说明跨会话和运行的交接，那是与进程内 subagent 不同的记录。
+需要人做决定时，可以使用[人工确认](/zh-cn/user-guide/human-approval/)或在交付卡片上接管任务。跨会话和跨运行的交接记录见 [Agent 交接](/zh-cn/automate/agent-handoff/)。
 
 ## 证明委派发生过
 
-用一项父任务试一次：一个有支持的结论、一个没有支持的结论、一个含糊的来源。确认子 Agent 返回的区分被父 Agent 用进最终结果。打开执行追踪，寻找实际的委派，而不是只看最终正文。
+例如，给研究助手一份包含三条结论的简报，其中一条有明确的来源，一条缺少依据，一条来源含糊。请研究助手委派子 Agent 核对来源。打开执行轨迹，查看子 Agent 收到了哪些材料、返回了什么判断，以及父 Agent 怎样修改了最终简报。
 
-如果追踪里没有子调用，就是父 Agent 自己做了工作，或忽略了指令。在把岗位写成一组 Agent 之前，先修复 Agent 包或运行时支持。这些扩展点的实现检查见 [Hooks 与 subagents](/zh-cn/build/hooks-subagents/)。
+如果找不到子 Agent 的调用记录，请核对 Agent 包中的定义，并检查当前运行时是否支持委派。详见 [Hooks 与 subagents](/zh-cn/build/hooks-subagents/)。
 
 ## 守住边界
 
-被点名不会让子 Agent 得到额外权限。工具授权、仓库授权和 MCP 授权仍在执行员工和运行时上。子提示词不能放宽它们。记下产物的哪一部分由哪个 Agent 产出，审阅者才能看到组合，而不是一段无法区分的回复。
+子 Agent 只能在执行员工和运行时允许的范围内访问工具、仓库和 MCP 服务。请在简报中注明各部分由哪个 Agent 完成，方便审阅人追查结论的来源。

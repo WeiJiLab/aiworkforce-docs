@@ -1,6 +1,6 @@
 ---
 title: "智能体、环境与工具"
-description: "智能体在环境中借助工具执行；连接成功不等于已经授权。"
+description: "让数字员工试读仓库里的文件，检查执行环境、工具和访问权限。"
 translation:
   source: en
   status: complete
@@ -8,6 +8,6 @@ translation:
   sourceHash: "2b26810f7164a95a48f042373de1e8850a88526f267e0b90fa558ec2c214d5f1"
 ---
 
-**智能体**（工作空间里常以数字员工呈现）执行步骤。**工具**与 **MCP** 服务暴露操作。**环境**是执行发生的地方：仓库、设备与流水线。
+假设你想让数字员工总结一份项目说明。在工作空间里，这名数字员工就是执行任务的**智能体**。它需要在能访问仓库的**环境**中运行，通过读取文件的**工具**或 **MCP** 服务获取说明原文。
 
-配置 MCP 或连接仓库，本身并不等于运行时已授权。从[智能体](/zh-cn/user-guide/ai-employees/)开始，再看[环境](/zh-cn/software-factory/environments/)与[工具与 MCP](/zh-cn/build/mcp-integration/)。
+连接仓库后，请先给这名员工授权，再让它读取 README 并引用第一段。你可以对照原文检查它是否读到了正确的文件。配置步骤见[智能体](/zh-cn/user-guide/ai-employees/)、[环境](/zh-cn/software-factory/environments/)和[工具与 MCP](/zh-cn/build/mcp-integration/)。

@@ -1,6 +1,6 @@
 ---
 title: "示例项目"
-description: "把文档中的研究助手包当作完整示例。本站不提供可下载目录。"
+description: "以研究助手为例，查看 Agent 包如何组织岗位定义、插件清单和技能文件。"
 translation:
   source: en
   status: complete
@@ -8,7 +8,7 @@ translation:
   sourceHash: "ce18b8b9fb5d34d7106b94694828236780eb00ad35c503da818255dd6b475e3b"
 ---
 
-本文档中的完整示例是一名研究助手：根据给定材料准备简报，并拒绝发布这些材料。它说明的是 Agent 包布局，不是你的部署一定已经发布的模板，也不是可以从本站克隆的仓库。
+这个示例展示了研究助手的 Agent 包结构。研究助手可以根据你提供的材料撰写简报。如果有人要求直接发布这些材料，它应该拒绝并说明职责范围。
 
 ## 示例包含什么
 
@@ -21,15 +21,15 @@ research-assistant/
 └── skills/main/SKILL.md
 ```
 
-按这个顺序阅读：
+你可以按以下顺序查看研究助手的配置和测试方法。
 
-1. [员工架构](/zh-cn/build/architecture/)看组成部分。
-2. [Agent 定义](/zh-cn/build/employee-definition/)看岗位链路和清单字段。
-3. [Skills](/zh-cn/build/skills/)看 `SKILL.md`。
-4. [员工测试](/zh-cn/build/testing/)和 [Agent 评测](/zh-cn/software-factory/evaluation/)看三个请求和评测案例。
+1. 先用[员工架构](/zh-cn/build/architecture/)对照上面的目录，了解各文件的用途。
+2. 参考 [Agent 定义](/zh-cn/build/employee-definition/)核对岗位职责和清单字段。
+3. 按 [Skills](/zh-cn/build/skills/) 指南查看 `SKILL.md` 中的输入、步骤和输出要求。
+4. 用[员工测试](/zh-cn/build/testing/)中的三类请求试用研究助手，再按 [Agent 评测](/zh-cn/software-factory/evaluation/)指南检查结果。
 
 ## 目录里没有的东西
 
-没有市场，没有 zip 下载，也不保证示例的 `id` 存在于你的工作空间。构建者校验通过后，通过[发布与分发](/zh-cn/build/publishing/)发布包。使用者再从该已发布模板创建实例。
+示例目录不提供市场安装或 ZIP 下载。使用示例前，请把 `id` 换成工作空间中对应资源的实际标识。构建者校验包后，可以按[发布与分发](/zh-cn/build/publishing/)指南发布模板，供团队成员创建实例。
 
-端到端的工程路径使用 [Issue 到 Pull Request](/zh-cn/recipes/issue-to-pr/)和[配置并运行交付看板](/zh-cn/getting-started/first-software-factory/)。这些指南跟随产品记录。它们不是额外的示例仓库。
+要跟进一次完整的软件交付，可以参考[从 Issue 到 Pull Request](/zh-cn/recipes/issue-to-pr/)和[配置并运行交付看板](/zh-cn/getting-started/first-software-factory/)。

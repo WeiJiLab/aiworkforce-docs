@@ -8,4 +8,4 @@ translation:
   sourceHash: "584bfa7846b9afca47c12be82b0f003df507b24f713bf2e99204219ea42c9431"
 ---
 
-按 [Issue 自动化](/zh-cn/workflows/issue-automation/)操作。轮询或收件箱接入，并不等于在文档站里发明一套新的事项系统。
+你可以按照 [Issue 自动化](/zh-cn/workflows/issue-automation/)指南，从一条 GitHub Issue 启动调查。确认调查结果后，把需要开发的事项送到交付看板。

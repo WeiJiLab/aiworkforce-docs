@@ -29,7 +29,7 @@ PagerDuty 投递已订阅的 Incident 事件。平台校验签名，再保存 Jo
 
 ## 如何连接
 
-1. 创建能读取服务和 Incident 的 PagerDuty API Token。创建订阅还需要对 webhook subscriptions 的读写权限。
+1. 请创建可读取服务和 Incident 的 PagerDuty API Token。要用它创建订阅，必须授予 webhook subscriptions 的读写权限。
 2. 打开工作空间的「集成」，选择 PagerDuty，为你在此空间的自动化添加连接。
 3. 起名，并选择美国或欧洲区域。API 地址是该区域的官方地址：`https://api.pagerduty.com` 或 `https://api.eu.pagerduty.com`。区域和地址在第一次保存后固定。
 4. 填写 API Token 并保存。希望由订阅步骤生成签名密钥时，把签名密钥留空。
@@ -41,7 +41,7 @@ PagerDuty 投递已订阅的 Incident 事件。平台校验签名，再保存 Jo
 
 ## 连接之后能做什么
 
-匹配的事件启动 Job。员工使用它已经拥有的工具。Incident 载荷不会授予新工具，也不能证明 Incident 已经修好。先阅读运行，再决定人要在 PagerDuty 里做什么。
+事件匹配规则后，Job 会启动。数字员工只能使用已经获得授权的工具。请先在运行记录中查看调查结果，再到 PagerDuty 核对 Incident 的当前状态，决定是否需要人工处理。
 
 保存下来的订阅编号表示订阅曾经登记成功。它不表示 PagerDuty 现在仍然健康。投递停了就再配置一次订阅。删除连接时，会先去掉这条连接创建的远端订阅，再删除本地连接。远端删除失败时，连接会留下来，方便重试。
 

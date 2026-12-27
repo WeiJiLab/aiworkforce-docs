@@ -11,17 +11,17 @@ translation:
   sourceHash: "36aee5c7e0b8b6b50a5d7d20bf05b983239e10184d5e92815084100bcb31126f"
 ---
 
-可以从 Jira 将事项一次性只读导入到**空间事项**。只有管理员为这个工作空间、并为指定的人接好一个 Jira Cloud 项目之后，它才会出现。工作空间的集成目录里没有 Jira 卡片，没有项目浏览器，也不会把状态写回 Jira。
+管理员为工作空间配置 Jira Cloud 项目并授权后，你可以把未关闭的 Issue 一次性导入**空间事项**。请从「导入任务」中选择管理员配置的来源。集成目录里没有 Jira 卡片，导入时也无法浏览其他项目。导入只会读取 Jira 数据，不会把修改写回 Jira。
 
-挂在员工上的 Jira MCP 服务是另一条路。那是[外部连接器](/zh-cn/integrations/employee-tools/)，有自己的工具和授权。它不是这次导入。
+如果需要数字员工调用 Jira 工具，请通过[外部连接器](/zh-cn/integrations/employee-tools/)配置 Jira MCP 服务并单独授权。
 
 ## 它是什么
 
-部署里保存着一份导入来源列表。每一条 Jira 来源写明一个工作空间、可以使用它的用户、一个 Jira Cloud 站点、一个项目 key，以及存放账号邮箱和 API Token 的密钥变量名。名单里的人，同时还要有该工作空间的执行权限，才能在导入任务时看到这条来源。
+管理员在部署配置中为每个 Jira 来源指定工作空间、可用用户名单、Jira Cloud 站点和项目 key，并填写存放账号邮箱及 API Token 的密钥变量名。只有名单中具备该空间执行权限的用户才能在导入时看到这个来源。
 
 ## 何时使用
 
-要把某个已知 Jira Cloud 项目里未关闭的 Issue 变成收件箱任务时使用它。导入的人要用自己的 Token 选择仓库或项目时，用 [GitHub](/zh-cn/integrations/github/) 或[云效 Codeup](/zh-cn/integrations/yunxiao/)。收件箱里已经有事项、还要让员工去调查时，再使用 Job 和 [Issue 自动化](/zh-cn/workflows/issue-automation/)。
+你可以把指定 Jira Cloud 项目中未关闭的 Issue 导入收件箱，再通过 Job 和 [Issue 自动化](/zh-cn/workflows/issue-automation/)安排数字员工调查。使用个人 Token 选择仓库或项目的步骤见 [GitHub](/zh-cn/integrations/github/) 和[云效 Codeup](/zh-cn/integrations/yunxiao/)。
 
 ## 两边交换什么
 
