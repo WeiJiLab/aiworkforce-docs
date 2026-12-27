@@ -1,6 +1,6 @@
 ---
 title: "协作模板"
-description: "选择已发布的协作模板，按照它定义的阶段从进入工作流推进到完成。"
+description: "为交付看板选择协作模板，配置各阶段的执行员工，并核对交接材料和完成条件。"
 sidebar:
   label: "协作模板"
 translation:
@@ -10,9 +10,9 @@ translation:
   sourceHash: "e3a96f0d4c34fda258d35718e9e0cfc0587ba011c30730254545155921070fec"
 ---
 
-协作模板是一张交付卡片的执行模型。它定义某类工作的阶段、员工要求、交接产物和完成规则，为看板提供可执行的流程。
+协作模板规定一类工作要经过哪些阶段、需要哪些员工、每次交接要提交什么，以及何时可以完成卡片。
 
-在配置员工或编写看板顺序前，先选择协作模板。已发布的模板版本提供后续阶段遵循的交接契约。工作空间可以为这些阶段绑定不同的员工实例，但阶段名称、产物 key 和完成方式仍然属于对应的模板版本。
+建议先选择模板，再按模板的阶段顺序指派员工。不同工作空间可以为同一阶段指派不同的员工。请按所选模板版本核对阶段名称、产物标识（key）和完成方式。
 
 打开**工作台 → 新建交付项目**，选择已发布模板，并在创建项目之前展开**查看完整流程与自动化**。模板会成为看板的可执行工作流。
 
@@ -25,7 +25,7 @@ translation:
 | 在合并或发布前检查变更              | `pr-spec-adherence-check`、`customer-escalation-to-product-fix` 或 `release-candidate-readiness-review` | `acceptance_criteria`、`reproduction` 或 `candidate_evidence` |
 | 把反馈、故障或支持问题变成工作      | `customer-escalation-to-product-fix`、`incident-investigator` 或 `docs-gap-from-support-ticket`         | `reproduction`、`event_timeline` 或 `gap_analysis`            |
 
-本节下面的四篇指南分别说明这些以模板为中心的路径。它们解释如何选择和运行模板，不会额外定义一套覆盖已发布场景的工作流。
+你可以根据表中的任务类型选择模板，再对照下表核对各阶段要提交的产物。
 
 ## 已发布的场景模板
 

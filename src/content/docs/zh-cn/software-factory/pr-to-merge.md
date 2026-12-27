@@ -10,9 +10,9 @@ translation:
   sourceHash: "c2bb631945fbbeb7a4b2f0bcd5845b0e1877d64a15f3d4f6a46f4b632c46ada1"
 ---
 
-Pull Request 本身不会决定交付流程。根据卡片需要的证据和决定，选择已发布的协作模板。所选模板定义阶段、具名产物、返工路径和完成规则。
+审阅 Pull Request 前，请先确认团队需要哪些证据、由谁决定是否合并，再选择合适的协作模板。模板会规定各阶段的工作、交接产物、返工步骤和完成条件。
 
-需要对照规格进行重点检查时，使用 `pr-spec-adherence-check`。客户报告需要复现、修复、验证和回复草稿时，使用 `customer-escalation-to-product-fix`。候选版本需要基于证据做就绪决定时，使用 `release-candidate-readiness-review`。
+例如，用 `pr-spec-adherence-check` 核对代码是否符合规格时，审阅人可以逐条检查验收标准。若变更来自客户报告，`customer-escalation-to-product-fix` 会把复现问题、修复、验证和起草回复纳入同一流程。准备发布时，可以通过 `release-candidate-readiness-review` 汇总证据，供负责人判断是否放行。
 
 ```mermaid
 flowchart TD
@@ -34,13 +34,13 @@ flowchart TD
 | `customer-escalation-to-product-fix` | 客户报告需要可复现的修复、验证和回复草稿 | `reproduction` → `pull_request` → `verification` → `reply_draft` | `HUMAN_REVIEW` |
 | `release-candidate-readiness-review` | 候选版本需要基于证据做放行或暂缓决定     | `candidate_evidence` → `readiness_report`                        | `HUMAN_REVIEW` |
 
-从具名产物中读取测试版本、来源链接、失败案例和决定负责人。自由格式的状态评论不能替代模板的交接契约。
+请打开模板要求的交接产物，核对受测版本、来源链接、失败案例和决策负责人。如果员工只在评论中报告了进度，请让它补齐下一阶段需要的材料。
 
-## 模板如何落在看板上
+## 看板中的测试与返工<span id="模板如何落在看板上"></span>
 
-内置看板可以通过测试发布、测试验证和生产发布承载证据。自定义看板也可以按照不同顺序安排所选模板的阶段。测试员工要记录实际执行过的候选版本结果。Pull Request 自动化可以在匹配事件到达时启动 Job，卡片的交付阶段仍由所选协作模板负责。
+在内置看板上，你可以按测试发布、测试验证和生产发布的顺序查看记录。自定义看板的阶段顺序请以具体配置为准。测试员工应注明实际测试的候选版本和结果。即使 Pull Request 事件已触发 Job，卡片也会按原协作模板的阶段继续推进。
 
-检查失败或审阅要求修改时，使用已配置的返工路径。退回卡片时写入失败标准及其证据。生产部署和资源清理有自己的记录。最终产物周围的决定见[审阅与发布](/zh-cn/software-factory/review-release/)与[发布治理](/zh-cn/software-factory/release-governance/)。
+如果检查失败或审阅人要求修改，请按已配置的返工流程退回卡片，写清未通过的验收项并附上证据。生产部署和资源清理会分别留下记录。如何根据这些记录作出决定，见[审阅与发布](/zh-cn/software-factory/review-release/)和[发布治理](/zh-cn/software-factory/release-governance/)。
 
 ## 配置模板
 
@@ -48,7 +48,7 @@ flowchart TD
 2. 连接所选阶段需要的仓库、测试工作流和发布集成。
 3. 为每个必配阶段绑定就绪员工，并检查执行身份。
 4. 打开运行记录，查看测试版本、环境、失败案例和审阅人的具名产物。
-5. 接受最后一个产物，或带着缺失证据将卡片送入配置好的返工路径。
+5. 审阅最后一份产物。如果证据齐全且结果符合要求，可以接受产物。若缺少证据，请列出缺失的材料，再按配置的返工流程退回卡片。
 
 模板的完成规则控制卡片收尾。除非阶段被明确授权执行相应操作，否则模板不会自行合并 Pull Request 或批准生产发布。
 

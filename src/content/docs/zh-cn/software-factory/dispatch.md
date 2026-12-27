@@ -8,7 +8,7 @@ translation:
   sourceHash: "97256c78b1e1cfb54c808f88a1841e5c8d3c894629783c149a03a2cea16415cf"
 ---
 
-分派是已确认的卡片到达员工的方式。在当前工作台里，这由看板、泳道和项目上配置的员工完成。没有一个带有自己的队列、优先级语言或全局 worker 池的独立分派服务。不要描述部署并没有运行的调度器。
+卡片就绪后，工作台会根据看板、泳道和项目配置，把任务交给相应的数字员工。要更换接收任务的员工，请检查目标泳道的指派设置。平台没有单独的分派服务来管理全局 Worker 池、任务队列或优先级规则。
 
 ## 分配你已确认的卡片
 
@@ -16,8 +16,8 @@ translation:
 
 打开看板后，请检查自定义泳道是否支持按卡片或按批次分派任务。要让数字员工执行测试或发布到生产环境，团队必须另外配置流水线、测试环境和生产权限。
 
-## 分派不决定什么
+## 执行配置与批次范围<span id="分派不决定什么"></span>
 
-它不选择模型，不放宽工具授权，也不跳过验证。这些分别是[运行时](/zh-cn/deployment/runtime-environments/)、[安全](/zh-cn/deployment/security/)和[质量门禁](/zh-cn/software-factory/quality-gates/)。如果泳道上的员工不对，修改项目配置。不要用会话里更长的提示词来弥补。
+分派后，员工会沿用已配置的模型和工具权限，并按看板要求完成验证。相关配置见[运行时](/zh-cn/deployment/runtime-environments/)、[安全](/zh-cn/deployment/security/)和[质量门禁](/zh-cn/software-factory/quality-gates/)。如果卡片分给了错误的员工，请在项目中修正泳道指派。
 
-多张卡片必须一起测试时，批次是分组方式。对批次的操作可能影响其中每张卡片。确认前先看这个范围。泳道和批次的持续协调见 [Agent 编排](/zh-cn/software-factory/orchestration/)。
+多张卡片需要一起测试时，可以把它们编入同一批次。操作批次前，请先核对成员，确认哪些卡片会受影响。具体流程见 [Agent 编排](/zh-cn/software-factory/orchestration/)。

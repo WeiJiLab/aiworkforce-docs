@@ -44,19 +44,19 @@ Do not publish or send the brief.
 If the request is to send, publish, or change an external system, stop and say that work is outside this skill.
 ```
 
-方法必须具体到可以照着做。只写“要有帮助”的指令，审阅者没有可比对的标准。不要把凭据和主机名写进 Skill 文件。
+请写出审阅人可以核对的步骤和结果。例如，要求研究助手为每条结论注明来源，审阅人就能逐条查证。请勿在 Skill 文件中填写凭据和主机名。
 
-## 把它接到岗位上
+## 岗位与入口 Skill 的关联<span id="把它接到岗位上"></span>
 
-在 `employee.yaml` 中，`entry_skill: main` 必须指向这个目录。`router.md` 必须指向同一个 Skill，并说明必需输入缺失时怎么做。文件存在但没有被引用，就不是这名员工的方法。
+在 `employee.yaml` 中，`entry_skill: main` 必须指向这个目录。`router.md` 必须引用同一个 Skill，并说明缺少必需输入时该如何处理。如果只添加文件而没有更新引用，员工就不会把它作为入口 Skill 使用。
 
-确实需要第二个 Skill 时，给它单独的目录，并写明它负责的任务。不要把同一步骤复制到多个 agent 里。需要 subagent 时，文件放在 `agents/*.md`，见 [Agent 组合](/zh-cn/build/composition/)。
+添加第二个 Skill 时，请为它创建独立目录，并说明它负责的任务。多个 Agent 可以引用同一个 Skill，避免重复维护相同步骤。子 Agent 的定义放在 `agents/*.md` 中，详见 [Agent 组合](/zh-cn/build/composition/)。
 
-## 确认跑起来的是这个 Skill
+## 员工实例中的 Skill 验证<span id="确认跑起来的是这个-skill"></span>
 
 提交构建前，请先校验 Agent 包，再分别用材料齐全、缺少材料和超出职责范围的请求测试。发布后，请打开员工资料并刷新 **Methods and capabilities**，查看实例上的 Skills。如果找不到刚修改的 Skill，请核对实例使用的模板、包版本和已应用的配置。
 
-如果方法需要外部系统，该依赖是单独配置和授权的 [MCP 服务](/zh-cn/build/mcp-integration/)或[工具](/zh-cn/build/tools/)。Skill 可以说明何时使用它。Skill 不能授予它。
+如果某个步骤需要访问外部系统，请在 Skill 中说明何时调用相应的 [MCP 服务](/zh-cn/build/mcp-integration/)或[工具](/zh-cn/build/tools/)，再为员工单独配置连接并授权。
 
 ## 相关指南
 

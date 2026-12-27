@@ -1,6 +1,6 @@
 ---
 title: "卡片 → Pull Request"
-description: "使用协作模板把已确认卡片推进到已实现变更和可审阅的代码引用。"
+description: "让数字员工按卡片确认的范围修改代码，并提交 Pull Request 或分支和对应的检查记录。"
 sidebar:
   label: "卡片 → Pull Request"
 translation:
@@ -12,7 +12,7 @@ translation:
 
 卡片已经确认范围并准备进入实现时，使用已发布的 `pr-author` 协作模板。模板会在员工修改仓库前记录授权和实现边界。
 
-需求核对产出 `implementation_brief`，其中记录已批准范围、验收条件、目标仓库和授权。实现与提审读取这个产物，完成变更并运行相关检查，产出 `draft_pr`，其中记录 Pull Request 或分支、准确提交和检查结果。
+需求核对阶段会生成 `implementation_brief`，其中列出已批准的修改范围、验收条件、目标仓库和授权。负责实现与提审的员工会据此修改代码并运行相关检查，再将 Pull Request 或分支、提交编号和检查结果写入 `draft_pr`。
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
 
 ## 开发交接模板
 
-变更可以审阅时，由开发员工填在卡片上。关联 PR，让审阅者能从卡片打开 diff，并按同一版本复核检查结果。
+代码可以提审时，请开发员工在卡片上填写下面的交接记录并关联 PR。审阅人就能从卡片打开代码差异，核对同一提交的检查结果。
 
 ```text
 卡片与范围｜[卡片引用] [已确认的验收项]

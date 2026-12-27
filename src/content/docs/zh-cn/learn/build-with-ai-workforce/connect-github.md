@@ -1,6 +1,6 @@
 ---
 title: "连接 GitHub"
-description: "在交付自动化能够打开 Pull Request 之前，先连接代码仓库。"
+description: "连接 GitHub 仓库，让负责开发的员工能够创建 Pull Request。"
 translation:
   source: en
   status: complete
@@ -8,4 +8,4 @@ translation:
   sourceHash: "a77745a72dfe66f04f4e90d90a439a8221f1037d2f1ccddfc0145ee96ff8303c"
 ---
 
-按[代码仓库](/zh-cn/integrations/code-repositories/)中的产品步骤操作。确认工作空间可以浏览仓库，且泳道上的员工具备所需访问权限。
+请按[代码仓库](/zh-cn/integrations/code-repositories/)中的步骤连接 GitHub。确认工作空间能浏览目标仓库后，再核对开发泳道中的员工是否有权创建分支和 Pull Request。

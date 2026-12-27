@@ -1,6 +1,6 @@
 ---
 title: "什么是 AI 软件工厂"
-description: "了解软件工厂如何把 AI Workforce 的三层能力组织成受治理的软件交付路径。"
+description: "了解团队怎样在交付看板上跟进需求、开发、测试和审阅。"
 translation:
   source: en
   status: complete
@@ -8,8 +8,8 @@ translation:
   sourceHash: "9b2d63913940266c6fdd6e0880bcdfc8ad0a423dbc9d3ea5294723b917ff46f7"
 ---
 
-AI Workforce 由专业数字员工、研发协作与交付体系、企业级运行底座组成。软件工厂是面向工程工作的交付应用，把这三层能力组合起来。它与 AI Workforce 其他部分共用「工作流 → 自动化 → 智能体」模型。
+软件工厂是 AI Workforce 中供团队协作交付软件的应用。团队可以在看板上安排工作流，设置自动化规则，并把各阶段的任务分配给数字员工。员工会在团队指定的环境中使用获准的工具。
 
-实践里意味着：已确认的需求成为交付看板卡片，数字员工在已配置环境中执行，测试和安全审阅产生证据，人在合并或发布前审阅。
+例如，团队确认一项缺陷修复的范围后，可以通过交付卡片跟进员工提交的代码变更。合并或发布前，审阅人可以在卡片上核对测试结果和安全审查记录。
 
-产品概览见：[软件工厂](/zh-cn/software-factory/overview/)。
+具体流程见[软件工厂](/zh-cn/software-factory/overview/)。

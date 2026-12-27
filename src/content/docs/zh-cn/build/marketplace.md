@@ -10,6 +10,6 @@ translation:
 
 在**管理控制台 → 数字员工市场**选择 Claude Code 或 Codex。为每种运行时分别保存并校验市场仓库与 Git 凭据。更新失败时，先核对提示中的仓库和 Git 操作，再判断是否需要更换凭据。
 
-先在这一页初始化构建器，[岗位模板构建](/zh-cn/build/builder/)才能打开会话。这一页不编辑 Plugin。Agent 包内容留在构建器里，可转换的插件列在[标准数字员工市场](/zh-cn/build/market/)。
+请先在这一页初始化构建器，然后在[岗位模板构建](/zh-cn/build/builder/)中打开会话，编辑 Agent 包。要从已有插件开始构建，可以到[标准数字员工市场](/zh-cn/build/market/)中选择插件。
 
-Token 是凭据。不要把它写进员工指令、Skill 或会议记录。
+请妥善保管 Git Token，避免在员工指令、Skill 或会议记录中泄露凭据。

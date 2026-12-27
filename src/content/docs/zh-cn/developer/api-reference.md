@@ -1,6 +1,6 @@
 ---
 title: "REST API"
-description: "通过真实管理与自动化 HTTP 端点集成平台，包含请求示例、幂等与异步运行处理。"
+description: "通过 HTTP API 查询工作空间、调用自动化任务，并在重试时避免重复执行。"
 translation:
   source: en
   status: complete
@@ -8,7 +8,7 @@ translation:
   sourceHash: "0980479ac92bdeeca27d6ba8033e43b92d6fd340dd634f9ca8d6b3ecb17c860c"
 ---
 
-本页覆盖当前核心 HTTP 契约：登录、发现工作空间资源，以及调用已注册自动化。路径相对于平台后端。示例使用本地开发地址 `http://localhost:8080`，远程访问时替换为实际 HTTPS 域名。
+你可以通过 HTTP API 登录平台、查询工作空间资源，并调用已注册的自动化任务。下文中的路径都相对于平台后端地址。示例使用本地开发地址 `http://localhost:8080`，远程访问时请替换为实际的 HTTPS 域名。
 
 FastAPI 默认通过 `/openapi.json` 提供接口定义（Schema）。构建客户端或升级后端时，请读取当前部署的 Schema，核对使用的路径、参数和返回值。管理接口可能随版本变化。
 
@@ -25,7 +25,7 @@ FastAPI 默认通过 `/openapi.json` 提供接口定义（Schema）。构建客�
 | `GET /api/automations/{definition_id}` | 读取 Job 与配置。                                                              |
 | `POST /api/automation-tokens`          | 签发有范围的 Personal Automation Token。                                       |
 
-例如，先读取真实工作空间 ID，再查询工作空间 `7` 的 Job：
+先查询工作空间 ID。假设目标工作空间的 ID 是 `7`，就可以用下面的命令查询其中的 Job。
 
 ```bash
 curl 'http://localhost:8080/api/workspaces' \
@@ -37,7 +37,7 @@ curl 'http://localhost:8080/api/automations?workspace_id=7' \
 
 ## 签发机器 Token
 
-先创建并发布目标 Job，将凭据限制到其真实定义 ID：
+请先创建并发布目标 Job，再用它的定义 ID 限定凭据可以调用的任务范围。
 
 ```bash
 curl --request POST 'http://localhost:8080/api/automation-tokens' \
@@ -61,14 +61,14 @@ curl --request POST \
   --data '{"input":{}}'
 ```
 
-接口返回 HTTP `202`，在 `data` 中提供运行记录，包括 `id`、`definition_id`、`version_id`、`status` 与 `reused`。只有 Job 的输入 Schema 允许时，空输入才有效。`202` 只表示异步工作已接收，需要继续读取后续状态与结果：
+接口返回 HTTP `202` 时，平台已接收请求。响应的 `data` 中包含运行记录的 `id`、`definition_id`、`version_id`、`status` 和 `reused`。只有 Job 的输入 Schema 允许时，才可以提交空输入。由于任务异步执行，收到 `202` 后，请用运行 ID 查询进度和最终结果。
 
 ```bash
 curl 'http://localhost:8080/api/automation/v1/runs/<RUN_ID>' \
   --header 'Authorization: Bearer <PERSONAL_AUTOMATION_TOKEN>'
 ```
 
-运行响应还包含 `output`、`summary`、`error` 和生命周期时间。`GET /api/automation/v1/runs/{run_id}/audit` 读取审计视图。具备取消 scope 时，`POST /api/automation/v1/runs/{run_id}/cancel` 可以请求取消运行。提交取消请求后，请检查底层进程是否已经停止。
+运行响应中还有 `output`、`summary`、`error` 和各阶段的时间记录。你可以通过 `GET /api/automation/v1/runs/{run_id}/audit` 查看审计记录。如果 Token 有取消权限，可以调用 `POST /api/automation/v1/runs/{run_id}/cancel` 请求取消运行。提交请求后，请检查底层进程是否已经停止。
 
 ## 重试与错误
 

@@ -1,6 +1,6 @@
 ---
 title: "自托管"
-description: "在自己运维的基础设施上运行 AI Workforce 服务栈，包括本地 Compose、单机发布，以及两者的边界。"
+description: "在自己的主机上部署 AI Workforce，配置本地开发环境或单机发布环境，并检查服务和数据备份。"
 audience:
   - platform-engineer
 product_area: deployment
@@ -14,7 +14,7 @@ translation:
   sourceHash: "83c346e390b691e3c5a4e66149881d5accfa9f604a75db6b112312d6519e1954"
 ---
 
-自托管是指由你们自己运行 AI Workforce 的服务：Web 应用、后端、PostgreSQL，以及这些服务保存的工作空间文件。运营方托管的部署是同一套产品，只是由别人替你们运行。使用工作空间、数字员工和工作流的方式不变。变的是谁运维这些服务，以及这些记录放在哪里。
+选择自托管后，你的团队负责运行 AI Workforce 的 Web 应用、后端和 PostgreSQL，并管理工作空间文件和服务记录的存放位置。工作空间、数字员工和工作流的使用方式与运营方托管的版本相同。
 
 平台服务提供本地开发栈和面向单机的 Compose 发布流程。设备执行器也可以单独部署到 Kubernetes，连接已有的平台。
 
@@ -34,10 +34,10 @@ translation:
 
 | 布局                      | 它是什么                                                                           | 预期                                                                                             |
 | ------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 本地开发栈                | `deploy/local`：Compose、源码挂载、前后端热更新、本地数据卷                        | 只供自己使用的开发环境。这是从一份源码检出就能启动的路径。                                       |
-| 主机模式开发              | `deploy/local/deploy.sh`：PostgreSQL 在 Compose 里，API 和前端进程在主机上         | 同一目录里的另一个开发入口。中断进程后它会停。                                                   |
+| 本地开发栈                | `deploy/local`：Compose、源码挂载、前后端热更新、本地数据卷                        | 检出平台源码后即可配置并启动个人开发环境。                                                       |
+| 主机模式开发              | `deploy/local/deploy.sh`：PostgreSQL 在 Compose 里，API 和前端进程在主机上         | 适合直接在主机上调试前后端。中断脚本后，前后端进程会停止。                                       |
 | 单机发布                  | `deploy/shared/compose`：PostgreSQL 16、后端镜像、前端镜像和 Caddy，由环境入口启动 | 一台主机原地更新，更新期间这台主机有一段不可用时间。不要在源码目录里直接运行共享发布脚本。       |
-| 平台的 Kubernetes 或 Helm | 本基线没有维护中的 Operator 或 Chart                                               | 只有在自己保留迁移顺序、数据卷、运行时归属和就绪检查时，才另行打包这些服务。                     |
+| 平台的 Kubernetes 或 Helm | 项目目前没有维护 Operator 或 Chart                                                 | 自行打包时，需要安排迁移顺序、挂载数据卷、指定运行时所在的服务并配置就绪检查。                   |
 | 多机滚动更新              | 尚未实现                                                                           | 发布路径在一台主机上更新，迁移和启动期间会停掉正在运行的应用。负载均衡和共享存储不在这条路径里。 |
 
 发布时请使用目标环境构建的镜像。执行 `docker pull` 前，向部署负责人核对镜像地址和版本。发布主机必须使用通过该环境校验的运行配置，不能直接复制开发机的 `deploy/local/.env`。
@@ -50,11 +50,11 @@ translation:
 | 后端          | 数字员工、会话、授权、自动化，以及模型循环。                                              |
 | PostgreSQL 16 | 账号、工作空间记录、会话和自动化状态。                                                    |
 | 数据卷        | 数据库文件、工作空间目录和后端的 home 目录。发布栈还会保留代理的证书数据。                |
-| 设备执行器    | 可选。在你批准的电脑上跑工具进程，并向平台源站发起出站连接。它不是 Compose 里的一项服务。 |
+| 设备执行器    | 可选，需在 Compose 之外单独安装。执行器会从获准的电脑主动连接平台，并在该电脑上运行工具。 |
 
 发布用的 Compose 在代理上提供 HTTP 和 HTTPS，不把 PostgreSQL 暴露到公网端口。本地 Compose 会把前端、后端和 PostgreSQL 发布到主机端口，并且不运行 Caddy。
 
-模型循环跑在你托管的平台上。任务用到的提示、文件内容和工具结果，仍会发到你配置的模型端点。自己托管平台，只是把平台这边的那份数据放在你的磁盘上。只有模型端点本来就在你的网络里，推理才会留在你的网络里。
+自托管平台会在本地保存会话数据，但每次调用模型时，平台都会把任务所需的提示词、文件内容和工具结果发送到指定的模型端点。如果推理数据必须留在内网，请选择在内网完成推理的端点。
 
 ## 前提
 
@@ -70,7 +70,7 @@ translation:
 - 该环境自己的入口，由它调用共享发布脚本
 - 该入口会校验的运行配置
 - 存放数据库和工作空间数据卷的磁盘
-- 对外名称的 DNS 和 TLS，在反向代理上终结
+- 对外域名的 DNS 记录，以及用于在反向代理上终止 TLS 连接的证书
 - 与这套数据库一起长期使用的同一组认证密钥和加密密钥
 
 不要把生产密钥写进 `deploy/local/.env`。
@@ -87,7 +87,7 @@ docker compose --env-file deploy/local/.env \
 
 首次启动前，请检查复制出的文件，替换所有以 `replace-with` 开头的占位值。这份配置仅供本地开发使用。
 
-后端容器会等到 PostgreSQL 健康，执行安全的 expand 迁移和 DBOS schema 步骤，再启动 API。一次新的 `up --build` 就够了。这个本地文件不需要再单独执行迁移命令。
+PostgreSQL 通过健康检查后，后端容器会先执行向后兼容的数据库扩展迁移（expand）并更新 DBOS schema，再启动 API。首次运行 `up --build` 时会自动完成这些步骤，无需单独执行迁移命令。
 
 然后打开：
 
@@ -103,13 +103,13 @@ curl 'http://localhost:8080/api/health/live'
 curl 'http://localhost:8080/api/health/ready'
 ```
 
-`/api/health/live` 只说明进程在运行，不会访问数据库。`/api/health/ready` 说明这个实例能否按它的部署角色提供服务，其中包括数据库。`/api/health` 是兼容端点，会检查数据库。`/api/version` 返回进程拿到的发布 SHA。在这个本地栈上，除非环境另外设置，这个值是 `local`。
+`/api/health/live` 用来检查进程是否在运行，检查时不会访问数据库。要确认实例能否按部署角色提供服务，请访问 `/api/health/ready`，这项检查包含数据库连接。兼容接口 `/api/health` 也会检查数据库。`/api/version` 返回当前进程对应的发布 SHA，本地开发环境的默认值为 `local`。
 
 服务就绪后，请发起一次短会话，确认模型能回复。如果任务需要 MCP 服务或私有仓库，请让数字员工试读一份获准访问的资料，检查服务连接和仓库凭据是否可用。
 
 默认端口已被占用时，修改 `deploy/local/.env` 里的 `FRONTEND_PORT`、`BACKEND_PORT` 或 `POSTGRES_PORT`，然后重新启动。
 
-选中的 Docker 上下文是一台远程虚拟机时，笔记本上的绑定挂载在那台机器上是空的。加上虚拟机覆盖文件，让镜像里带上源码：
+如果 Docker 上下文指向远程虚拟机，绑定挂载会读取虚拟机上的路径，容器里可能看不到笔记本上的源码。请加上虚拟机专用的 Compose 配置文件，将源码打包进镜像。
 
 ```bash
 docker compose --env-file deploy/local/.env \
@@ -117,7 +117,7 @@ docker compose --env-file deploy/local/.env \
   -f deploy/local/docker-compose.vm.yml up --build
 ```
 
-本地栈会挂载仓库，编辑时重新加载前后端，并把 PostgreSQL、工作空间和依赖缓存放进这个 Compose 项目自己的命名卷。它不使用发布镜像，也不运行 Caddy。不要把它暴露到公网。本地模板默认打开管理员终端，这个终端可以在后端容器里打开一个 shell。
+本地开发环境会挂载源码仓库，在你编辑文件后重新加载前后端。Compose 会为当前项目创建命名卷，保存 PostgreSQL 数据、工作空间文件和依赖缓存。本地配置不使用发布镜像，也不启动 Caddy。由于默认启用的管理员终端可以在后端容器中打开 Shell，请勿将本地环境暴露到公网。
 
 常用命令：
 
@@ -127,7 +127,7 @@ docker compose --env-file deploy/local/.env -f deploy/local/docker-compose.yml l
 docker compose --env-file deploy/local/.env -f deploy/local/docker-compose.yml down
 ```
 
-`down` 停止容器并保留数据卷。`down --volumes` 会删除本地数据库、工作空间文件和依赖缓存。这些卷属于本地 Compose 项目，这条命令不会删掉另一台发布主机上的数据。
+如果要保留数据，请用 `down` 停止容器。执行 `down --volumes` 会删除当前 Compose 项目的数据卷，包括本地数据库、工作空间文件和依赖缓存。另一台发布主机上的数据不受影响。
 
 `bash deploy/local/deploy.sh` 是主机模式的开发入口。它用 Compose 启动 PostgreSQL，执行同样的 expand 和 DBOS 步骤，然后在主机上运行 API 和前端，直到你中断它。这台主机需要事先装好后端和前端的工具链。希望整套服务都在容器里时，使用上面的 Compose 文件。
 
@@ -157,7 +157,7 @@ docker compose --env-file deploy/local/.env -f deploy/local/docker-compose.yml d
 
 `/workspace` 和 `/var/lib/awf` 使用各自的 PVC。Pod 重建时保留状态卷。若上次的执行没有确认停止，新的 Pod 会保留隔离状态并拒绝新租约。遇到这种情况，保留 journal 供排查。
 
-在 daemon 源码检出中运行 `python3 tests/kubernetes/test_lifecycle.py`，可在临时 k3d 集群复现执行、取消、租约到期、断线重连、驱逐和非正常退出后的隔离。这个测试使用 Pod 内的本地控制端。部署后在平台再跑一次小会话，验证实际 WSS 路由和设备鉴权。
+在 daemon 源码仓库中运行 `python3 tests/kubernetes/test_lifecycle.py`，可在临时 k3d 集群复现执行、取消、租约到期、断线重连、驱逐和非正常退出后的隔离。这个测试使用 Pod 内的本地控制端。部署后在平台再发起一次简短的会话，验证实际 WSS 路由和设备鉴权。
 
 配对完成后，可以[使用执行池](/zh-cn/worker/execution-pools/)，让回合排队等待可用设备。
 
@@ -171,9 +171,9 @@ docker compose --env-file deploy/local/.env -f deploy/local/docker-compose.yml d
 
 发布部署应通过 HTTPS 提供服务。只信任这套部署自己的反向代理转发过来的头。不要把 PostgreSQL、私有执行控制路径和内部 Tool Bridge 入口做成公开 API。自动化 MCP 会检查允许的主机和来源，调用方仍然需要凭据和授权。细节见[安全与权限](/zh-cn/deployment/security/)。
 
-设备执行器发起经过认证的出站连接。浏览器不需要能访问那台电脑上的监听端口。批准的工作目录用来标识上下文，不是操作系统沙箱。命令以主机用户身份运行。
+设备执行器会主动连接平台并完成认证，因此浏览器无需访问设备的监听端口。命令从批准的工作目录开始运行，但也能访问主机用户有权访问的其他目录。
 
-除了你自己配置的端点，没有另一份必须放行的供应商主机清单。后端连不上模型或 MCP 时，任务会失败，即使 `/api/health/ready` 已经成功。Shell 工具、插件 Hook 和 MCP 使用它们所在环境的网络。这个产品没有给每个工具套上一层统一的网络沙箱。
+配置网络放行规则时，请以实际使用的端点为准，无需额外放行一组固定的供应商主机。即使 `/api/health/ready` 检查成功，如果后端无法连接模型或任务所需的 MCP 服务，任务也会失败。平台不提供统一的工具网络沙箱，请在 Shell 工具、插件 Hook 和 MCP 各自的运行环境中限制网络访问。
 
 ## 升级与恢复
 
@@ -192,23 +192,23 @@ docker compose run --rm --no-deps backend python -m scripts.run_dbos_migrations 
 
 测试和生产环境的发布流程会保留已有备份，但不会自动备份本次发布前的数据库和文件。运维人员可以单独运行备份脚本，并在恢复前验证备份是否可用。删除平台中的记录后，请核对备份和模型服务商保留的副本。
 
-把数据库、工作空间数据卷，以及稳定的认证密钥和加密密钥放进同一份恢复计划。`AIWORKFORCE_SECRET_ENCRYPTION_KEY` 必须和它加密过的那套数据库放在一起。不经过迁移就换掉这把密钥，已保存的密钥可能无法再读出。
+恢复计划应同时涵盖数据库、工作空间数据卷、认证密钥和加密密钥。恢复数据库时，必须使用原先加密其凭据的 `AIWORKFORCE_SECRET_ENCRYPTION_KEY`。若未经迁移就更换密钥，平台可能无法解密已保存的凭据。
 
-会话文件历史使用 `AIWORKFORCE_SESSION_CHECKPOINT_MAX_MIB`。默认是单个会话 1024 MiB。这个值不是整台主机、Git 缓存或全部历史会话的磁盘配额。
+`AIWORKFORCE_SESSION_CHECKPOINT_MAX_MIB` 限制每个会话的文件历史占用空间，默认值为 1024 MiB。估算主机磁盘用量时，请另行计入 Git 缓存和其他会话的历史记录。
 
-认为升级完成之前，把 `/api/version` 和你打算运行的源码或镜像对照，检查 `/api/health/ready`，再重复一个小会话。
+升级后，请核对 `/api/version` 返回的版本是否与目标源码或镜像一致，再检查 `/api/health/ready` 并发起一次简短的会话，确认服务可用。
 
 ## 排查
 
-| 现象                               | 先看什么                                                                                                                        |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `live` 成功而 `ready` 失败         | 请先检查 PostgreSQL 连接，再查看后端日志，确认实例能否按部署角色提供服务。如果数据库迁移失败，请保留数据卷，按迁移错误排查。    |
-| 两项健康检查都成功，任务仍然失败   | 模型通道、员工初始化和凭据。见[平台配置](/zh-cn/administration/configuration/)和[问题排查](/zh-cn/resources/troubleshooting/)。 |
-| 界面、API 或数据库端口已被占用     | 修改 `deploy/local/.env` 里的 `FRONTEND_PORT`、`BACKEND_PORT` 或 `POSTGRES_PORT`，然后重新启动。                                |
-| 远程 Docker 主机上的源码目录是空的 | 加上 `deploy/local/docker-compose.vm.yml`。                                                                                     |
-| 登录页不能创建账号                 | 本地示例会打开账号创建。发布部署遵循它自己的运行配置。                                                                          |
-| 设备一直离线                       | 浏览器里的批准和执行器在线是两步。使用 `aiworkforce-daemon status --json`。见[设备执行器 CLI](/zh-cn/integrations/cli/)。       |
-| 改完之后已保存的密钥解不开         | 加密密钥和数据库不是同一代。恢复当初加密这套数据库的那把密钥。                                                                  |
+| 现象                               | 先看什么                                                                                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `live` 成功而 `ready` 失败         | 请先检查 PostgreSQL 连接，再查看后端日志，确认实例能否按部署角色提供服务。如果数据库迁移失败，请保留数据卷，按迁移错误排查。                |
+| 两项健康检查都成功，任务仍然失败   | 模型通道、员工初始化和凭据。见[平台配置](/zh-cn/administration/configuration/)和[问题排查](/zh-cn/resources/troubleshooting/)。             |
+| 界面、API 或数据库端口已被占用     | 修改 `deploy/local/.env` 里的 `FRONTEND_PORT`、`BACKEND_PORT` 或 `POSTGRES_PORT`，然后重新启动。                                            |
+| 远程 Docker 主机上的源码目录是空的 | 加上 `deploy/local/docker-compose.vm.yml`。                                                                                                 |
+| 登录页不能创建账号                 | 本地示例会打开账号创建。发布部署遵循它自己的运行配置。                                                                                      |
+| 设备一直离线                       | 在浏览器中批准配对后，请到设备上检查执行器是否在线。运行 `aiworkforce-daemon status --json`。见[设备执行器 CLI](/zh-cn/integrations/cli/)。 |
+| 改完之后已保存的密钥解不开         | 请核对加密密钥是否与数据库匹配，并恢复最初加密这些凭据时使用的密钥。                                                                        |
 
 ## 相关文档
 

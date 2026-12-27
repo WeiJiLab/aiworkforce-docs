@@ -13,7 +13,7 @@ translation:
 
 import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow.astro";
 
-通过自托管 Worker，在你管理的机器所连接的模拟器上验证候选应用。交付看板提供候选版本和验收标准。员工使用所选 Worker 的移动端工具观察模拟器，并在工具支持时执行交互。看板将验证结果记到卡片。
+你可以在自己的机器上运行自托管 Worker，连接模拟器并验证候选应用。数字员工会按交付卡片上的版本和验收标准，使用 Worker 的移动端工具查看模拟器画面。若工具支持交互，员工也可以操作应用。看板会将验证结果记到卡片上。
 
 交付卡片可以同时保存应用范围、候选版本、目标模拟器、测试数据、观察结果和人工决定。[Worker 移动端自动化](/zh-cn/worker/mobile/)介绍设备配对和工具细节。
 
@@ -32,9 +32,9 @@ import DeliveryScenarioFlow from "../../../../../components/DeliveryScenarioFlow
 <DeliveryScenarioFlow scenario="mobile" />
 
 1. 确认目标平台、应用标识、候选构建、测试数据和可观察的验收标准。
-2. 让开发阶段实现变更，并记录候选提交或构建产物。
+2. 请负责开发的员工实现变更，并记录候选提交或构建产物。
 3. 在配置的测试环境中把候选应用安装到选定的模拟器，并记录已安装的构建。
-4. 验收泳道通过绑定的 Worker 在该模拟器上执行约定检查。先核对已安装的候选版本，再使用最新观察确认每次操作的效果。
+4. 请在验收泳道中通过绑定的 Worker 检查模拟器上安装的版本，再按约定执行测试。每次操作后，请重新查看模拟器，确认操作是否生效。
 5. 将候选版本、模拟器标识、截图、日志、录屏引用和验证结果加入交付记录。
 6. 审阅证据，决定合并、发布，或将卡片退回修改。
 
@@ -81,7 +81,7 @@ Android 交互通过 `phone_observe` 和 `phone_act` 提供。iOS Simulator 连�
 - 启用录制时的录屏引用和媒体状态
 - 验证结果和人工决定
 
-使用截图审阅画面状态。选定的 Worker 支持时，使用 UI 树或语义断言稳定检查元素。使用日志和录屏调查失败，并解释多步骤流程中发生的情况。
+请通过截图核对界面状态。若 Worker 支持 UI 树或语义断言，可以用它们检查指定元素。多步操作失败时，请结合日志和录屏查找结果最先偏离预期的步骤。
 
 ## 环境要求
 
@@ -96,14 +96,14 @@ Android 交互通过 `phone_observe` 和 `phone_act` 提供。iOS Simulator 连�
 - 测试账号和确定性的测试数据
 - 可以访问所需证据工具的测试验证会话
 
-使用[运行时管理](/zh-cn/deployment/runtime-environments/)选择执行位置，使用[开发环境](/zh-cn/software-factory/environments/)定义证据边界，并在[会话执行位置](/zh-cn/worker/session-execution/)中选择会话使用的 Worker。
+请参考[运行时管理](/zh-cn/deployment/runtime-environments/)选择执行位置，按[开发环境](/zh-cn/software-factory/environments/)中的说明确定要保留的证据，再按[会话执行位置](/zh-cn/worker/session-execution/)中的步骤为会话选择 Worker。
 
 ## 当前边界
 
 - 当前稳定的交互路径是通过已授权 Worker 操作 Android 模拟器。
 - iOS Worker 可以提供模拟器（Simulator）截图。如果要安装、启动或操作待测应用，请先确认已部署的 Worker 版本支持这些操作，并检查是否已获准使用相应的构建或测试环境。
 - Android 文本输入当前面向可打印 ASCII。中文、emoji 和复杂 IME 流程需要单独验证。
-- 当前移动端 Worker 路径面向模拟器。实体 Android 手机和 iPhone 应作为独立环境要求处理。
+- 当前移动端 Worker 主要用于模拟器。要测试实体 Android 手机或 iPhone，请单独准备真机环境。
 - 看板验收使用专用工具白名单。该会话可能无法录制，因此应采集验收环境提供的截图和证据引用。
 
 ## 继续交付流程

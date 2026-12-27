@@ -39,10 +39,10 @@ aiworkforce-device-exec connect \
 
 ## 确认上线
 
-在**设备连接**确认在线状态。在 macOS 和 Linux 上，批准后 CLI 会启动后台 Worker。运行 `aiworkforce-device-exec status --json`，确认 worker 在线。随后就可以[为会话选择这台电脑](/zh-cn/worker/session-execution/)。
+请在**设备连接**中查看在线状态。在 macOS 和 Linux 上，批准配对后 CLI 会启动后台 Worker。你可以运行 `aiworkforce-device-exec status --json` 确认 Worker 已上线，再[为会话选择这台电脑](/zh-cn/worker/session-execution/)。
 
 ## 管理已连接的电脑
 
-在个人设置的**设备连接**中查看在线状态、标记默认设备或撤销授权。`stop` 暂停本机 worker 并保留配对，`start` 可再次启动。要解除配对，运行 `aiworkforce-device-exec disconnect`。
+在个人设置的**设备连接**中查看在线状态、标记默认设备或撤销授权。`stop` 暂停本机 Worker 并保留配对，`start` 可再次启动。要解除配对，运行 `aiworkforce-device-exec disconnect`。
 
 在 macOS 或 Linux 上如需开机启动，可用 `service --format launchd` 或 `service --format systemd` 生成服务定义，核对运行账号、目录和平台地址后自行安装。完整命令见[设备执行器 CLI](/zh-cn/integrations/cli/)。

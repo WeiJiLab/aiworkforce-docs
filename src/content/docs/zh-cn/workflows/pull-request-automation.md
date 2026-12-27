@@ -1,6 +1,6 @@
 ---
 title: "Pull Request 自动化"
-description: "当轮询到的 GitHub Pull Request 事件匹配时启动员工。合并仍留在发布泳道。"
+description: "用 GitHub Pull Request 事件启动调查，在交付看板上跟进审阅、测试和合并。"
 last_verified: "2026-11-20"
 translation:
   source: en
@@ -9,7 +9,7 @@ translation:
   sourceHash: "312fac3a57b99ea7a7c2eddfe7524df73327fb6a80f4fcfb9c3f9d58b5d94f5c"
 ---
 
-Pull Request 自动化是一条事件驱动的工作流。Job 通过 GitHub Token 轮询观察 Pull Request 活动，并运行一名员工。它和 [Issue 自动化](/zh-cn/workflows/issue-automation/)使用同一套自动化，只是事件不同。它不会自行批准、合并或发布。
+平台会使用 GitHub Token 定期检查 Pull Request 活动。与 [Issue 自动化](/zh-cn/workflows/issue-automation/) 一样，匹配触发规则后，平台会启动自动化任务（Job），由指定员工调查变更。触发规则不会自动批准、合并或发布代码。
 
 ## 它是什么
 
@@ -17,7 +17,7 @@ Pull Request 自动化是一条事件驱动的工作流。Job 通过 GitHub Toke
 
 ## 何时使用
 
-用它响应 Pull Request 打开、head SHA 变化、转为可审阅、评论或 Review。当平台自己在产出变更，并且必须把它送过测试和发布时，使用[看板工作台](/zh-cn/workflows/kanban-workbench/)。来源是 Issue 而不是 Pull Request 时，使用 Issue 自动化。
+例如，你可以在 Pull Request 转为可审阅状态或有人发表评论时请员工检查变更。要继续跟进测试和发布，请在[看板工作台](/zh-cn/workflows/kanban-workbench/)中打开对应的交付卡片。如果调查从一条 Issue 开始，可以使用 Issue 自动化。
 
 ## 如何工作
 
@@ -34,14 +34,14 @@ Pull Request 观察 → 规则匹配 → 一次运行 → 员工会话
 ## 如何配置
 
 1. 按 [GitHub](/zh-cn/integrations/github/) 中的方式，用工作空间的 GitHub Token 连接仓库。
-2. 在 Job 上选择 Pull Request 事件，以及应当唤醒员工的最窄条件。在你检查过一次手动运行之前，保持规则停用。
+2. 为 Job 选择 Pull Request 事件，设置与任务相关的筛选条件。先保持规则停用，等手动运行的结果符合预期后再启用。
 3. 用样例预览。预览不创建运行，也不向 GitHub 发帖。
 4. 发布并启用后，打开运行记录，检查状态、会话和输入。输入中包含事件字段，不包含 Token。审阅代码前，请核对实际检出的提交编号是否与事件中的编号一致。
 5. 如果员工需要评论或推送，权限来自员工自己的仓库授权。轮询 Token 的读取权限不会授予写权限。
 
 ## 一次实际的审阅
 
-触发：一个 Pull Request 被标为可审阅。上下文：事件中的仓库、编号、分支和草稿标记。智能体：Job 的员工。步骤：阅读事件，查看授权允许做什么，并把发现写进会话。验证：你把发现和差异比较。除非员工使用自己的授权真正提交了 GitHub Review，否则平台不会记录一条 GitHub 审阅。输出：运行和会话。人介入的位置：是否接受这份发现，以及发布泳道上的合并。
+例如，有人将一个 Pull Request 标为可审阅后，Job 会把仓库、PR 编号、分支和草稿状态交给指定员工。员工会在授权范围内检查变更，并将发现写入会话。打开运行记录后，你可以对照代码差异核实这些发现，再决定是否采纳。要在 GitHub 上留下正式评审记录，员工必须使用自己的授权提交 Review。合并请求请在发布泳道中处理。
 
 ## 相关指南
 
@@ -52,4 +52,4 @@ Pull Request 观察 → 规则匹配 → 一次运行 → 员工会话
 
 ## 限制
 
-没有一步启用的「审阅每个 Pull Request」模板，没有 check suite 触发，也不会由这个 Job 自动合并。分支事件无法可靠识别推送者，因此会推送到被监视分支的 Job 可能观察到自己。让这样的 Job 使用独立的输出分支。
+目前需要逐条配置审阅规则，平台没有一键审阅所有 Pull Request 的模板，也不支持 check suite 触发或通过这个 Job 自动合并。分支事件无法可靠识别推送者。如果 Job 会向受监控的分支推送代码，它就可能再次触发自己。建议把输出提交到独立的分支。

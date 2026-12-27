@@ -22,7 +22,7 @@ AI Workforce 为不同调用者使用不同凭据。将 Token 视为不透明的
 
 ## 登录并验证身份
 
-示例使用本地后端默认地址；非本地开发时，替换为实际部署的 HTTPS 域名。下面的占位值不是实际凭据。
+示例使用本地后端的默认地址和占位凭据。访问远程服务时，请换成实际部署的 HTTPS 域名，并在本地提供登录凭据。
 
 ```bash
 curl --request POST 'http://localhost:8080/api/auth/login' \
@@ -37,13 +37,13 @@ curl 'http://localhost:8080/api/auth/me' \
   --header 'Authorization: Bearer <LOGIN_ACCESS_TOKEN>'
 ```
 
-不要根据 JWT 库推断格式。当前实现使用自己的签名访问 Token 格式；服务端检查有效期、用户和账号凭据版本。要求修改临时密码的账号，必须先完成修改，才能执行普通管理操作。
+平台使用自定义的签名访问 Token，客户端应原样传递 Token，不要按 JWT 格式解析。服务端会检查有效期、用户和账号凭据版本。如果系统要求修改临时密码，请先完成修改再执行管理操作。
 
 ## 创建有范围的机器凭据
 
 外部自动化应由有权操作目标 Job 的用户登录后配置。通过 `POST /api/automation-tokens` 选择所需 scope（`automation:invoke`、`automation:read` 或 `automation:cancel`），在 `allowed_definition_ids` 中指定 Job，按使用周期设置 `expires_at`。自动化页面的通用**令牌**表单会为所选 Job 签发三个 scope，表单中没有有效期字段。
 
-创建响应返回 Token 明文，请将它保存在调用方的密钥库中。Token 校验会检查有效期和撤销状态。调用 Job 时也会检查调用方当前对 Job 的访问权限。读取 Run 状态、审计和取消 Run 依据 Token 的 scope、Job 允许列表及已有 Run 的归属。收回工作空间访问权限时，请直接撤销相关 Personal Automation Token，收回这些 Token 对已有 Run 的访问。
+创建成功后，请将响应中的 Token 明文保存到调用方的密钥库。平台会检查 Token 是否过期或已撤销。调用 Job 时，平台也会核对调用方当前的访问权限。读取运行状态、查看审计记录或取消运行时，平台会检查 Token 的权限范围、允许访问的 Job 列表和运行记录的归属。收回工作空间访问权限时，请一并撤销相关 Personal Automation Token，以免调用方继续访问已有运行记录。
 
 ## 处理访问拒绝
 

@@ -11,7 +11,7 @@ translation:
   sourceHash: "29ba0d553092744684c20a9ba76a89f8147f5aae0d0f1d82ef62cb4f050d86d7"
 ---
 
-Slack 是一条消息渠道。Socket Mode 和 Events API 能接收消息，也可以启动 Job。Incoming Webhook 模式只向一个频道发通知。Slack 不能代替 Job、看板或代码托管。
+你可以通过 Slack 与主员工对话，用消息启动自动化任务（Job），或将通知发送到指定频道。
 
 ## 它是什么
 
@@ -19,7 +19,7 @@ Slack 是一条消息渠道。Socket Mode 和 Events API 能接收消息，也�
 
 ## 何时使用
 
-部署不想暴露公网回调时用 Socket Mode。希望 Slack 来调用部署时用 Events API。只需要往固定频道发一条通知时用 Webhook 模式。对话在钉钉或 Teams 时，看[钉钉](/zh-cn/integrations/dingtalk/)和 [Microsoft Teams](/zh-cn/integrations/microsoft-teams/)。
+要接收消息，请先确认部署是否有可供 Slack 访问的公网 HTTPS 地址。如果无法提供公开回调，可以使用 Socket Mode 建立长连接。有公开回调时也可以使用 Events API。若只需向固定频道发送通知，配置 Incoming Webhook 即可。其他渠道的设置方法见[钉钉](/zh-cn/integrations/dingtalk/)和 [Microsoft Teams](/zh-cn/integrations/microsoft-teams/)。
 
 ## 两边交换什么
 
@@ -29,7 +29,7 @@ Slack 是一条消息渠道。Socket Mode 和 Events API 能接收消息，也�
 
 ## 如何连接
 
-按使用场景选择入口。**连接消息渠道**保存自动化连接。主会话的**消息渠道**保存主会话绑定。见[消息渠道](/zh-cn/integrations/overview/#消息渠道)。
+请在**连接消息渠道**中添加供自动化使用的 Slack 连接。要同步主会话消息，请从主会话打开**消息渠道**并保存绑定。详见[消息渠道](/zh-cn/integrations/overview/#消息渠道)。
 
 1. 在 Slack API 控制台创建应用，并安装到工作空间。
 2. 在所选入口选择 Slack。
@@ -39,27 +39,27 @@ Slack 是一条消息渠道。Socket Mode 和 Events API 能接收消息，也�
 | ----------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Socket Mode | Bot User OAuth Token（`xoxb-`）、带 `connections:write` 的应用级 Token（`xapp-`），以及你的成员 ID（`U…`） | 打开 Socket Mode 和 App Home 的消息页，并完成下面的事件订阅         |
 | Events API  | 工作空间 ID（`T…`）、Bot User OAuth Token、Signing Secret                                                  | 把公开 HTTPS 回调指到 `/api/im/slack/webhook`，并把应用加入目标频道 |
-| Webhook     | 连接标识，以及 incoming webhook 地址                                                                       | Slack 把该地址绑到的那个频道                                        |
+| Webhook     | 连接标识，以及 incoming webhook 地址                                                                       | 确认 Webhook 地址已绑定到目标频道                                   |
 
 Socket Mode 要订阅 `message.im`、`message.channels`、`message.groups` 和 `app_mention`。授权 `chat:write`、`im:history`、`channels:history`、`groups:history` 和 `app_mentions:read`。新频道也要启动 Job 时，再加上 `channel_created` 和 `channels:read`。改完权限后重新安装应用。保存 Socket Mode 连接时会校验凭据并记下工作空间。
 
-Events API 要授予消息读取和 `chat:write`。只有需要这个触发时才订阅 `channel_created`。
+使用 Events API 时，请授予消息读取权限和 `chat:write` 权限。若要在创建频道时触发任务，请订阅 `channel_created`。
 
 Webhook 模式要求目标 ID 和该地址背后的频道一致。另外两种模式可以从第一条入站消息得知回复目标，也可以事先填写用户或频道 ID。
 
 ## 连接之后能做什么
 
-被允许的 Slack 成员可以和主员工对话。Job 上选择这条渠道、会话 ID，以及允许启动运行的发送者 ID。消息订阅必须指定一个会话 ID。只有事件是「频道已创建」、并且规则不同时订阅消息时，会话才可以填 `*`。发送者最多 100 个。只有 Webhook 的连接没有入站事件可选。
+获准的 Slack 成员可以与主员工对话。要让消息启动 Job，请在触发规则中选择支持接收消息的渠道，指定一个会话 ID，并列出最多 100 个获准的发送者 ID。只有规则单独订阅「频道已创建」事件时，才可以将会话设为 `*`。
 
-Job 使用自己的员工和工具。一条 Slack 消息不会带来代码或事项权限。
+Job 会使用已配置的员工和工具。访问代码或事项前，请先为执行员工授予相应权限。
 
 ## 权限与凭据
 
-Bot Token、应用级 Token 都是密钥。Signing Secret 用来校验 Events API 的投递。把它们放在渠道上，不要写进 Skill 或聊天。在 Slack 里改范围之后，要重新安装，新事件才会到来。在 AI Workforce 里删除渠道，不会卸载 Slack 应用，也不会撤销 Token。要在 Slack 里撤销。
+请在渠道中保存 Bot Token、应用级 Token 和用于校验 Events API 投递的 Signing Secret，避免把密钥写进 Skill 或聊天。修改 Slack 权限范围后，请重新安装应用以接收新事件。删除 AI Workforce 中的渠道后，Slack 应用和 Token 仍然有效。如需卸载应用或撤销 Token，请在 Slack 中操作。
 
 ## 限制
 
-Webhook 模式不能接收消息，也不能启动自动化。Socket Mode 和 Events API 不能事后互换，需要哪种就按那种重建连接。没有 Slack 事项同步，没有仓库连接，AI Workforce 里也没有一套 Slack 工作流产品。渠道负责把对话送过来。工作由 Job 完成。
+Incoming Webhook 只能发送通知，无法接收消息或启动任务。要在 Socket Mode 和 Events API 之间切换，请按目标模式重新创建连接。Slack 渠道只传递消息，执行任务、同步事项或访问仓库需要在 AI Workforce 中另行配置。
 
 ## 相关文档
 
