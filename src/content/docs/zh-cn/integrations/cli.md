@@ -1,6 +1,6 @@
 ---
 title: "设备执行器 CLI"
-description: "安装、配对并操作 aiworkforce-device-exec。它在一台计算机上运行工具，不管理平台。"
+description: "安装 aiworkforce-device-exec，将电脑与平台配对并检查连接状态。"
 audience:
   - developer
   - platform-engineer
@@ -15,11 +15,11 @@ translation:
   sourceHash: "573811ccd2e0ed40fd53dccf7b7b0e713f88771c1cafa441b06e8c4560afad37"
 ---
 
-`aiworkforce-device-exec` 是设备执行器。它配对一台 macOS 或 Linux 计算机，让 AI Workforce 在那里运行工具。平台保留对话、模型循环和授权。这个 CLI 不创建员工、不修改授权、不调用管理 API，也不是一条通用的 `aiworkforce` 管理命令。
+使用 `aiworkforce-device-exec` 将 macOS 或 Linux 电脑与 AI Workforce 配对后，平台就能在这台电脑上运行工具。对话、模型调用和授权由平台管理。设备 CLI 不提供创建员工、修改授权或调用管理 API 等通用 `aiworkforce` 管理功能。
 
 客户端以独立的 macOS 和 Linux 可执行文件发行。在控制台打开**添加执行设备**，即可找到发布页及当前部署的配对命令。
 
-HTTP、MCP 和 SDK 的接口对照在[接口总览](/zh-cn/developer/cli-sdk/)。不要把设备操作步骤再抄到那一页。
+如需从应用或智能体访问平台，请参阅[接口总览](/zh-cn/developer/cli-sdk/)，比较 HTTP、MCP 和 SDK 的使用方式。
 
 ## 安装与验证
 
@@ -31,9 +31,9 @@ HTTP、MCP 和 SDK 的接口对照在[接口总览](/zh-cn/developer/cli-sdk/)�
 aiworkforce-device-exec doctor --json
 ```
 
-`doctor` 报告这台机器能否承担执行。阅读 JSON。这里失败是环境问题，不是平台故障。
+`doctor` 会以 JSON 格式列出本机的检查结果。若有检查未通过，请先核对本地安装和目录权限，再尝试连接平台。
 
-4. **执行配对。** 使用你的部署的平台地址。下面的主机是占位符，不是线上服务：
+4. **执行配对。** 请将示例中的主机名换成你所在团队的平台地址。
 
 ```bash
 aiworkforce-device-exec connect \
@@ -41,15 +41,15 @@ aiworkforce-device-exec connect \
   --platform https://platform.example.org
 ```
 
-两个值都要替换。`--workspace` 是已批准的工作目录。它标识上下文，不是操作系统沙箱。`--platform` 是你的 AI Workforce 部署的 HTTPS 源。
+请将 `--workspace` 设为已批准的工作目录，并将 `--platform` 设为 AI Workforce 部署的 HTTPS 源。工具会从该目录开始执行，但仍能访问操作系统用户有权访问的其他文件。
 
-5. **验证连接状态。** 浏览器批准和 worker 在线是两个步骤。批准主机执行之后运行：
+5. **验证连接状态。** 在浏览器中批准这台电脑执行任务后，请回到终端运行以下命令。
 
 ```bash
 aiworkforce-device-exec status --json
 ```
 
-只有 `status` 显示 worker 在线，配对才完成。只在浏览器里批准，本身并不算完成。
+请等 `status` 显示 Worker 在线后再分配任务。
 
 ## 命令
 
@@ -57,14 +57,14 @@ aiworkforce-device-exec status --json
 | ------------------------------------------------ | ---------------------------------------- | ------------------------------------------------- |
 | `connect --workspace <path> --platform <origin>` | 开始配对，并建立出站的已认证连接         | 路径必须是绝对路径。源必须是你的部署。            |
 | `connect --no-browser`                           | 在这台机器上不打开浏览器，进行同样的配对 | 请按命令输出的提示在另一台设备上完成授权。        |
-| `status --json`                                  | 显示 worker 是否已连接                   | 配对之后和重启之后用它。                          |
+| `status --json`                                  | 显示 Worker 是否已连接                   | 配对或重启后，请用这条命令检查连接。              |
 | `doctor --json`                                  | 检查本地执行环境                         | 安装失败时，在 `connect` 之前运行。               |
-| `stop`                                           | 停止正在运行的 worker                    | 不会卸载二进制文件，也不会撤销平台凭据。          |
+| `stop`                                           | 停止正在运行的 Worker                    | 不会卸载二进制文件，也不会撤销平台凭据。          |
 | `start`、`restart`、`disconnect`                 | 管理连接生命周期                         | `disconnect` 结束这次配对会话，不会删除平台账号。 |
 | `service --format launchd`                       | 打印 macOS 服务定义                      | 安装前先审阅。CLI 不会替你安装。                  |
 | `service --format systemd`                       | 打印 Linux 服务定义                      | 安装前先审阅。CLI 不会替你安装。                  |
 
-命令以主机用户身份运行。交给任务的工具结果和文件内容仍然可以到达平台和已配置的模型提供方。见[安全与权限](/zh-cn/deployment/security/)。
+工具会以主机用户的身份执行命令。平台和已配置的模型服务商可能会收到工具结果和任务使用的文件内容。详见[安全与权限](/zh-cn/deployment/security/)。
 
 ## 无界面配对
 
@@ -72,28 +72,28 @@ aiworkforce-device-exec status --json
 
 ## 作为服务运行
 
-先生成定义，审阅之后，再用操作系统的工具安装。连接本身不会安装服务。
+连接设备时不会自动安装系统服务。若要将执行器作为服务运行，请先生成对应的服务定义。
 
 ```bash
 aiworkforce-device-exec service --format launchd
 aiworkforce-device-exec service --format systemd
 ```
 
-审阅工作目录、平台源，以及服务将以哪个用户运行。审阅之后再用 `launchctl` 或 `systemctl` 安装或移除。`stop` 停止当前进程。它不会卸载你自己安装的服务单元。卸载方式与安装方式相同，然后如果 worker 应忘记这次配对，再运行 `disconnect`。
+请核对工作目录、平台地址和运行服务的用户，再用 `launchctl` 或 `systemctl` 管理服务。`stop` 只停止当前进程。要卸载已安装的服务，请使用相应的系统工具。要解除配对，请再运行 `disconnect`。
 
 ## 配对失败时
 
 | 你看到的情况                       | 检查                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------- |
 | `connect` 之前 `doctor` 就失败     | 二进制文件、操作系统，以及工作目录的权限。                                            |
-| 浏览器一直完不成批准               | 你用了 `--no-browser` 却没有完成打印出的流程，或者源不是你的部署。                    |
+| 浏览器一直完不成批准               | 如果使用了 `--no-browser` ，请按终端提示完成授权，并核对平台地址是否正确。            |
 | 浏览器已授权，但 `status` 显示离线 | Worker 必须从本机主动连接平台。请确认进程已启动且能访问平台，再运行 `status --json`。 |
-| 认证被拒绝                         | 对这个源重新登录。平台登录不能修复已撤销的设备凭据。重新配对。                        |
+| 认证被拒绝                         | 请重新登录目标平台。如果设备凭据已撤销，请重新配对。                                  |
 | 工具跑在意外的目录里               | `--workspace` 就是你批准的上下文。用你想要的绝对路径重新配对。                        |
 
 ## 版本
 
-本基线没有记录版本参数、升级通道或二进制兼容矩阵。要更换构建，向同一维护者获取替换文件，运行 `doctor --json`，如果 `status` 不再匹配部署，就重新配对。不要把一个发布线的二进制和未经维护者认可的平台源混用。
+本指南未列出版本参数、升级渠道或二进制兼容性对照表。升级前，请向部署维护者确认执行器与平台的版本是否兼容，并获取替换文件。更换后，运行 `doctor --json` 检查本机环境。如果 `status` 显示的连接与目标部署不符，请重新配对。
 
 ## 相关指南
 

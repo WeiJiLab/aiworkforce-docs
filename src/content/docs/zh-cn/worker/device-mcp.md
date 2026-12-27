@@ -10,7 +10,7 @@ translation:
   sourceHash: "05c86952e44f3bc36c4b791485d1b0d89accf4aa5b255f66c8f54659a27f966c"
 ---
 
-设备 MCP 让员工会话可以使用分配到的电脑上运行的 MCP 工具。平台在每轮开始时读取该设备的配置，由 Worker 在那台电脑上启动配置中的服务。
+通过设备 MCP，员工可以调用所选电脑上的 MCP 工具。每轮会话开始时，平台都会读取这台电脑的配置，再由 Worker 在本机启动相应的服务。
 
 平台和 Worker 都需要支持设备 MCP 配置。编辑前，先配对电脑并确认设备在线。[配对电脑](/zh-cn/worker/my-machines/)
 

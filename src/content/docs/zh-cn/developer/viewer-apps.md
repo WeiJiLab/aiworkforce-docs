@@ -47,7 +47,7 @@ Viewer App 是在文件预览里渲染产物的带版本远程模块。这个例
 
 ## 渲染预览内容
 
-创建 `apps/json-size/src/viewer.tsx`，按名称导出 `Viewer` 组件和两个版本号。组件通过 `requestInput` 取得当前请求的输入。宿主还会传入 SDK、激活状态、导航信息，以及由宿主控制的查看器状态。如果应用需要在重新打开产物时保留选项，可以使用 `state` 和 `onStateChange`。如果预览被截断，计数只包含宿主传入的那部分文本。
+创建 `apps/json-size/src/viewer.tsx`，按名称导出 `Viewer` 组件和两个版本号。组件通过 `requestInput` 取得当前请求的输入。宿主还会传入 SDK、激活状态、导航信息，以及由宿主控制的查看器状态。如果应用需要在重新打开产物时保留选项，可以使用 `state` 和 `onStateChange`。预览被截断时，查看器只能统计宿主传入的那部分文本。
 
 ```tsx
 import {
@@ -82,6 +82,6 @@ pnpm build:viewers
 pnpm dev
 ```
 
-在本地开发服务器打开 `/tests/browser/artifact-viewers.html`。展开变更文件列表，选择 `report.json`，点击「预览文件内容」，然后在「产物查看器」菜单里选择 **JSON Size**。此时应看到 示例文件的结果 `report.json · 121 B`。切回 **JSON** 就能查看格式化后的内容。
+在本地开发服务器打开 `/tests/browser/artifact-viewers.html`。展开变更文件列表，选择 `report.json`，点击「预览文件内容」，然后在「产物查看器」菜单里选择 **JSON Size**。此时应看到 `report.json · 121 B`。切回 **JSON** 就能查看格式化后的内容。
 
 如果菜单中没有这个选项，先检查生成的目录中是否有 `json-size`，再确认当前打开的是文件内容预览。示例只匹配 `preview` 模式。发布时运行 `pnpm build`，即可将查看器目录和模块一起打入前端产物。

@@ -19,7 +19,7 @@ translation:
 
 ## 注册团队日历
 
-在平台源码仓库根目录执行以下命令。示例需要 uv 和 pnpm，且 `plugins/team-calendar/` 尚未创建。第一条命令会创建应用、注册宿主并更新依赖锁文件。第二条命令检查生成的配置是否与注册表一致。
+执行示例前，请安装 uv 和 pnpm，并确认 `plugins/team-calendar/` 目录尚不存在。在平台源码仓库根目录依次运行下面两条命令。第一条命令会创建应用、向宿主注册应用并更新依赖锁文件。第二条命令会检查生成的配置是否与注册表一致。
 
 ```sh
 uv run --project backend --frozen python .agents/skills/create-builtin-plugin/scripts/scaffold.py team-calendar --register

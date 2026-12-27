@@ -17,16 +17,16 @@ translation:
 
 ## Worker Browser Host
 
-当 Worker 需要自己打开候选版本时，使用 Browser Host。它适合预览部署、可重复测试流程，以及只能从已配对电脑网络访问的内网应用。
+使用 Browser Host 时，Worker 会自行打开候选版本。你可以用它测试预览部署、重复执行同一套操作，或访问只有已配对电脑才能打开的内网应用。
 
-Worker 需已安装 Browser Host 和对应 Chromium。打开员工会话前，在**执行位置**选择在线 Worker。给员工提供已授权域名、角色、测试数据和可观察的验收标准，然后让员工：
+请在 Worker 上安装 Browser Host 和对应版本的 Chromium。新建员工会话后，在发送第一条消息前通过**执行位置**选择在线的 Worker。请提供已授权的域名、用户角色、测试数据和可以直接核对的验收标准，让员工按以下步骤测试。
 
 1. 打开目标地址。
 2. 观察页面状态并定位目标元素。
 3. 执行约定动作。
 4. 再次观察页面，将结果与标准比较。
 
-Browser Host 将每个 Agent 的浏览器上下文与用户 Chrome 配置隔离。安装录制后端时，它可以录制该 Browser Host 会话创建和拥有的页面。若需要完整过程，应在打开目标页面前开始录制。
+Browser Host 会为每个 Agent 提供独立的浏览器上下文，不会沿用你的 Chrome 配置。安装录制后端后，你可以录制本次 Browser Host 会话创建并管理的页面。若要保留完整过程，请在打开目标页面前开始录制。
 
 配对和设备选择见[我的机器](/zh-cn/worker/my-machines/)和[会话执行位置](/zh-cn/worker/session-execution/)。
 

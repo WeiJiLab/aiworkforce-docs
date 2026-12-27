@@ -8,11 +8,11 @@ translation:
   sourceHash: "5d1746a42014310740eb4b7aadcbd7ced0d5f426b1de68bb294ebe0cc0e7de1e"
 ---
 
-最快看到价值的方式，是在已配置的交付看板上处理一条小 Issue。
+你可以在已配置的交付看板上选一条小 Issue，跟进从确认需求到审阅变更的全过程。
 
 1. 确认范围与验收标准。
 2. 在看板上跟进实现。
-3. 把验证证据对照每条验收标准。
+3. 对照每条验收标准检查测试结果。
 4. 记录审阅决定。
 
-动手路径见[快速开始](/zh-cn/getting-started/quickstart/)，完整示例见 [Issue 到 PR](/zh-cn/recipes/issue-to-pr/)。
+操作步骤见[快速开始](/zh-cn/getting-started/quickstart/)，完整示例见 [Issue 到 PR](/zh-cn/recipes/issue-to-pr/)。

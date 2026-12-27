@@ -25,7 +25,7 @@ translation:
 | `ui/request-display-mode`          | 请求当前宿主声明支持的显示模式。                                                                                         |
 | `ui/notifications/size-changed`    | 上报内容尺寸。支持自适应的内嵌宿主会在允许范围内调整高度。                                                               |
 
-宿主发送 `ui/notifications/tool-input`、`ui/notifications/tool-result` 和 `ui/notifications/host-context-changed`。应用来源支持变更通知时，还会收到 `notifications/tools/list_changed` 和 `notifications/resources/list_changed`。收到 `ui/resource-teardown` 后释放界面资源。
+应用会收到宿主发送的 `ui/notifications/tool-input`、`ui/notifications/tool-result` 和 `ui/notifications/host-context-changed`。如果应用来源支持变更通知，应用也会收到 `notifications/tools/list_changed` 和 `notifications/resources/list_changed`。收到 `ui/resource-teardown` 后，应用应释放界面资源。
 
 ## AI Workforce 扩展
 
@@ -57,7 +57,7 @@ translation:
 
 ## 控制台 HTTP 接口
 
-以下认证接口由 Platform 控制台使用。iframe 通过桥接协议操作，登录与应用会话凭据由宿主持有。调用按工作空间和员工权限检查。工作台目录返回宿主分配的 App key 和关联员工。
+Platform 控制台通过以下接口完成认证和调用。iframe 通过桥接协议向宿主发起请求，宿主保管登录凭据和应用会话凭据。平台会逐次核对工作空间和员工权限。你可以从工作台目录中查到宿主分配的 App key 和关联员工。
 
 | 方法和路由                                                                      | 用途                                                                     |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |

@@ -10,7 +10,7 @@ translation:
   sourceHash: "c3d9a0cdb088f5f1475bb7860619b49bf013ba0b8d1629c7f1d8cc036e578b32"
 ---
 
-自托管 Worker 让数字员工在你运维的[已配对电脑](/zh-cn/worker/my-machines/)上执行工具。你仍在 AI Workforce 里发起会话、查看结果。平台负责对话、模型调用和授权，Worker 负责执行命令。
+通过自托管 Worker，数字员工可以在你管理的[已配对电脑](/zh-cn/worker/my-machines/)上运行命令。你可以在 AI Workforce 中发起会话并查看结果。平台会管理对话、调用模型并检查工具授权。
 
 任务需要操作运行中的应用并返回验收证据时，从[通过 Worker 验证](/zh-cn/verify/)开始。
 
@@ -50,7 +50,7 @@ Android 和 iOS 模拟器的配置与验证步骤见[移动端自动化](/zh-cn/
 
 在首次操作设备前，让员工调用对应工具并传入 `{"action":"start"}`。结束时用同一工具调用 `stop`，再用 `result` 查看录制结果。
 
-停止录制后，视频可能还在传输。如果结果中有以下字段，可以分别检查三件事。
+停止录制后，视频可能仍在传输。请查看结果中的以下字段，确认录制、文件生成和上传的进度。
 
 - `captureState` 表示录制是否已经停止。
 - `mediaState` 表示录制文件是否可用。

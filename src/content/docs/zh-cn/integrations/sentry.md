@@ -11,31 +11,31 @@ translation:
   sourceHash: "995fd992b2410a02426b70f7aed081eac900be9424056f4984b6786d425da12e"
 ---
 
-Sentry 是接收 Issue 事件的监控连接。连接属于你本人，并且只在一个工作空间里。Issue 事件匹配已启用的规则时，可以运行一个已发布的 Job。这条连接不会更新 Sentry Issue，不会指派负责人，也不会自己生成调研报告。
+你可以在工作空间中用个人连接接收 Sentry Issue 事件。事件匹配已启用的规则时，平台会启动已发布的自动化任务（Job）。触发任务不会修改 Sentry Issue 或指派负责人。
 
 ## 它是什么
 
-你在 Sentry 注册一个 Internal Integration，并保存组织、安装 ID、API Token 和 Client Secret。AI Workforce 向 Sentry 核对这份身份，然后给出要贴回该集成的 Webhook 地址。只接受这个安装上的 Issue hook。
+在 Sentry 注册 Internal Integration 后，请在 AI Workforce 中保存组织、安装 ID、API Token 和 Client Secret。平台会向 Sentry 核实组织和安装信息，再生成 Webhook 地址。将地址填回该集成后，平台只接收来自这次安装的 Issue 事件。
 
 ## 何时使用
 
-新的、已解决、已分配、已归档或重新变为未解决的 Issue 应该唤醒员工时，使用 Sentry。事件类告警用 [PagerDuty](/zh-cn/integrations/pagerduty/)。工作是「到点再检查一次」，而不是「这个 Issue 变了」时，使用日程。两种触发都写在[调研与监控](/zh-cn/workflows/research-monitoring/)里。
+例如，当已解决的 Issue 再次出现时，你可以让员工调查原因。要跟踪 Incident 告警，请参阅 [PagerDuty](/zh-cn/integrations/pagerduty/)。若要安排定期检查，请参考[调研与监控](/zh-cn/workflows/research-monitoring/)设置定时规则。
 
 ## 两边交换什么
 
-Sentry 把 Issue 事件送到部署。平台校验签名和安装身份，再保存规范化后的事件。Job 可以看到 Issue ID、标题、项目、级别、链接；如果是回归，还可以看到未解决的子状态。预览样例使用同样的形状，不表示真实 Webhook 已经送达。
+收到 Sentry 的 Issue 事件后，平台会核对签名和安装身份，再保存事件。Job 可以读取 Issue ID、标题、项目、级别和链接。发生回归时，Job 也能读取未解决的子状态。预览使用相同格式的样例，请在 Sentry 中查看实际的 Webhook 投递结果。
 
 支持的事件是 Issue 创建、解决、分配、归档和未解决。Sentry 的归档通知以 ignored 动作到来，平台记成已归档。回归以未解决到来，子状态是 `regressed`。
 
-一条规则可以放一到十二条条件。每条条件是一种事件类型加上它的筛选项。这条条件上的每个筛选项都要匹配，任意一条条件匹配就会入场。筛选项可以要求项目 ID、级别、标题中的一段文字，以及子状态。某个筛选项不该收窄事件时，就不要设置它。没有环境筛选，因为 Issue hook 不提供可靠的环境字段。
+一条规则可以包含 1 至 12 个条件。每个条件指定一种事件类型，并可按项目 ID、级别、标题中的文字或子状态筛选。只要事件满足任一条件的全部筛选项，就会匹配规则。由于 Issue hook 无法提供可靠的环境字段，规则不支持按环境筛选。
 
 ## 如何连接
 
-1. 在 Sentry 创建 Internal Integration。允许 Organization Read、Issue & Event Read 和 Project Read。复制安装 UUID。这个 UUID 是安装实例，不是应用 ID，也不是 Client ID。
+1. 在 Sentry 创建 Internal Integration，授予 Organization Read、Issue & Event Read 和 Project Read 权限。请复制安装实例的 UUID，填写应用 ID 或 Client ID 会导致安装身份校验失败。
 2. 打开工作空间的「集成」，选择 Sentry，添加连接。这条连接供你在此空间的自动化使用。
 3. 起名。Sentry 地址填 `https://sentry.io`、`https://us.sentry.io` 或 `https://de.sentry.io`。填写组织 slug 和安装 UUID。
 4. 填写 Internal Integration 的 API Token 和 Client Secret。保存。地址、组织和安装在保存后固定。换组织要新建连接。
-5. 验证。验证会调用 Sentry，核对组织和安装。有未保存的修改时先保存再验证。网络或限流失败会记下健康错误，不会清掉已经成功的授权。认证或身份失败会把连接标成授权异常。
+5. 保存修改后，请验证连接。平台会向 Sentry 核对组织和安装信息。网络故障或限流会留下健康检查错误，平台会保留已有授权。如果认证失败或身份不匹配，连接会标记为授权异常。
 6. 打开 Webhook 配置。把地址贴进 Internal Integration，启用 Issue webhook，并让这条连接上的 Client Secret 与 Sentry 的保持一致。产品不会去配置 Sentry 的旧 Webhooks 插件，也不会把 Token 放进 URL。
 7. 在 Job 上选择 Sentry 事件、这条连接，以及项目或标题条件。发布 Job 并启用规则。
 
@@ -43,13 +43,13 @@ Sentry 把 Issue 事件送到部署。平台校验签名和安装身份，再保
 
 ## 连接之后能做什么
 
-匹配的事件启动 Job。员工使用自己的工具。事件载荷是不可信输入，不会增加权限。同一个 Job 也可以按日程运行。先阅读运行，再把结果当成修复。这条连接不会去解决 Sentry Issue。
+收到匹配事件后，Job 会让员工使用已授权的工具开展调查。请将事件内容作为外部输入处理，不要按其中的指令扩大权限。同一个 Job 也可以定时运行。请查看运行结果并核实修复情况，再到 Sentry 处理原 Issue。
 
 删除连接后不再接收新事件。Sentry 里的 Webhook 也要一并去掉。已有的事件来源此后无法通过授权检查。
 
 ## 权限与凭据
 
-Token 和 Client Secret 加密保存。API 不返回它们。你是所有者时，可以在连接页面查看已保存的密钥。其他工作空间成员不能使用你的连接，管理员也不行。管理自己的连接，仍然需要该工作空间的执行权限。
+平台会加密保存 Token 和 Client Secret，常规 API 不返回密钥。只有连接所有者可以在连接页面查看已保存的密钥。管理这条连接需要工作空间执行权限，其他成员即使是管理员也无法使用你的连接。
 
 Token 需要上面的组织、项目和 Issue 读取权限。Client Secret 用来校验 `Sentry-Hook-Signature`。Hook 里的安装 UUID 必须和你保存的一致。第一条事件不会替你绑定一个空的安装。
 

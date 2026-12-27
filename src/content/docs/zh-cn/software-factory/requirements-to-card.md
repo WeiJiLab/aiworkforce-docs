@@ -1,6 +1,6 @@
 ---
 title: "需求 → 卡片"
-description: "使用协作模板把需求说明整理成经过审阅范围和已确认的交付卡片。"
+description: "用协作模板梳理需求、审阅修改范围，并在交付卡片上确认验收标准。"
 sidebar:
   label: "需求 → 卡片"
 translation:
@@ -10,9 +10,9 @@ translation:
   sourceHash: "49a896d96c92a60e6cd6ade497d3319a5debbb8bf49d3f1b277dfafb95520a4a"
 ---
 
-当工作来自需求说明、导入的 Issue 或一段粗略记录时，使用已发布的 `spec-intake-to-rfc-ticket-breakdown` 协作模板。模板会把请求整理成具名产物，让人在开发开始前审阅范围。
+如果手头只有需求说明、导入的 Issue 或初步记录，可以用已发布的 `spec-intake-to-rfc-ticket-breakdown` 协作模板生成交接材料，供团队在开发前审阅修改范围。
 
-模板包含两个阶段。需求分析产出 `acceptance`，其中记录目标、范围、验收标准和待解决问题。技术评审读取这个产物，产出 `work_order`，其中记录实现约束、验证方法、风险和未决决定。模板以 `HUMAN_REVIEW` 结束，由人确认卡片已经可以进入开发。
+在需求分析阶段，员工会把目标、范围、验收标准和待解决的问题写入 `acceptance`。技术评审人员据此编写 `work_order`，说明实现时的限制、验证方法、风险和待确认的决定。模板的完成方式是 `HUMAN_REVIEW`，需要由人确认卡片能否进入开发。
 
 ```mermaid
 flowchart TD

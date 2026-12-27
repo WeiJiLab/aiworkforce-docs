@@ -8,11 +8,11 @@ translation:
   sourceHash: "a9ca1eaa3a87389f4ac9a3c83a37d176ae83a98bd430459ed1bd6e9283df3566"
 ---
 
-项目团队需要把工作空间里的数据导出为 CSV。这页沿用 Platform 访客首页设计中的「数据导出权限」案例。下方的需求、PR 和测试报告使用示例数据，打开文档即可演练。
+项目团队希望成员能把工作空间里的数据导出为 CSV。请你审查这次修改，确认成员只能导出自己有权读取的数据。
 
 ## 试一试专家工作台
 
-这是文档内的交互演练。三个视图和其中的按钮使用示例数据，操作只影响演练。左侧切换 Security Review、Code Review 和 Test Evidence，顶部显示员工、仓库、PR 和运行记录。每个视图都把上下文、证据和下一步动作放在同一条路径上。
+你可以在左侧切换 Security Review、Code Review 和 Test Evidence 三个视图，在顶部核对员工、仓库、PR 和运行记录。演练使用示例数据，你在这里的操作不会改动实际项目。
 
 先在 Security Review 中筛选高风险发现，并把缺失证据加入员工消息草稿。切换到 Code Review 要求修改，再到 Test Evidence 对照 `RUN-401` 和 `RUN-402`，最后接受复测证据。
 
@@ -46,7 +46,7 @@ translation:
 
 ## 架构决策与安全边界
 
-**ADR-024 · 在导出边界完成授权检查。** 展开工作台上的导出 API、工作空间授权和 CSV 生成节点，查看各自的职责与来源。决策把 AC-3 带入 PR 审查，要求在生成文件前确认请求者能访问目标工作空间。
+**ADR-024 · 在生成 CSV 前检查授权。** 请在工作台展开导出 API、工作空间授权和 CSV 生成节点，查看各自的职责和依据。根据这项决策，审查 PR 时要按 AC-3 核对导出 API 是否在生成文件前检查了请求者对目标工作空间的访问权限。
 
 ## Code Review 与修改回路
 
@@ -66,7 +66,7 @@ translation:
 
 </div>
 
-审查人要求修改。开发补上工作空间权限检查和缺失用例，再提交新版供测试验证。具体的阶段判断参阅[审阅与发布](/zh-cn/software-factory/review-release/)。
+审查人要求修改后，开发人员补上了工作空间权限检查和缺失的测试用例，再提交新版本供测试。各阶段的审阅要求见[审阅与发布](/zh-cn/software-factory/review-release/)。
 
 ## Test Evidence 与发布决定
 
@@ -108,4 +108,4 @@ translation:
 
 </div>
 
-可以回到[给数字员工交办任务](/zh-cn/user-guide/agent-chat/)交办自己的任务，或阅读[查看执行进度](/zh-cn/user-guide/sessions-planning/)和[人工确认](/zh-cn/user-guide/human-approval/)了解如何继续审查与交接。
+你可以按[给数字员工交办任务](/zh-cn/user-guide/agent-chat/)中的步骤提交自己的任务。要继续审查或接手任务，请参阅[查看执行进度](/zh-cn/user-guide/sessions-planning/)和[人工确认](/zh-cn/user-guide/human-approval/)。

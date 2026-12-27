@@ -1,6 +1,6 @@
 ---
 title: "能力总览"
-description: "看清 Skills、Plugins、工具和 MCP 依赖如何拆分同一个 Agent 包。"
+description: "了解如何在 Agent 包中组织技能、插件和工具，并为员工配置 MCP 服务。"
 sidebar:
   label: 能力总览
 translation:
