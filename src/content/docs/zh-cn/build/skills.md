@@ -8,7 +8,7 @@ translation:
   sourceHash: "a97974c95c8fe2588f54ee9c6743e2273a1cf0f55ed227a4c3aad5b5395dd378"
 ---
 
-Skill 是某一类任务的可复用方法。它不是员工，也不是工具。员工定义指定哪个 Skill 是入口。Skill 说明如何完成这项工作。只有职责仍然匹配时，多名员工才能共用同一种方法。外围插件的打包和分发见 [Plugins](/zh-cn/build/plugins/) 与 [Skills 和 Plugins](/zh-cn/build/skills-plugins/)。
+Skill 把一类任务的输入、操作步骤和输出要求写成可复用的方法。你可以在员工定义中指定先使用哪个 Skill。职责相近的员工可以共用同一套方法。打包和分发步骤见 [Plugins](/zh-cn/build/plugins/) 与 [Skills 和 Plugins](/zh-cn/build/skills-plugins/)。
 
 <div id="把-skill-放进员工包" aria-hidden="true"></div>
 
@@ -54,7 +54,7 @@ If the request is to send, publish, or change an external system, stop and say t
 
 ## 确认跑起来的是这个 Skill
 
-提交构建前先校验 Agent 包。然后用有材料、无材料、超出范围的请求各试一次。发布后打开员工资料并刷新 **Methods and capabilities**，查看实例上的 Skills。Skill 缺失通常说明模板、包版本或已应用的配置不是你刚编辑的那一份。更新源文件并不能证明正在运行的实例已经改变。
+提交构建前，请先校验 Agent 包，再分别用材料齐全、缺少材料和超出职责范围的请求测试。发布后，请打开员工资料并刷新 **Methods and capabilities**，查看实例上的 Skills。如果找不到刚修改的 Skill，请核对实例使用的模板、包版本和已应用的配置。
 
 如果方法需要外部系统，该依赖是单独配置和授权的 [MCP 服务](/zh-cn/build/mcp-integration/)或[工具](/zh-cn/build/tools/)。Skill 可以说明何时使用它。Skill 不能授予它。
 

@@ -1,6 +1,6 @@
 ---
 title: "项目"
-description: "用软件工厂项目配置看板、仓库和泳道员工。它不是第二个工作空间。"
+description: "在工作空间中创建软件工厂项目，配置交付看板、代码仓库和各泳道的数字员工。"
 translation:
   source: en
   status: complete

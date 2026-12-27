@@ -95,7 +95,7 @@ translation:
 <details name="export-release-decision">
 <summary>根据报告批准上线</summary>
 
-报告覆盖的是受测版本的四项验收标准。生产发布的范围还需要由负责人确认。
+本次报告覆盖受测版本的四项验收标准。发布到生产环境前，请负责人确认本次发布范围。
 
 </details>
 

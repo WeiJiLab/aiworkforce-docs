@@ -1,6 +1,6 @@
 ---
 title: "Microsoft Teams"
-description: "通过机器人与一名允许的 Teams 用户私聊，或经由 Teams 工作流发送通知。"
+description: "在 Teams 中与数字员工私聊，或向指定会话发送通知。"
 sidebar:
   label: Microsoft Teams
 last_verified: "2026-11-20"
@@ -11,15 +11,15 @@ translation:
   sourceHash: "4bed6a07c8eb26e661fa126dd5e9c1456d5ccdad692abfcbd5cefefd16f4633f"
 ---
 
-Microsoft Teams 是一条消息渠道，两种模式做的事不一样。应用机器人只和一名允许的用户私聊。工作流模式向固定会话发通知，不接收消息。两种模式都不是 AI Workforce 里的 Teams 工作流引擎。
+AI Workforce 可以通过 Microsoft Teams 发送通知，也支持一名获准的用户通过应用机器人与数字员工私聊。
 
 ## 它是什么
 
-机器人使用 Azure Bot 注册，并打开 Microsoft Teams 渠道。保存时 AI Workforce 会校验应用凭据。回复地址从第一次私聊得知。工作流模式保存的是 Teams 里接收 Webhook 请求的那条 HTTPS 地址，通知发到那里。
+你可以在 Azure Bot 中注册机器人并启用 Microsoft Teams 渠道。保存配置时，AI Workforce 会校验应用凭据，并在第一次私聊时获取回复地址。要向固定会话发送通知，请保存 Teams 工作流中接收 Webhook 请求的 HTTPS 地址。
 
 ## 何时使用
 
-一个人要从 Teams 和主员工说话时，用机器人。固定会话只需要收到通知、不需要回传时，用工作流模式。需要频道消息或「频道已创建」事件时，用 [Slack](/zh-cn/integrations/slack/)。
+如果你希望直接从 Teams 向数字员工交办任务，可以配置应用机器人。团队也可以用工作流模式接收通知。需要处理频道消息或「频道已创建」事件时，请查看 [Slack](/zh-cn/integrations/slack/)。
 
 ## 两边交换什么
 

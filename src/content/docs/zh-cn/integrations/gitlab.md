@@ -36,11 +36,11 @@ Token、实例和员工授权的共同规则见[代码仓库](/zh-cn/integration
 3. 浏览项目，把本空间要用的加进来。核对克隆地址和默认分支。
 4. 授权每一个应该使用该凭据的员工。
 
-列表为空、403 或 404，说明要检查 Token、成员身份、组策略或实例地址。这不表示后台正在等组织审批。Deploy Token 不能代替 API 访问 Token。SSO 和管理员策略仍要在 GitLab 里完成。
+如果项目列表为空或请求返回 403、404，请核对 Token、项目成员身份、组策略和实例地址。请使用 API 访问 Token，Deploy Token 无法完成这里的 API 请求。涉及单点登录（SSO）或管理员审批时，请直接在 GitLab 中检查授权状态。
 
 ## 连接之后能做什么
 
-被授权的员工可以在引用该凭据的任务里使用 Token 的 GitLab 权限。能列出项目，不代表员工可以推送。需要拉取代码时，给员工授权，并让 Token 具备 `read_repository`。
+请给数字员工授予该凭据的使用权限。任务引用这份凭据后，员工就可以在 Token 的授权范围内访问 GitLab。拉取代码需要 `read_repository`。如果任务包括推送代码，请单独核对 Token 和项目成员的写入权限。
 
 在交付项目上添加工作项来源，选择 GitLab Issues，再选一个已经绑定到该项目的仓库。保存后打开来源即可阅读 Issue。看板上的流水线供应商是 GitHub Actions 和云效 Flow。见 [CI/CD 集成](/zh-cn/software-factory/cicd/)。
 
@@ -52,7 +52,7 @@ Token、实例和员工授权的共同规则见[代码仓库](/zh-cn/integration
 
 ## 限制
 
-没有 GitLab 事件轮询，没有 Merge Request 触发，也没有把 GitLab Issue 导入空间事项的功能。交付项目上的 Issue 读取是只读的。内置 Pull Request 查看器用于已连接的 GitHub 仓库。能浏览一个 GitLab 项目，不表示每个交付适配器都跑在这个实例上。要核对的是项目、员工授权，以及你实际配置的流水线。
+当前集成可以只读访问交付项目里的 Issue。它不支持轮询 GitLab 事件、通过 Merge Request 触发任务或将 GitLab Issue 导入空间事项。内置 Pull Request 查看器只适用于已连接的 GitHub 仓库。使用 GitLab 进行交付前，请核对目标项目、员工授权和流水线，确认交付适配器支持该实例。
 
 ## 相关文档
 

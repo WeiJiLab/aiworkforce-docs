@@ -22,7 +22,7 @@ translation:
 | 平台 SDK        | 根据当前 Schema 构建应用自己的 HTTP 客户端 | 当前基线没有指定受支持的通用 Python/TypeScript SDK 包。 |
 | IDE / ACP / A2A | 通过兼容且已说明的传输协议连接             | 当前基线没有指定内置 IDE 扩展或通用 ACP/A2A 服务。      |
 
-不要仅凭名称假定应该安装名为 `aiworkforce` 的 npm 或 pip 包。内部运行时依赖的 SDK，也不等于面向平台 API 用户的官方 SDK。
+使用平台 API 时，请根据当前部署的接口定义生成客户端。安装依赖前，请核实软件包的发布者和用途，避免误装 npm 或 pip 上的同名 `aiworkforce` 包或平台内部使用的运行时 SDK。
 
 ## 从应用使用 HTTP
 
@@ -34,7 +34,7 @@ translation:
 
 管理员可以配置允许的 Host 和 Origin，将平台 Streamable HTTP MCP 入口暴露在 `/mcp`。应先发现工具，不要猜测名称。服务提供符合条件的已注册 Job 工具，并按凭据 scope 提供 `automation_get_run`、`automation_cancel_run`。
 
-调用时提供 Job 的 `input` 与 `idempotency_key`，返回异步运行句柄，客户端需要继续检查结果。服务会重新核对 Token 有效期、撤销状态、Job 允许列表及当前授权，建立传输连接不代表永久获得访问权。
+调用时请提供 Job 的 `input` 与 `idempotency_key`。服务会在每次调用时核对 Token 有效期、撤销状态、Job 允许列表和当前授权。请求成功后，客户端可以用返回的异步运行句柄查询结果。
 
 ## 操作设备
 

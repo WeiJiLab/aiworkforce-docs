@@ -35,7 +35,7 @@ Slack 是一条消息渠道。Socket Mode 和 Events API 能接收消息，也�
 2. 在所选入口选择 Slack。
 3. 选择模式，填写该模式的凭据。
 
-| 模式        | 要填写的内容                                                                                               | Slack 侧还要做的事                                                  |
+| 模式        | 要填写的内容                                                                                               | Slack 端的配置                                                      |
 | ----------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Socket Mode | Bot User OAuth Token（`xoxb-`）、带 `connections:write` 的应用级 Token（`xapp-`），以及你的成员 ID（`U…`） | 打开 Socket Mode 和 App Home 的消息页，并完成下面的事件订阅         |
 | Events API  | 工作空间 ID（`T…`）、Bot User OAuth Token、Signing Secret                                                  | 把公开 HTTPS 回调指到 `/api/im/slack/webhook`，并把应用加入目标频道 |

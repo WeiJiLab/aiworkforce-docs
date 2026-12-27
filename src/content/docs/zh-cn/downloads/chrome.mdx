@@ -1,6 +1,6 @@
 ---
 title: "AI Workforce Chrome 扩展"
-description: "从官方 Chrome 应用商店安装 AI Workforce Chrome 扩展，将浏览器标签页连接到数字员工会话。"
+description: "安装扩展后，你可以在 Chrome 侧边栏与数字员工对话，并选择允许它访问的标签页。"
 sidebar:
   label: Chrome 扩展
 last_verified: "2026-12-27"
@@ -26,21 +26,21 @@ import release from "../../../../../public/downloads/chrome/latest.json";
 
 1. 打开 [Chrome 应用商店中的 AI Workforce 官方页面](https://chromewebstore.google.com/detail/aiworkforce/nknflgmfkhoangdgjmobnildpbkhamgc)。
 2. 点击**添加到 Chrome**，按 Chrome 的提示完成安装。
-3. 回到 AI Workforce，登录工作空间。需要使用标签页时，打开 Chrome 侧边栏。
+3. 点击 Chrome 工具栏中的 AI Workforce 扩展图标，打开侧边栏。按提示连接 AI Workforce 并登录账号，再选择工作空间和数字员工。
 
-从 Chrome 应用商店安装的扩展会由 Chrome 自动更新。当前发布版本是 **v{release.version}**。
+Chrome 会自动更新从应用商店安装的扩展。当前发布版本为 **v{release.version}**。
 
 ## 在会话中使用标签页
 
-1. 在任务输入框中输入 `@`，或选择 Chrome 标签页操作。
-2. 选择本次任务允许数字员工访问的标签页。
-3. 发送任务，然后从 Chrome 侧边栏继续会话。任务完成后可以撤销标签页授权。
+1. 在 AI Workforce 网页版的「新任务」输入框中输入 `@`，也可以点击「添加上下文」（＋），再点「选择 Chrome 标签页」。
+2. 选择允许数字员工访问的标签页。例如，要让它整理一篇文章的要点，可以选中打开这篇文章的标签页。
+3. 发送任务后，你可以在 Chrome 侧边栏继续会话。要在执行期间撤销操作授权，请回到网页会话，点击输入框里标签页名称或数量旁的 ×。数字员工就无法再对这些标签页发起新的操作。
 
-只选择你有权共享的页面。将标签页附加到消息时，扩展不会读取 Chrome Cookie、存储、密码或表单当前值。
+数字员工可以读取已授权页面上的内容，所以请只选择你有权共享的页面。将标签页附加到消息时，扩展不会读取 Chrome Cookie、网站存储的数据、密码或表单中的当前值。
 
 ## 离线安装包
 
-需要离线安装或测试未上架构建时，可以使用 ZIP 安装包。
+如果需要离线安装或测试尚未上架的版本，可以下载 ZIP 安装包。
 
 - <a href={`/downloads/chrome/${release.version}/awf-chrome.zip`} download>
     下载 ZIP 安装包（v{release.version}）
@@ -49,7 +49,7 @@ import release from "../../../../../public/downloads/chrome/latest.json";
     下载 SHA-256 校验文件
   </a>
 
-安装 ZIP 前，打开 `chrome://extensions`，开启**开发者模式**，解压后选择**加载已解压的扩展程序**。日常使用建议从 Chrome 应用商店安装。
+请先解压 ZIP 文件，再打开 `chrome://extensions` 并开启**开发者模式**。点击**加载已解压的扩展程序**，选择刚解压的扩展目录。
 
 ## 隐私
 

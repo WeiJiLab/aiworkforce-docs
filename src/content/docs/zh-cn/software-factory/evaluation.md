@@ -10,9 +10,9 @@ translation:
   sourceHash: "48778ccacc267b341a1f9f39283a1c06492a1489cdeba6496574b49b4fd37314"
 ---
 
-执行评测回答一个窄问题：这名员工在这项任务上，是否产出了符合职责和验收标准的结果？自信的回复、很长的会话，或一次顺利的对话，都不是这个答案。平台控制，包括授权、模型、成本和审计，在[平台治理](/zh-cn/operate/evaluation-governance/)，不是同一项任务的第二份分数。
+评测数字员工时，请选一项具体任务，对照岗位职责和验收标准检查结果。例如，让研究助手整理简报时，可以抽查每条结论是否有原文支持。有关授权、模型、成本和审计的检查见[平台治理](/zh-cn/operate/evaluation-governance/)。
 
-交付路径可以校验 Agent 包、运行任务，并保留执行、测试和交付记录。它不会把基准分数变成自动晋升门禁。管理员另有 [岗位能力评测](/zh-cn/build/agent-tests/)用来排队运行套件和插件评测。那个界面不移动交付卡片。下面的检查使用你已经有的记录。[质量门禁](/zh-cn/software-factory/quality-gates/)说明记录下来的结果如何阻止或放行交付。[Agent 评测与治理](/zh-cn/operate/evaluation-governance/)说明这些检查如何与权限、模型和审计放在一起。
+你可以使用交付过程中保存的执行、测试和交付记录。管理员也可以通过[岗位能力评测](/zh-cn/build/agent-tests/)安排测试套件和插件评测。评测分数不会自动推动交付卡片。哪些检查必须通过才能进入下一阶段，详见[质量门禁](/zh-cn/software-factory/quality-gates/)。有关评测记录的管理方法，见 [Agent 评测与治理](/zh-cn/operate/evaluation-governance/)。
 
 ## 现在可以衡量什么
 

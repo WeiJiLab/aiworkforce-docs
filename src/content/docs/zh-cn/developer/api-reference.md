@@ -10,7 +10,7 @@ translation:
 
 本页覆盖当前核心 HTTP 契约：登录、发现工作空间资源，以及调用已注册自动化。路径相对于平台后端。示例使用本地开发地址 `http://localhost:8080`，远程访问时替换为实际 HTTPS 域名。
 
-在 FastAPI 默认配置下，后端通过 `/openapi.json` 提供生成的 Schema。构建更完整的客户端时，应读取实际运行版本的 Schema。这些路由描述当前实现，不代表所有管理端点都具有独立的版本兼容承诺。
+FastAPI 默认通过 `/openapi.json` 提供接口定义（Schema）。构建客户端或升级后端时，请读取当前部署的 Schema，核对使用的路径、参数和返回值。管理接口可能随版本变化。
 
 ## 管理端点
 
@@ -68,13 +68,13 @@ curl 'http://localhost:8080/api/automation/v1/runs/<RUN_ID>' \
   --header 'Authorization: Bearer <PERSONAL_AUTOMATION_TOKEN>'
 ```
 
-运行响应还包含 `output`、`summary`、`error` 和生命周期时间。`GET /api/automation/v1/runs/{run_id}/audit` 读取审计视图。具备取消 scope 时，`POST /api/automation/v1/runs/{run_id}/cancel` 请求取消，但不能据此判断底层进程已经停止。
+运行响应还包含 `output`、`summary`、`error` 和生命周期时间。`GET /api/automation/v1/runs/{run_id}/audit` 读取审计视图。具备取消 scope 时，`POST /api/automation/v1/runs/{run_id}/cancel` 可以请求取消运行。提交取消请求后，请检查底层进程是否已经停止。
 
 ## 重试与错误
 
-因响应丢失而重试同一个请求时，复用相同 `Idempotency-Key`。键最多 200 字符，按凭据和请求检查；将同一个键用于不同输入或不同 Job 会被拒绝。明确需要新工作时才生成新键。
+如果因响应丢失而重试，请复用同一个 `Idempotency-Key`，避免重复启动任务。键的长度不能超过 200 个字符。服务会按凭据和请求检查这个键。如果同一凭据用相同的键提交不同的输入或 Job，服务会拒绝请求。只有需要启动新任务时才生成新键。
 
-成功的业务响应使用 `{ "code": 0, "message": "ok", "data": ... }`，应同时检查 HTTP 状态与响应体。认证失败返回 `401`，权限不足可能返回 `403`，请求校验常见为 `422`，映射的状态冲突返回 `409`。限流返回 `429` 和 `Retry-After`；当前默认每个凭据每分钟 120 次机器请求，由后端进程内分别限制，部署可调整。重试不代表可以重复执行副作用。
+请同时检查 HTTP 状态和响应体。业务请求成功时，响应体为 `{ "code": 0, "message": "ok", "data": ... }`。认证失败会返回 `401`，权限不足可能返回 `403`。请求校验失败通常返回 `422`，已映射的状态冲突会返回 `409`。触发限流时，请按 `429` 响应中的 `Retry-After` 等待后再试。每个后端进程默认允许每份凭据每分钟发起 120 次机器请求，部署时可调整上限。
 
 ## 相关文档
 

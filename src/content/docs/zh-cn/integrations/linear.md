@@ -11,15 +11,15 @@ translation:
   sourceHash: "e13dfc7cd5458847331d3b44f14c5aed44575cd022415bca3f3dea7fb1c28ee5"
 ---
 
-可以从 Linear 将事项一次性只读导入到**空间事项**。只有管理员为这个工作空间、并为指定的人接好一个 Linear 团队之后，它才会出现。没有 Linear 的 OAuth 安装，没有团队浏览器，也不会把状态写回 Linear。
+管理员配置 Linear 团队并为你授权后，你可以将该团队未关闭的 Issue 一次性导入**空间事项**。导入时只能选择管理员配置的来源，无法通过 OAuth 连接其他团队或浏览团队列表。导入只会读取 Linear 数据，不会把修改写回 Linear。
 
 ## 它是什么
 
-部署里保存着一份导入来源列表。每一条 Linear 来源写明一个工作空间、可以使用它的用户、一个团队 key，以及存放个人 API key 的密钥变量名。名单里的人，同时还要有该工作空间的执行权限，才能在导入任务时看到这条来源。
+管理员在部署配置中为每个 Linear 来源指定工作空间、可用用户名单和团队 key，并填写存放个人 API key 的密钥变量名。只有名单中具备该空间执行权限的用户才能在导入时看到这个来源。
 
 ## 何时使用
 
-要把某个已知 Linear 团队里未关闭的 Issue 变成收件箱任务时使用它。导入的人自己选择仓库或项目时，用 [GitHub](/zh-cn/integrations/github/) 或[云效 Codeup](/zh-cn/integrations/yunxiao/)。Jira Cloud 项目用同样由管理员连接的方式，见 [Jira](/zh-cn/integrations/jira/)。
+需要跟进 Linear 中未关闭的 Issue 时，你可以把它们导入收件箱。其他来源的导入方式见 [GitHub](/zh-cn/integrations/github/)、[云效 Codeup](/zh-cn/integrations/yunxiao/) 和 [Jira](/zh-cn/integrations/jira/)。
 
 ## 两边交换什么
 

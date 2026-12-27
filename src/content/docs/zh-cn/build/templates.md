@@ -17,10 +17,10 @@ translation:
 - 一个岗位，包含职责和排除项。
 - 一个入口 Skill，以及指向它的路由。
 - 人能辨认的调用场景。
-- 写成依赖、而不是嵌入密钥的工具和 MCP 依赖。
+- 岗位需要的工具和 MCP 服务名称。密钥必须单独保管。
 - 版本，以及简短的 README，说明员工会做什么、不会做什么。
 
-[Agent 定义](/zh-cn/build/employee-definition/)和 [Skills](/zh-cn/build/skills/)里的研究助手是本文档中的完整例子。除非你的部署发布了该模板，否则它不是可下载目录中的一项。[示例项目](/zh-cn/resources/examples/)指向同一个包。
+你可以在[示例项目](/zh-cn/resources/examples/)中查看研究助手的包结构，再参考 [Agent 定义](/zh-cn/build/employee-definition/)和 [Skills](/zh-cn/build/skills/)编写岗位说明与技能文件。团队发布这个模板后，成员才能在模板目录中找到它。
 
 ## 从模板创建
 
