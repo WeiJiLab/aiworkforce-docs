@@ -459,12 +459,14 @@ body,
 .page {
   background: var(--docs-chrome);
 }
+mobile-starlight-toc summary {
+  border-bottom: 0;
+}
 .main-frame > .lg\:sl-flex {
   display: block;
   background: var(--docs-surface);
   border: 1px solid var(--docs-card-border);
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
+  border-radius: 12px;
   box-shadow:
     0 3px 6px -2px color-mix(in srgb, var(--docs-ink) 2%, transparent),
     0 1px 1px color-mix(in srgb, var(--docs-ink) 4%, transparent);
