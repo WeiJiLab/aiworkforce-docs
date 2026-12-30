@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": "b29b666def20474920241597c8e0e934f70fabfa0ba7cb06be04245a09d68e50",
+  "reviewedThrough": "75385ecd92f741e97dbf773b9bb058b99873970efd5994f37e4c31900317947b",
   "entries": [
     {
       "date": "2026-11-30",
@@ -206,6 +206,125 @@
       "en": "Ask a Codex employee to triage an issue from its detail view.",
       "zh": "在事项详情中请 Codex 员工分拣事项并建议下一步。",
       "guide": "user-guide/issue-triage"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "improved",
+      "en": "Worker tool discovery now ranks likely matches first and fills gaps only when needed, so employees spend less time searching for device capabilities.",
+      "zh": "Worker 工具发现现在会优先返回更可能匹配的能力，并在需要时补充结果，减少员工查找设备工具的时间。",
+      "guide": "worker"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "added",
+      "en": "Codex account channels support OpenAI device-code sign-in and automatic renewal.",
+      "zh": "Codex 账号渠道支持 OpenAI 设备码登录和自动续期。",
+      "guide": "models/channels"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "fixed",
+      "en": "A Chrome extension that reconnects during a session can continue its MCP turn without returning an authorization error.",
+      "zh": "Chrome 扩展在会话中重连后可以继续当前 MCP 回合，不再返回授权错误。",
+      "guide": "verify/browser"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "improved",
+      "en": "Worker tools now share consistent results, durable confirmations, segmented evidence, and task controls across device sessions.",
+      "zh": "Worker 工具在设备会话中统一返回结果、持久化确认、分段证据和任务控制。",
+      "guide": "worker"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "added",
+      "en": "Delivery lanes can delegate a task directly to an authorized local Codex session.",
+      "zh": "交付泳道可以把任务直接委派给已授权的本机 Codex 会话。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "added",
+      "en": "The main agent, employee chats, and Space Bot share one execution-location picker with multi-device dispatch.",
+      "zh": "主智能体、员工会话和 Space Bot 统一使用执行位置选择器，并支持多设备派工。",
+      "guide": "worker/session-execution"
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "added",
+      "en": "Connect a local Codex CLI as an external provider through a paired Worker and choose it for an authorized task.",
+      "zh": "可以通过已配对的 Worker 接入本机 Codex CLI 作为外部 Agent 服务，并在授权任务中选择它。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "improved",
+      "en": "Codex Desktop sessions now use the same external-provider connection and execution records as other local agent targets.",
+      "zh": "Codex Desktop 会话现在与其他本机 Agent 目标共用外部服务连接和执行记录。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "added",
+      "en": "Device connections can generate a one-command Worker install and pairing flow for the selected computer and project directory.",
+      "zh": "设备连接可以为选定电脑和项目目录生成一条命令，完成 Worker 安装与配对。",
+      "guide": "worker/my-machines"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "improved",
+      "en": "Worker pairing reuses the platform install command, while Chrome extension installation is available as a separate step.",
+      "zh": "Worker 配对可以复用平台安装命令，Chrome 扩展也可以单独安装。",
+      "guide": "integrations/cli"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "improved",
+      "en": "Worker resource delivery and tool leases continue independently from device recording, so files and results remain available across supported sessions.",
+      "zh": "Worker 资源交付和工具租约与设备录制分开管理，支持的会话可以继续收到文件和结果。",
+      "guide": "worker"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "added",
+      "en": "External Agent connections now share one settings area, and each provider can supply its own setup and status view.",
+      "zh": "外部 Agent 连接现在集中在同一个设置区域，每个服务可以提供自己的配置和状态页面。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "added",
+      "en": "Control T3 Code projects from a Platform session through a direct connection, without installing a Worker.",
+      "zh": "可以通过直连在 Platform 会话中控制 T3 Code 项目，无需安装 Worker。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "added",
+      "en": "Pair T3 Code with an AI Workforce employee, continue multi-turn conversations, and recover the thread after reconnecting.",
+      "zh": "T3 Code 可以与 AI Workforce 员工配对，支持多轮对话并在重连后恢复线程。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "improved",
+      "en": "Inbound and outbound external-agent connections can be enabled, paused, or revoked independently.",
+      "zh": "外部 Agent 的入站和出站连接可以独立启用、暂停或撤销。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "added",
+      "en": "Connect a personal Cursor Cloud account and send Space Bot work to an authorized My Machines repository.",
+      "zh": "可以连接个人 Cursor Cloud 账号，并将 Space Bot 任务发送到已授权的 My Machines 仓库。",
+      "guide": "integrations/external-agents"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "added",
+      "en": "T3 Code can use a read-only peer link from another computer to inspect selected Platform projects and shared employee threads.",
+      "zh": "T3 Code 可以从另一台电脑通过只读 Peer Link 查看选定的 Platform 项目和共享员工线程。",
+      "guide": "integrations/external-agents"
     }
   ]
 }

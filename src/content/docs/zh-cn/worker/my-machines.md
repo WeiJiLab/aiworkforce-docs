@@ -7,12 +7,14 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-16"
-  sourceHash: "a308db9c96f3b11df23706960af602744312b36a549321dfd3be875113b4cec1"
+  sourceHash: "9bde336259516ba13098acc8cd456fa87a8ba863619788678dcc7ede9e0543d3"
 ---
 
 ## 配对电脑
 
-在个人设置中打开**设备连接**，选择**连接电脑**。按操作系统和架构下载 Worker，将可执行程序所在目录加入 `PATH`。如果无法确认 Windows 安装包，请通过发布页链接检查是否有对应的 x64 或 ARM64 版本。
+在个人设置中打开**设备连接**，选择**连接电脑**。按操作系统和架构选择**使用平台模型**或**使用本机 Codex CLI**，再在准备授权的项目目录中运行生成的命令。如果无法确认 Windows 安装包，请通过发布页链接检查是否有对应的 x64 或 ARM64 版本。
+
+生成的命令会从同一部署下载 Worker 和组件清单，为每次邀请创建独立状态目录，安装目录也不会写入系统 `PATH`。批准前请核对平台地址、目录、账号和费用提示。手动安装和服务管理见[设备执行器 CLI](/zh-cn/integrations/cli/)。
 
 ### Windows
 

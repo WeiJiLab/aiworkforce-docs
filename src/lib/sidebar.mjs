@@ -188,6 +188,7 @@ export const PORTALS = {
         items: [
           "integrations/overview",
           "integrations/employee-tools",
+          "integrations/external-agents",
           nested("Code hosting", "代码托管", [
             "integrations/github",
             "integrations/gitlab",
