@@ -7,7 +7,7 @@ translation:
   source: en
   status: complete
   sourceVersion: "2026-12-16"
-  sourceHash: "c3d9a0cdb088f5f1475bb7860619b49bf013ba0b8d1629c7f1d8cc036e578b32"
+  sourceHash: "80cd2e620613d2d0abea348d35206480188e6eca43c0288fa2cf44f32d3fe41e"
 ---
 
 通过自托管 Worker，数字员工可以在你管理的[已配对电脑](/zh-cn/worker/my-machines/)上运行命令。你可以在 AI Workforce 中发起会话并查看结果。平台会管理对话、调用模型并检查工具授权。
@@ -37,6 +37,8 @@ translation:
 Android 和 iOS 模拟器的配置与验证步骤见[移动端自动化](/zh-cn/worker/mobile/)。
 
 通过[交付场景](/zh-cn/software-factory/overview/#交付场景)了解如何将 Worker 用在交付卡片上。
+
+设备会话会优先发现最匹配的工具，需要时再加载其他能力。工具结果、确认、任务控制和证据会写入同一会话记录，资源交付与可选的录制流程分开进行。
 
 ## 录制设备会话
 

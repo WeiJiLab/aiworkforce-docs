@@ -37,6 +37,8 @@ For Android and iOS simulator setup and verification, see [Mobile automation](/w
 
 For examples of using a Worker with a delivery card, see [Delivery scenarios](/software-factory/overview/#delivery-scenarios).
 
+During a device session, the platform discovers the most relevant tools first and loads additional capabilities when needed. Tool results, confirmations, task controls, and evidence use the same session record, while resource delivery continues separately from optional recording.
+
 ## Record a device session
 
 Get a worker build that includes session recording from your deployment operator. The `v0.1.0` release predates the recorder. In an ordinary device session, the worker advertises the recording tool for the authorized target when its recorder is available.

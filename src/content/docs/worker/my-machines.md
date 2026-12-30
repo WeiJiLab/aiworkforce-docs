@@ -11,7 +11,9 @@ translation:
 
 ## Pair your computer
 
-Open **Device connections** in personal settings and choose **Connect a computer**. Select the operating system and architecture. Download the Worker and make its executable available on your `PATH`. If Windows package availability cannot be confirmed, follow the release link to check for an x64 or ARM64 build.
+Open **Device connections** in personal settings and choose **Connect a computer**. Select the operating system and architecture, then choose **Use the platform model** or **Use local Codex CLI**. Run the generated command in the project directory you want to authorize. If Windows package availability cannot be confirmed, follow the release link to check for an x64 or ARM64 build.
+
+The generated command downloads the Worker and its component manifest from the same deployment. It creates a separate state directory for the invitation and keeps the install directory outside the system `PATH`. Review the platform address, directory, account, and cost notice before approval. For manual installation or service management, see [Device Executor CLI](/integrations/cli/).
 
 ### Windows
 

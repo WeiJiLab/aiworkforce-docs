@@ -16,11 +16,21 @@ translation:
 
 `aiworkforce-device-exec` is the device executor. It pairs a macOS or Linux computer so AI Workforce can run tools there. The platform keeps the conversation, the model loop, and authorization. This CLI does not create employees, edit grants, call the management API, or install a general `aiworkforce` admin command.
 
-The product ships a standalone macOS and Linux executable. Open **Add execution device** in the console to find the release page and the pairing command for your deployment.
+The product ships a standalone executable for supported operating systems. Open **Add execution device** in the console to find the release page and the pairing command for your deployment.
 
 The interface map for HTTP, MCP, and SDK clients is [Interface overview](/developer/cli-sdk/). Do not copy the device procedure into that page.
 
 ## Install and verify
+
+### Use the generated install command
+
+Open **Personal settings → Device connections → Connect a computer**. Choose **Use the platform model** for a regular Worker, or choose **Use local Codex CLI** when the computer should run a signed-in Codex account. Run the generated command in the project directory you want to authorize.
+
+The command downloads the Worker and its component manifest from the same deployment. It keeps each invitation in its own state directory and does not add the install directory to the system `PATH`. Review the platform origin, directory, operating system, and cost notice before approving the connection.
+
+On macOS and Linux, the command can reuse a compatible executable already on `PATH`. On Windows, keep the foreground PowerShell process open while the Worker is connected. If the deployment cannot provide a matching package, use the release page and the manual steps below.
+
+### Install manually
 
 1. **Download a release build.** Use the release page linked from the dialog, or ask your deployment maintainer for the archive. Choose the `aiworkforce-device-exec` archive matching your OS and CPU architecture.
 2. **Verify the download.** Compare the archive’s SHA-256 digest with its entry in the release’s `SHA256SUMS` before extracting it.
@@ -92,7 +102,7 @@ Review the working directory, the platform origin, and the user the service will
 
 ## Versions
 
-This baseline does not document a version flag, an upgrade channel, or a compatibility matrix for the binary. To change builds, obtain the replacement from the same maintainer, run `doctor --json`, and pair again if `status` no longer matches the deployment. Do not mix a binary from one release line with a platform origin the maintainer has not approved.
+The generated command is tied to the deployment's published Worker release. To change builds, obtain the replacement from the same deployment, run `doctor --json`, and pair again if `status` no longer matches the deployment. Do not mix a binary from one release line with a platform origin the maintainer has not approved.
 
 ## Related guides
 
